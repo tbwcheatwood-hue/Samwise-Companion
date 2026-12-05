@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "C:\\Users\\kayoc\\.zcode\\workspace\\default\\samwise-audit\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pip",
+    "download",
+    "--only-binary=:all:",
+    "-r",
+    "requirements.txt",
+    "-d",
+    "C:\\Users\\kayoc\\.zcode\\workspace\\default\\samwise-audit\\wheelhouse"
+  ],
+  "cwd": "samwise-companion-0.1.3",
+  "start_epoch": 1796369578.3027086,
+  "duration_s": 3.773,
+  "exit": 0
+}

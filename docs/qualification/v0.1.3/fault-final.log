@@ -1,0 +1,40 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.6, pytest-9.0.3, pluggy-1.7.0 -- C:\Users\kayoc\.zcode\workspace\default\samwise-audit\.venv\Scripts\python.exe
+rootdir: C:\Users\kayoc\.zcode\workspace\default\samwise-audit\frozen\samwise-companion-0.1.3
+configfile: pytest.ini
+collecting ... collected 32 items
+
+tests/test_native_queue.py::test_sqlite_abort_rolls_back_approval_on_disk PASSED [  3%]
+tests/test_execution_v013.py::test_sw066_stale_same_owner_failure_preserves_next_attempt PASSED [  6%]
+tests/test_execution_v013.py::test_sw067_checkpoint_requires_exact_live_running_attempt[attempts=attempts+1] PASSED [  9%]
+tests/test_execution_v013.py::test_sw067_checkpoint_requires_exact_live_running_attempt[state='queued', owner=NULL] PASSED [ 12%]
+tests/test_execution_v013.py::test_sw067_checkpoint_requires_exact_live_running_attempt[state='completed'] PASSED [ 15%]
+tests/test_execution_v013.py::test_sw067_checkpoint_requires_exact_live_running_attempt[lease_expires_at=NULL] PASSED [ 18%]
+tests/test_execution_v013.py::test_sw067_lost_executor_does_not_author_terminal_outcome PASSED [ 21%]
+tests/test_execution_v013.py::test_sw068_recovery_preserves_live_exhausted_own_attempt PASSED [ 25%]
+tests/test_execution_v013.py::test_sw068_recovery_rechecks_renewal_from_other_process[peer] PASSED [ 28%]
+tests/test_execution_v013.py::test_sw068_recovery_rechecks_renewal_from_other_process[None] PASSED [ 31%]
+tests/test_execution_v013.py::test_sw068_stale_reclaim_observation_has_no_effect_or_reclaim_event PASSED [ 34%]
+tests/test_execution_v013.py::test_sw069_sweeper_does_not_resurrect_expired_untracked_row PASSED [ 37%]
+tests/test_execution_v013.py::test_sw069_active_worker_renews_short_lease_under_peer_recovery PASSED [ 40%]
+tests/test_execution_v013.py::test_sw070_accepted_cancel_wins_final_outcome[completion] PASSED [ 43%]
+tests/test_execution_v013.py::test_sw070_accepted_cancel_wins_final_outcome[timeout] PASSED [ 46%]
+tests/test_execution_v013.py::test_sw070_pending_cancel_closes_waiting_decision PASSED [ 50%]
+tests/test_execution_v013.py::test_sw071_decision_uses_final_locked_snapshot[expiry-approve] PASSED [ 53%]
+tests/test_execution_v013.py::test_sw071_decision_uses_final_locked_snapshot[expiry-deny] PASSED [ 56%]
+tests/test_execution_v013.py::test_sw071_decision_uses_final_locked_snapshot[payload-approve] PASSED [ 59%]
+tests/test_execution_v013.py::test_sw071_decision_uses_final_locked_snapshot[payload-deny] PASSED [ 62%]
+tests/test_execution_v013.py::test_sw071_decision_uses_final_locked_snapshot[rotated-pin-approve] PASSED [ 65%]
+tests/test_execution_v013.py::test_sw071_decision_uses_final_locked_snapshot[rotated-pin-deny] PASSED [ 68%]
+tests/test_execution_v013.py::test_sw071_final_decision_write_rolls_back_both_rows[expiry-approve] PASSED [ 71%]
+tests/test_execution_v013.py::test_sw071_final_decision_write_rolls_back_both_rows[expiry-deny] PASSED [ 75%]
+tests/test_execution_v013.py::test_sw071_final_decision_write_rolls_back_both_rows[payload-approve] PASSED [ 78%]
+tests/test_execution_v013.py::test_sw071_final_decision_write_rolls_back_both_rows[payload-deny] PASSED [ 81%]
+tests/test_execution_v013.py::test_restart_or_stop_cannot_exceed_budget[True] PASSED [ 84%]
+tests/test_execution_v013.py::test_restart_or_stop_cannot_exceed_budget[False] PASSED [ 87%]
+tests/test_execution_v013.py::test_legacy_key_requires_proven_request_equivalence PASSED [ 90%]
+tests/test_execution_v013.py::test_migration_fault_rolls_back_schema_and_data PASSED [ 93%]
+tests/test_decision_audit.py::test_one_decision_produces_one_outcome_record PASSED [ 96%]
+tests/test_decision_audit.py::test_failed_pin_is_not_attributed_to_a_human PASSED [100%]
+
+============================= 32 passed in 2.68s ==============================

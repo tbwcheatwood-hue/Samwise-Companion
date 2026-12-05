@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "C:\\Users\\kayoc\\.zcode\\workspace\\default\\samwise-audit\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pip",
+    "install",
+    "-r",
+    "requirements-dev.txt"
+  ],
+  "cwd": "intake/samwise-companion-0.1.1",
+  "start_epoch": 1796369541.011231,
+  "duration_s": 22.352,
+  "exit": 0
+}

@@ -1,0 +1,88 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.6, pytest-9.0.3, pluggy-1.7.0 -- C:\Users\kayoc\.zcode\workspace\default\samwise-audit\.venv\Scripts\python.exe
+rootdir: C:\Users\kayoc\.zcode\workspace\default\samwise-audit\frozen\samwise-companion-0.1.4
+configfile: pytest.ini
+collecting ... collected 38 items
+
+tests/test_install_uninstall.py::test_sw074_bash_entrypoints_parse_and_execute PASSED
+tests/test_install_uninstall.py::test_version_read_from_canonical_module_even_if_changed PASSED
+tests/test_install_uninstall.py::test_unowned_destination_blocks_install_before_venv_or_marker[empty] PASSED
+tests/test_install_uninstall.py::test_unowned_destination_blocks_install_before_venv_or_marker[unrelated] PASSED
+tests/test_install_uninstall.py::test_unowned_destination_blocks_install_before_venv_or_marker[db-only] PASSED
+tests/test_install_uninstall.py::test_unowned_destination_blocks_install_before_venv_or_marker[legacy-marker] PASSED
+tests/test_install_uninstall.py::test_db_name_and_exact_confirmation_do_not_authorize_purge PASSED
+tests/test_install_uninstall.py::test_unmanaged_venv_is_not_adopted_or_removed[install] PASSED
+tests/test_install_uninstall.py::test_unmanaged_venv_is_not_adopted_or_removed[uninstall] PASSED
+tests/test_install_uninstall.py::test_confirmation_and_unknown_files_precede_any_removal PASSED
+tests/test_install_uninstall.py::test_protected_locations_refused_without_touching_them[home] PASSED
+tests/test_install_uninstall.py::test_protected_locations_refused_without_touching_them[release] PASSED
+tests/test_install_uninstall.py::test_protected_locations_refused_without_touching_them[ancestor] PASSED
+tests/test_install_uninstall.py::test_protected_locations_refused_without_touching_them[inside-release] PASSED
+tests/test_install_uninstall.py::test_ancestor_symlink_or_junction_refused PASSED
+tests/test_install_uninstall.py::test_missing_offline_wheelhouse_has_no_side_effects PASSED
+tests/test_install_uninstall.py::test_incomplete_offline_install_cleans_new_venv_but_keeps_initialized_data PASSED
+tests/test_install_uninstall.py::test_hardlinked_data_entry_and_copied_marker_do_not_authorize_purge PASSED
+tests/test_install_uninstall.py::test_unit_renderer_literal_paths_and_nonrecursive_substitution PASSED
+tests/test_install_uninstall.py::test_unit_renderer_refuses_unrepresentable_paths_in_either_field[quo"te] PASSED
+tests/test_install_uninstall.py::test_unit_renderer_refuses_unrepresentable_paths_in_either_field[back\\slash] PASSED
+tests/test_install_uninstall.py::test_unit_renderer_refuses_unrepresentable_paths_in_either_field[carriage\rreturn] PASSED
+tests/test_install_uninstall.py::test_unit_renderer_refuses_unrepresentable_paths_in_either_field[line\nbreak] PASSED
+tests/test_install_uninstall.py::test_unit_renderer_refuses_unrepresentable_paths_in_either_field[tab\tkey] PASSED
+tests/test_install_uninstall.py::test_unit_renderer_refuses_unrepresentable_paths_in_either_field[$HOME] PASSED
+tests/test_install_uninstall.py::test_unit_renderer_refuses_unrepresentable_paths_in_either_field[trailing ] PASSED
+tests/test_install_uninstall.py::test_unit_renderer_refuses_unrepresentable_paths_in_either_field[../unsafe] PASSED
+tests/test_install_uninstall.py::test_native_unit_syntax_without_installing_a_service SKIPPED
+tests/test_install_uninstall.py::test_offline_lifecycle_import_reinstall_launch_rollback_remove Schema-2 source: supplied legacy release | offline install, two reinstalls/imports, live health and console shutdown, two legacy database reopenings, repeat preserve/purge verified.
+PASSED
+tests/test_release_layout.py::test_sw062_manifest_must_verify_from_extraction_root OK: 1 SHA-256 checks; exact file set verified from samwise-companion-0.1.4
+PASSED
+tests/test_release_layout.py::test_manifest_rejects_modified_and_unlisted_files PASSED
+tests/test_release_layout.py::test_sw074_release_shell_bytes PASSED
+tests/test_release_layout.py::test_sw074_reject_even_correctly_checksummed_crlf_script[nested/setup.sh] PASSED
+tests/test_release_layout.py::test_sw074_reject_even_correctly_checksummed_crlf_script[nested/check.bash] PASSED
+tests/test_release_layout.py::test_sw074_reject_even_correctly_checksummed_crlf_script[nested/launcher] PASSED
+tests/test_release_layout.py::test_sw074_non_shell_binary_with_cr_is_not_misclassified PASSED
+tests/test_release_layout.py::test_sw074_gitattributes_assigns_platform_conventions PASSED
+tests/test_release_layout.py::test_sw074_linux_service_is_lf_and_windows_launchers_are_crlf PASSED
+
+=================================== PASSES ====================================
+=========================== short test summary info ===========================
+PASSED tests/test_install_uninstall.py::test_sw074_bash_entrypoints_parse_and_execute
+PASSED tests/test_install_uninstall.py::test_version_read_from_canonical_module_even_if_changed
+PASSED tests/test_install_uninstall.py::test_unowned_destination_blocks_install_before_venv_or_marker[empty]
+PASSED tests/test_install_uninstall.py::test_unowned_destination_blocks_install_before_venv_or_marker[unrelated]
+PASSED tests/test_install_uninstall.py::test_unowned_destination_blocks_install_before_venv_or_marker[db-only]
+PASSED tests/test_install_uninstall.py::test_unowned_destination_blocks_install_before_venv_or_marker[legacy-marker]
+PASSED tests/test_install_uninstall.py::test_db_name_and_exact_confirmation_do_not_authorize_purge
+PASSED tests/test_install_uninstall.py::test_unmanaged_venv_is_not_adopted_or_removed[install]
+PASSED tests/test_install_uninstall.py::test_unmanaged_venv_is_not_adopted_or_removed[uninstall]
+PASSED tests/test_install_uninstall.py::test_confirmation_and_unknown_files_precede_any_removal
+PASSED tests/test_install_uninstall.py::test_protected_locations_refused_without_touching_them[home]
+PASSED tests/test_install_uninstall.py::test_protected_locations_refused_without_touching_them[release]
+PASSED tests/test_install_uninstall.py::test_protected_locations_refused_without_touching_them[ancestor]
+PASSED tests/test_install_uninstall.py::test_protected_locations_refused_without_touching_them[inside-release]
+PASSED tests/test_install_uninstall.py::test_ancestor_symlink_or_junction_refused
+PASSED tests/test_install_uninstall.py::test_missing_offline_wheelhouse_has_no_side_effects
+PASSED tests/test_install_uninstall.py::test_incomplete_offline_install_cleans_new_venv_but_keeps_initialized_data
+PASSED tests/test_install_uninstall.py::test_hardlinked_data_entry_and_copied_marker_do_not_authorize_purge
+PASSED tests/test_install_uninstall.py::test_unit_renderer_literal_paths_and_nonrecursive_substitution
+PASSED tests/test_install_uninstall.py::test_unit_renderer_refuses_unrepresentable_paths_in_either_field[quo"te]
+PASSED tests/test_install_uninstall.py::test_unit_renderer_refuses_unrepresentable_paths_in_either_field[back\\slash]
+PASSED tests/test_install_uninstall.py::test_unit_renderer_refuses_unrepresentable_paths_in_either_field[carriage\rreturn]
+PASSED tests/test_install_uninstall.py::test_unit_renderer_refuses_unrepresentable_paths_in_either_field[line\nbreak]
+PASSED tests/test_install_uninstall.py::test_unit_renderer_refuses_unrepresentable_paths_in_either_field[tab\tkey]
+PASSED tests/test_install_uninstall.py::test_unit_renderer_refuses_unrepresentable_paths_in_either_field[$HOME]
+PASSED tests/test_install_uninstall.py::test_unit_renderer_refuses_unrepresentable_paths_in_either_field[trailing ]
+PASSED tests/test_install_uninstall.py::test_unit_renderer_refuses_unrepresentable_paths_in_either_field[../unsafe]
+PASSED tests/test_install_uninstall.py::test_offline_lifecycle_import_reinstall_launch_rollback_remove
+PASSED tests/test_release_layout.py::test_sw062_manifest_must_verify_from_extraction_root
+PASSED tests/test_release_layout.py::test_manifest_rejects_modified_and_unlisted_files
+PASSED tests/test_release_layout.py::test_sw074_release_shell_bytes
+PASSED tests/test_release_layout.py::test_sw074_reject_even_correctly_checksummed_crlf_script[nested/setup.sh]
+PASSED tests/test_release_layout.py::test_sw074_reject_even_correctly_checksummed_crlf_script[nested/check.bash]
+PASSED tests/test_release_layout.py::test_sw074_reject_even_correctly_checksummed_crlf_script[nested/launcher]
+PASSED tests/test_release_layout.py::test_sw074_non_shell_binary_with_cr_is_not_misclassified
+PASSED tests/test_release_layout.py::test_sw074_gitattributes_assigns_platform_conventions
+PASSED tests/test_release_layout.py::test_sw074_linux_service_is_lf_and_windows_launchers_are_crlf
+SKIPPED [1] tests\test_install_uninstall.py:266: native Linux systemd-analyze unavailable
+======================= 37 passed, 1 skipped in 45.87s ========================

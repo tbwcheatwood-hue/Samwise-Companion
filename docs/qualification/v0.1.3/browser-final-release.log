@@ -1,0 +1,8 @@
+Automated browser only; not Samwise Dot. Chromium 158.0.4370.45
+JS=False: session retained, exact Unicode/whitespace HTML round-trip
+JS=False: counter, challenge-response, durable job and result
+JS=False: evidence visible; zero uncaught page errors
+JS=True: session retained, exact Unicode/whitespace HTML round-trip
+JS=True: counter, challenge-response, durable job and result
+JS=True: genuine fetch/JSON round-trip
+JS=True: evidence visible; zero uncaught page errors

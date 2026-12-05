@@ -1,0 +1,1572 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.6, pytest-9.0.2, pluggy-1.7.0 -- C:\Users\kayoc\.zcode\workspace\default\samwise-audit\.venv\Scripts\python.exe
+rootdir: C:\Users\kayoc\.zcode\workspace\default\samwise-audit\samwise-companion-0.1.3
+configfile: pytest.ini
+collecting ... collected 225 items
+
+tests/test_adapters.py::test_adapter_disabled_reports_disabled PASSED    [  0%]
+tests/test_adapters.py::test_adapter_health_check_against_closed_port PASSED [  0%]
+tests/test_adapters.py::test_adapter_health_and_models_with_mock PASSED  [  1%]
+tests/test_adapters.py::test_adapter_check_endpoint_contract FAILED      [  1%]
+tests/test_adapters.py::test_ollama_job_requires_approval_and_runs_after_pin FAILED [  2%]
+tests/test_adapters.py::test_ollama_job_deny_cancels FAILED              [  2%]
+tests/test_adapters.py::test_ollama_job_unknown_model_fails_clearly FAILED [  3%]
+tests/test_adapters.py::test_ollama_prompt_too_long_rejected PASSED      [  3%]
+tests/test_adapters.py::test_adapter_toggle_via_settings_form FAILED     [  4%]
+tests/test_api_contracts.py::test_health_contract FAILED                 [  4%]
+tests/test_api_contracts.py::test_version_contract FAILED                [  4%]
+tests/test_api_contracts.py::test_capabilities_contract FAILED           [  5%]
+tests/test_api_contracts.py::test_unknown_job_returns_404_json FAILED    [  5%]
+tests/test_api_contracts.py::test_jobs_list_contract FAILED              [  6%]
+tests/test_api_contracts.py::test_messages_validation FAILED             [  6%]
+tests/test_api_contracts.py::test_messages_list_and_persistence FAILED   [  7%]
+tests/test_api_contracts.py::test_invalid_json_body FAILED               [  7%]
+tests/test_api_contracts.py::test_unsafe_method_on_read_endpoint FAILED  [  8%]
+tests/test_api_contracts.py::test_evidence_recorded_for_health FAILED    [  8%]
+tests/test_api_contracts.py::test_evidence_recorded_for_jobs_create FAILED [  8%]
+tests/test_api_contracts.py::test_audit_records_post FAILED              [  9%]
+tests/test_api_contracts.py::test_adapters_list_contract FAILED          [  9%]
+tests/test_api_contracts.py::test_job_create_and_read_contract FAILED    [ 10%]
+tests/test_execution_v013.py::test_sw066_stale_same_owner_failure_preserves_next_attempt PASSED [ 10%]
+tests/test_execution_v013.py::test_sw067_checkpoint_requires_exact_live_running_attempt[attempts=attempts+1] PASSED [ 11%]
+tests/test_execution_v013.py::test_sw067_checkpoint_requires_exact_live_running_attempt[state='queued', owner=NULL] PASSED [ 11%]
+tests/test_execution_v013.py::test_sw067_checkpoint_requires_exact_live_running_attempt[state='completed'] PASSED [ 12%]
+tests/test_execution_v013.py::test_sw067_checkpoint_requires_exact_live_running_attempt[lease_expires_at=NULL] PASSED [ 12%]
+tests/test_execution_v013.py::test_sw067_lost_executor_does_not_author_terminal_outcome PASSED [ 12%]
+tests/test_execution_v013.py::test_sw068_recovery_preserves_live_exhausted_own_attempt PASSED [ 13%]
+tests/test_execution_v013.py::test_sw068_recovery_rechecks_renewal_from_other_process PASSED [ 13%]
+tests/test_execution_v013.py::test_sw068_stale_reclaim_observation_has_no_effect_or_reclaim_event PASSED [ 14%]
+tests/test_execution_v013.py::test_sw069_sweeper_does_not_resurrect_expired_untracked_row PASSED [ 14%]
+tests/test_execution_v013.py::test_sw069_active_worker_renews_short_lease_under_peer_recovery PASSED [ 15%]
+tests/test_execution_v013.py::test_sw070_accepted_cancel_wins_final_outcome[completion] PASSED [ 15%]
+tests/test_execution_v013.py::test_sw070_accepted_cancel_wins_final_outcome[timeout] PASSED [ 16%]
+tests/test_execution_v013.py::test_sw070_pending_cancel_closes_waiting_decision PASSED [ 16%]
+tests/test_execution_v013.py::test_sw071_decision_uses_final_locked_snapshot[expiry-approve] PASSED [ 16%]
+tests/test_execution_v013.py::test_sw071_decision_uses_final_locked_snapshot[expiry-deny] PASSED [ 17%]
+tests/test_execution_v013.py::test_sw071_decision_uses_final_locked_snapshot[payload-approve] PASSED [ 17%]
+tests/test_execution_v013.py::test_sw071_decision_uses_final_locked_snapshot[payload-deny] PASSED [ 18%]
+tests/test_execution_v013.py::test_migration_fault_rolls_back_schema_and_data PASSED [ 18%]
+tests/test_forms.py::test_all_pages_render_with_nav FAILED               [ 19%]
+tests/test_forms.py::test_html_form_post_round_trip FAILED               [ 19%]
+tests/test_forms.py::test_html_form_post_requires_csrf PASSED            [ 20%]
+tests/test_forms.py::test_html_form_post_rejects_empty_message FAILED    [ 20%]
+tests/test_forms.py::test_persistent_message_via_form FAILED             [ 20%]
+tests/test_forms.py::test_persistent_counter_increments FAILED           [ 21%]
+tests/test_forms.py::test_challenge_response_full_cycle FAILED           [ 21%]
+tests/test_forms.py::test_task_creation_form_end_to_end FAILED           [ 22%]
+tests/test_forms.py::test_job_lookup_form_redirects FAILED               [ 22%]
+tests/test_forms.py::test_session_persistence_experiment FAILED          [ 23%]
+tests/test_forms.py::test_audio_experiment_serves_bundled_tone FAILED    [ 23%]
+tests/test_forms.py::test_evidence_viewer_page_and_filter FAILED         [ 24%]
+tests/test_forms.py::test_results_page_lists_completed FAILED            [ 24%]
+tests/test_forms.py::test_docs_page_renders_skill FAILED                 [ 24%]
+tests/test_jobs_engine.py::test_echo_completes_with_result FAILED        [ 25%]
+tests/test_jobs_engine.py::test_transform_operations FAILED              [ 25%]
+tests/test_jobs_engine.py::test_transform_rejects_unknown_operation FAILED [ 26%]
+tests/test_jobs_engine.py::test_delayed_completion FAILED                [ 26%]
+tests/test_jobs_engine.py::test_idempotency_key_returns_same_job FAILED  [ 27%]
+tests/test_jobs_engine.py::test_idempotency_key_validation FAILED        [ 27%]
+tests/test_jobs_engine.py::test_unknown_kind_rejected_with_allowlist_hint FAILED [ 28%]
+tests/test_jobs_engine.py::test_invalid_payloads_rejected FAILED         [ 28%]
+tests/test_jobs_engine.py::test_concurrent_submissions_all_execute_once FAILED [ 28%]
+tests/test_jobs_engine.py::test_concurrent_duplicate_idempotency_key_creates_one_job FAILED [ 29%]
+tests/test_jobs_engine.py::test_cancel_queued_job FAILED                 [ 29%]
+tests/test_jobs_engine.py::test_cancel_running_delay_job FAILED          [ 30%]
+tests/test_jobs_engine.py::test_cancel_terminal_job_refused FAILED       [ 30%]
+tests/test_jobs_engine.py::test_bounded_retries_then_failure FAILED      [ 31%]
+tests/test_jobs_engine.py::test_job_timeout_fails_after_retries FAILED   [ 31%]
+tests/test_jobs_engine.py::test_timeout_clamped_to_bounds FAILED         [ 32%]
+tests/test_jobs_engine.py::test_job_events_history FAILED                [ 32%]
+tests/test_native_queue.py::test_two_live_spawn_workers_hold_distinct_claims PASSED [ 32%]
+tests/test_native_queue.py::test_sqlite_abort_rolls_back_approval_on_disk PASSED [ 33%]
+tests/test_recovery.py::test_stuck_running_job_is_requeued_and_completes FAILED [ 33%]
+tests/test_recovery.py::test_stuck_running_job_with_exhausted_budget_fails FAILED [ 34%]
+tests/test_recovery.py::test_messages_survive_restart FAILED             [ 34%]
+tests/test_recovery.py::test_queued_jobs_resume_after_restart FAILED     [ 35%]
+tests/test_recovery.py::test_pending_approval_jobs_persist_across_restart FAILED [ 35%]
+tests/test_recovery.py::test_database_file_permissions_restrictive FAILED [ 36%]
+tests/test_recovery.py::test_wal_mode_active PASSED                      [ 36%]
+tests/test_recovery.py::test_schema_version_recorded PASSED              [ 36%]
+tests/test_recovery.py::test_v1_database_is_migrated_in_place FAILED     [ 37%]
+tests/test_release_layout.py::test_sw062_manifest_must_verify_from_extraction_root PASSED [ 37%]
+tests/test_release_layout.py::test_manifest_rejects_modified_and_unlisted_files PASSED [ 38%]
+tests/test_security.py::test_untrusted_host_rejected PASSED              [ 38%]
+tests/test_security.py::test_localhost_variants_accepted FAILED          [ 39%]
+tests/test_security.py::test_wrong_port_host_rejected PASSED             [ 39%]
+tests/test_security.py::test_untrusted_origin_rejected_on_post FAILED    [ 40%]
+tests/test_security.py::test_trusted_origin_accepted FAILED              [ 40%]
+tests/test_security.py::test_cross_site_fetch_metadata_rejected FAILED   [ 40%]
+tests/test_security.py::test_csrf_missing_token_rejected FAILED          [ 41%]
+tests/test_security.py::test_csrf_wrong_token_rejected FAILED            [ 41%]
+tests/test_security.py::test_csrf_token_is_session_bound FAILED          [ 42%]
+tests/test_security.py::test_oversized_body_rejected FAILED              [ 42%]
+tests/test_security.py::test_session_cookie_flags FAILED                 [ 43%]
+tests/test_security.py::test_api_gets_do_not_reset_session_state FAILED  [ 43%]
+tests/test_security.py::test_rejected_post_is_audited FAILED             [ 44%]
+tests/test_security.py::test_settings_pin_flow_and_approval_gate FAILED  [ 44%]
+tests/test_security.py::test_approval_page_hidden_until_pin_set FAILED   [ 44%]
+tests/test_security.py::test_sensitive_job_without_adapter_disallowed FAILED [ 45%]
+tests/test_security.py::test_csrf_failure_on_form_returns_html FAILED    [ 45%]
+tests/test_security.py::test_validation_error_page_for_forms FAILED      [ 46%]
+tests/test_security.py::test_404_page FAILED                             [ 46%]
+tests/test_sw001_approvals.py::test_first_pin_requires_setup_token FAILED [ 47%]
+tests/test_sw001_approvals.py::test_setup_token_lifecycle FAILED         [ 47%]
+tests/test_sw001_approvals.py::test_setup_token_never_served_over_http PASSED [ 48%]
+tests/test_sw001_approvals.py::test_adapter_enable_requires_pin FAILED   [ 48%]
+tests/test_sw001_approvals.py::test_approval_request_binding_expiry_single_use FAILED [ 48%]
+tests/test_sw001_approvals.py::test_expired_approval_request_parks_job PASSED [ 49%]
+tests/test_sw001_approvals.py::test_denial_is_final_and_audited FAILED   [ 49%]
+tests/test_sw001_approvals.py::test_wrong_pin_is_rejected_and_audited FAILED [ 50%]
+tests/test_sw001_approvals.py::test_api_job_includes_approval_facts FAILED [ 50%]
+tests/test_sw003_leases.py::test_three_processes_execute_queue_without_duplicates PASSED [ 51%]
+tests/test_sw003_leases.py::test_live_lease_is_not_reclaimed_by_recovery PASSED [ 51%]
+tests/test_sw003_leases.py::test_expired_lease_is_reclaimed_and_cancellation_preserved PASSED [ 52%]
+tests/test_sw003_leases.py::test_graceful_stop_releases_leases PASSED    [ 52%]
+tests/test_sw004_to_sw017.py::test_same_payload_same_key_returns_original_across_restart FAILED [ 52%]
+tests/test_sw004_to_sw017.py::test_conflict_is_409_with_explicit_error FAILED [ 53%]
+tests/test_sw004_to_sw017.py::test_conflict_leaves_original_untouched_under_concurrency FAILED [ 53%]
+tests/test_sw004_to_sw017.py::test_cancelled_job_is_not_executed_after_retry FAILED [ 54%]
+tests/test_sw004_to_sw017.py::test_cancelled_flag_survives_simulated_crash_recovery FAILED [ 54%]
+tests/test_sw004_to_sw017.py::test_concurrency_cap_limits_simultaneous_executions FAILED [ 55%]
+tests/test_sw004_to_sw017.py::test_session_table_is_capped FAILED        [ 55%]
+tests/test_sw004_to_sw017.py::test_nested_transaction_raises PASSED      [ 56%]
+tests/test_sw004_to_sw017.py::test_transaction_rollback_is_atomic PASSED [ 56%]
+tests/test_sw004_to_sw017.py::test_job_lookup_rejects_non_identifier FAILED [ 56%]
+tests/test_sw004_to_sw017.py::test_job_lookup_accepts_valid_id FAILED    [ 57%]
+tests/test_sw004_to_sw017.py::test_challenge_replay_is_flagged_in_evidence FAILED [ 57%]
+tests/test_sw004_to_sw017.py::test_challenge_wrong_nonce_marks_failed FAILED [ 58%]
+tests/test_sw004_to_sw017.py::test_get_endpoints_do_not_mutate_domain_state FAILED [ 58%]
+tests/test_sw006_config.py::test_settings_json_is_found_in_default_data_dir FAILED [ 59%]
+tests/test_sw006_config.py::test_env_overrides_settings_file FAILED      [ 59%]
+tests/test_sw006_config.py::test_call_site_arguments_win_over_everything PASSED [ 60%]
+tests/test_sw006_config.py::test_data_dir_is_not_frozen_at_import FAILED [ 60%]
+tests/test_sw006_config.py::test_direct_launch_run_sh_and_systemd_resolve_the_same FAILED [ 60%]
+tests/test_sw006_config.py::test_invalid_settings_are_rejected_with_actionable_errors[overrides0] PASSED [ 61%]
+tests/test_sw006_config.py::test_invalid_settings_are_rejected_with_actionable_errors[overrides1] PASSED [ 61%]
+tests/test_sw006_config.py::test_invalid_settings_are_rejected_with_actionable_errors[overrides2] PASSED [ 62%]
+tests/test_sw006_config.py::test_invalid_settings_are_rejected_with_actionable_errors[overrides3] PASSED [ 62%]
+tests/test_sw006_config.py::test_invalid_settings_are_rejected_with_actionable_errors[overrides4] PASSED [ 63%]
+tests/test_sw006_config.py::test_invalid_settings_are_rejected_with_actionable_errors[overrides5] PASSED [ 63%]
+tests/test_sw006_config.py::test_invalid_settings_are_rejected_with_actionable_errors[overrides6] PASSED [ 64%]
+tests/test_sw006_config.py::test_invalid_settings_are_rejected_with_actionable_errors[overrides7] PASSED [ 64%]
+tests/test_sw006_config.py::test_invalid_settings_are_rejected_with_actionable_errors[overrides8] PASSED [ 64%]
+tests/test_sw006_config.py::test_invalid_settings_are_rejected_with_actionable_errors[overrides9] PASSED [ 65%]
+tests/test_sw006_config.py::test_invalid_settings_are_rejected_with_actionable_errors[overrides10] PASSED [ 65%]
+tests/test_sw006_config.py::test_invalid_settings_are_rejected_with_actionable_errors[overrides11] PASSED [ 66%]
+tests/test_sw006_config.py::test_invalid_settings_are_rejected_with_actionable_errors[overrides12] PASSED [ 66%]
+tests/test_sw006_config.py::test_invalid_settings_are_rejected_with_actionable_errors[overrides13] PASSED [ 67%]
+tests/test_sw006_config.py::test_invalid_settings_are_rejected_with_actionable_errors[overrides14] PASSED [ 67%]
+tests/test_sw006_config.py::test_invalid_settings_are_rejected_with_actionable_errors[overrides15] PASSED [ 68%]
+tests/test_sw006_config.py::test_invalid_settings_are_rejected_with_actionable_errors[overrides16] PASSED [ 68%]
+tests/test_sw006_config.py::test_invalid_settings_are_rejected_with_actionable_errors[overrides17] PASSED [ 68%]
+tests/test_sw006_config.py::test_invalid_settings_are_rejected_with_actionable_errors[overrides18] PASSED [ 69%]
+tests/test_sw006_config.py::test_invalid_settings_are_rejected_with_actionable_errors[overrides19] PASSED [ 69%]
+tests/test_sw006_config.py::test_invalid_settings_are_rejected_with_actionable_errors[overrides20] PASSED [ 70%]
+tests/test_sw006_config.py::test_settings_error_names_field_and_value PASSED [ 70%]
+tests/test_sw006_config.py::test_nan_rejected_explicitly PASSED          [ 71%]
+tests/test_sw006_config.py::test_valid_settings_still_accepted PASSED    [ 71%]
+tests/test_sw006_config.py::test_samwise_port_env_is_honoured PASSED     [ 72%]
+tests/test_sw006_config.py::test_run_sh_references_samwise_port_not_port PASSED [ 72%]
+tests/test_sw006_config.py::test_service_and_readme_document_samwise_port PASSED [ 72%]
+tests/test_sw017_to_sw061.py::test_sw017_stale_finish_cannot_overwrite_reowned_job PASSED [ 73%]
+tests/test_sw017_to_sw061.py::test_sw017_stale_finish_cannot_overwrite_completed_result PASSED [ 73%]
+tests/test_sw017_to_sw061.py::test_sw018_stale_failure_handling_cannot_requeue_foreign_job PASSED [ 74%]
+tests/test_sw017_to_sw061.py::test_sw018_own_failure_still_retries PASSED [ 74%]
+tests/test_sw017_to_sw061.py::test_sw020_cancel_is_atomic_and_honest PASSED [ 75%]
+tests/test_sw017_to_sw061.py::test_sw020_cancel_queued_job_atomically PASSED [ 75%]
+tests/test_sw017_to_sw061.py::test_sw020_cancel_completed_job_reports_reality PASSED [ 76%]
+tests/test_sw017_to_sw061.py::test_sw021_checkpoint_detects_lost_lease PASSED [ 76%]
+tests/test_sw017_to_sw061.py::test_sw021_checkpoint_allows_own_live_lease PASSED [ 76%]
+tests/test_sw017_to_sw061.py::test_sw028_recovery_stats_match_reality PASSED [ 77%]
+tests/test_sw017_to_sw061.py::test_sw028_recovery_stats_count_actual_requeues PASSED [ 77%]
+tests/test_sw017_to_sw061.py::test_sw019_approval_release_is_transactional PASSED [ 78%]
+tests/test_sw017_to_sw061.py::test_sw022_approval_recalculates_payload_fingerprint PASSED [ 78%]
+tests/test_sw017_to_sw061.py::test_sw027_no_orphaned_pending_jobs_on_request_failure PASSED [ 79%]
+tests/test_sw017_to_sw061.py::test_sw035_execute_never_commits_outer_transaction PASSED [ 79%]
+tests/test_sw017_to_sw061.py::test_sw035_execute_commits_standalone PASSED [ 80%]
+tests/test_sw017_to_sw061.py::test_sw039_evidence_clear_requires_pin FAILED [ 80%]
+tests/test_sw017_to_sw061.py::test_sw040_session_revoke_requires_pin FAILED [ 80%]
+tests/test_sw017_to_sw061.py::test_sw043_admin_actions_are_attributed_honestly FAILED [ 81%]
+tests/test_sw017_to_sw061.py::test_sw029_timeout_is_part_of_the_fingerprint FAILED [ 81%]
+tests/test_sw017_to_sw061.py::test_sw029_source_is_part_of_the_fingerprint PASSED [ 82%]
+tests/test_sw017_to_sw061.py::test_sw029_identical_retry_still_deduplicates FAILED [ 82%]
+tests/test_sw017_to_sw061.py::test_sw053_html_idempotency_conflict_is_409 FAILED [ 83%]
+tests/test_sw017_to_sw061.py::test_sw023_generation_options_are_bounded PASSED [ 83%]
+tests/test_sw017_to_sw061.py::test_sw036_malformed_health_is_controlled PASSED [ 84%]
+tests/test_sw017_to_sw061.py::test_sw036_valid_health_is_healthy PASSED  [ 84%]
+tests/test_sw017_to_sw061.py::test_sw037_malformed_model_discovery_is_controlled PASSED [ 84%]
+tests/test_sw017_to_sw061.py::test_sw037_valid_model_discovery PASSED    [ 85%]
+tests/test_sw017_to_sw061.py::test_sw038_disabled_adapter_advertises_nothing PASSED [ 85%]
+tests/test_sw017_to_sw061.py::test_sw052_inference_response_validation PASSED [ 86%]
+tests/test_sw017_to_sw061.py::test_sw031_wrong_nonce_replay_is_refused FAILED [ 86%]
+tests/test_sw017_to_sw061.py::test_sw031_correct_nonce_replay_is_flagged FAILED [ 87%]
+tests/test_sw017_to_sw061.py::test_sw034_solve_update_is_status_guarded FAILED [ 87%]
+tests/test_sw017_to_sw061.py::test_sw056_whitespace_is_preserved_exactly FAILED [ 88%]
+tests/test_sw017_to_sw061.py::test_sw056_newline_and_tabs_preserved FAILED [ 88%]
+tests/test_sw017_to_sw061.py::test_sw057_unknown_payload_fields_are_rejected FAILED [ 88%]
+tests/test_sw017_to_sw061.py::test_sw059_json_message_exact_fidelity FAILED [ 89%]
+tests/test_sw017_to_sw061.py::test_sw059_lab_json_post_exact_echo FAILED [ 89%]
+tests/test_sw017_to_sw061.py::test_sw060_oversized_html_input_rejected_not_truncated FAILED [ 90%]
+tests/test_sw017_to_sw061.py::test_sw061_unicode_counts_are_correct FAILED [ 90%]
+tests/test_sw017_to_sw061.py::test_sw033_fractional_integers_rejected PASSED [ 91%]
+tests/test_sw017_to_sw061.py::test_sw033_integral_floats_accepted PASSED [ 91%]
+tests/test_sw017_to_sw061.py::test_sw047_invalid_settings_structures_rejected PASSED [ 92%]
+tests/test_sw017_to_sw061.py::test_sw048_invalid_booleans_rejected PASSED [ 92%]
+tests/test_sw017_to_sw061.py::test_sw048_valid_booleans_accepted PASSED  [ 92%]
+tests/test_sw017_to_sw061.py::test_sw046_symlinked_data_dir_refused FAILED [ 93%]
+tests/test_sw017_to_sw061.py::test_sw046_ownership_checked_and_marker_written FAILED [ 93%]
+tests/test_sw017_to_sw061.py::test_sw024_evidence_failures_are_visible PASSED [ 94%]
+tests/test_sw017_to_sw061.py::test_sw026_job_event_failures_are_visible PASSED [ 94%]
+tests/test_sw017_to_sw061.py::test_sw044_audit_failures_are_visible PASSED [ 95%]
+tests/test_sw017_to_sw061.py::test_sw044_health_exposes_diagnostics FAILED [ 95%]
+tests/test_sw017_to_sw061.py::test_sw032_nonfinite_json_rejected_everywhere FAILED [ 96%]
+tests/test_sw017_to_sw061.py::test_sw032_delay_rejects_nonfinite_seconds FAILED [ 96%]
+tests/test_sw017_to_sw061.py::test_sw041_malformed_origin_is_403_not_500 FAILED [ 96%]
+tests/test_sw017_to_sw061.py::test_sw025_get_side_effects_documented_and_session_preserving FAILED [ 97%]
+tests/test_version.py::test_package_version PASSED                       [ 97%]
+tests/test_version.py::test_api_version_matches FAILED                   [ 98%]
+tests/test_version.py::test_health_version_matches FAILED                [ 98%]
+tests/test_version.py::test_html_footer_version_matches FAILED           [ 99%]
+tests/test_version.py::test_capabilities_schema_version_matches FAILED   [ 99%]
+tests/test_version.py::test_version_string_format PASSED                 [100%]
+
+================================== FAILURES ===================================
+____________________ test_adapter_check_endpoint_contract _____________________
+tests\test_adapters.py:62: in test_adapter_check_endpoint_contract
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+____________ test_ollama_job_requires_approval_and_runs_after_pin _____________
+tests\test_adapters.py:75: in test_ollama_job_requires_approval_and_runs_after_pin
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+________________________ test_ollama_job_deny_cancels _________________________
+tests\test_adapters.py:112: in test_ollama_job_deny_cancels
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+_________________ test_ollama_job_unknown_model_fails_clearly _________________
+tests\test_adapters.py:127: in test_ollama_job_unknown_model_fails_clearly
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+____________________ test_adapter_toggle_via_settings_form ____________________
+tests\test_adapters.py:153: in test_adapter_toggle_via_settings_form
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+____________________________ test_health_contract _____________________________
+tests\test_api_contracts.py:14: in test_health_contract
+    assert r.status_code == 200
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+____________________________ test_version_contract ____________________________
+tests\test_api_contracts.py:29: in test_version_contract
+    assert r.status_code == 200
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+_________________________ test_capabilities_contract __________________________
+tests\test_api_contracts.py:42: in test_capabilities_contract
+    assert r.status_code == 200
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+______________________ test_unknown_job_returns_404_json ______________________
+tests\test_api_contracts.py:60: in test_unknown_job_returns_404_json
+    assert r.status_code == 404
+E   assert 403 == 404
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+___________________________ test_jobs_list_contract ___________________________
+tests\test_api_contracts.py:67: in test_jobs_list_contract
+    assert r.status_code == 200
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+__________________________ test_messages_validation ___________________________
+tests\test_api_contracts.py:77: in test_messages_validation
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+_____________________ test_messages_list_and_persistence ______________________
+tests\test_api_contracts.py:94: in test_messages_list_and_persistence
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+___________________________ test_invalid_json_body ____________________________
+tests\test_api_contracts.py:102: in test_invalid_json_body
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+_____________________ test_unsafe_method_on_read_endpoint _____________________
+tests\test_api_contracts.py:110: in test_unsafe_method_on_read_endpoint
+    assert client.post("/api/health").status_code == 405
+E   AssertionError: assert 403 == 405
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+E    +    where <Response [403 Forbidden]> = post('/api/health')
+E    +      where post = <starlette.testclient.TestClient object at 0x00000208C0E127A0>.post
+______________________ test_evidence_recorded_for_health ______________________
+tests\test_api_contracts.py:114: in test_evidence_recorded_for_health
+    before = client.get("/api/lab/evidence?kind=health.read").json()["items"]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'items'
+___________________ test_evidence_recorded_for_jobs_create ____________________
+tests\test_api_contracts.py:125: in test_evidence_recorded_for_jobs_create
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+___________________________ test_audit_records_post ___________________________
+tests\test_api_contracts.py:133: in test_audit_records_post
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+_________________________ test_adapters_list_contract _________________________
+tests\test_api_contracts.py:143: in test_adapters_list_contract
+    assert r.status_code == 200
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+______________________ test_job_create_and_read_contract ______________________
+tests\test_api_contracts.py:151: in test_job_create_and_read_contract
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+_______________________ test_all_pages_render_with_nav ________________________
+tests\test_forms.py:15: in test_all_pages_render_with_nav
+    assert r.status_code == 200, f"{page} failed: {r.status_code}"
+E   AssertionError: / failed: 403
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+_______________________ test_html_form_post_round_trip ________________________
+tests\test_forms.py:24: in test_html_form_post_round_trip
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+__________________ test_html_form_post_rejects_empty_message __________________
+tests\test_forms.py:42: in test_html_form_post_rejects_empty_message
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+______________________ test_persistent_message_via_form _______________________
+tests\test_forms.py:48: in test_persistent_message_via_form
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+_____________________ test_persistent_counter_increments ______________________
+tests\test_forms.py:57: in test_persistent_counter_increments
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+_____________________ test_challenge_response_full_cycle ______________________
+tests\test_forms.py:69: in test_challenge_response_full_cycle
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+_____________________ test_task_creation_form_end_to_end ______________________
+tests\test_forms.py:106: in test_task_creation_form_end_to_end
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+_______________________ test_job_lookup_form_redirects ________________________
+tests\test_forms.py:123: in test_job_lookup_form_redirects
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+_____________________ test_session_persistence_experiment _____________________
+tests\test_forms.py:136: in test_session_persistence_experiment
+    assert "new session" in first.text or "session retained" in first.text
+E   AssertionError: assert ('new session' in 'Non-local peer: Only loopback peers are accepted.' or 'session retained' in 'Non-local peer: Only loopback peers are accepted.')
+E    +  where 'Non-local peer: Only loopback peers are accepted.' = <Response [403 Forbidden]>.text
+E    +  and   'Non-local peer: Only loopback peers are accepted.' = <Response [403 Forbidden]>.text
+__________________ test_audio_experiment_serves_bundled_tone __________________
+tests\test_forms.py:145: in test_audio_experiment_serves_bundled_tone
+    assert r.status_code == 200
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+____________________ test_evidence_viewer_page_and_filter _____________________
+tests\test_forms.py:154: in test_evidence_viewer_page_and_filter
+    assert page.status_code == 200
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+______________________ test_results_page_lists_completed ______________________
+tests\test_forms.py:162: in test_results_page_lists_completed
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+________________________ test_docs_page_renders_skill _________________________
+tests\test_forms.py:184: in test_docs_page_renders_skill
+    assert page.status_code == 200
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+_______________________ test_echo_completes_with_result _______________________
+tests\test_jobs_engine.py:19: in test_echo_completes_with_result
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+__________________________ test_transform_operations __________________________
+tests\test_jobs_engine.py:29: in test_transform_operations
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+__________________ test_transform_rejects_unknown_operation ___________________
+tests\test_jobs_engine.py:47: in test_transform_rejects_unknown_operation
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+___________________________ test_delayed_completion ___________________________
+tests\test_jobs_engine.py:56: in test_delayed_completion
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+____________________ test_idempotency_key_returns_same_job ____________________
+tests\test_jobs_engine.py:68: in test_idempotency_key_returns_same_job
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+_______________________ test_idempotency_key_validation _______________________
+tests\test_jobs_engine.py:92: in test_idempotency_key_validation
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+_______________ test_unknown_kind_rejected_with_allowlist_hint ________________
+tests\test_jobs_engine.py:100: in test_unknown_kind_rejected_with_allowlist_hint
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+_______________________ test_invalid_payloads_rejected ________________________
+tests\test_jobs_engine.py:107: in test_invalid_payloads_rejected
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+________________ test_concurrent_submissions_all_execute_once _________________
+tests\test_jobs_engine.py:126: in test_concurrent_submissions_all_execute_once
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+__________ test_concurrent_duplicate_idempotency_key_creates_one_job __________
+tests\test_jobs_engine.py:141: in test_concurrent_duplicate_idempotency_key_creates_one_job
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+___________________________ test_cancel_queued_job ____________________________
+tests\test_jobs_engine.py:160: in test_cancel_queued_job
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+________________________ test_cancel_running_delay_job ________________________
+tests\test_jobs_engine.py:178: in test_cancel_running_delay_job
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+______________________ test_cancel_terminal_job_refused _______________________
+tests\test_jobs_engine.py:192: in test_cancel_terminal_job_refused
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+______________________ test_bounded_retries_then_failure ______________________
+tests\test_jobs_engine.py:200: in test_bounded_retries_then_failure
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+____________________ test_job_timeout_fails_after_retries _____________________
+tests\test_jobs_engine.py:212: in test_job_timeout_fails_after_retries
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+_______________________ test_timeout_clamped_to_bounds ________________________
+tests\test_jobs_engine.py:222: in test_timeout_clamped_to_bounds
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+___________________________ test_job_events_history ___________________________
+tests\test_jobs_engine.py:231: in test_job_events_history
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+______________ test_stuck_running_job_is_requeued_and_completes _______________
+samwise_companion\config.py:452: in ensure_data_dir
+    directory.mkdir(mode=0o700, parents=True, exist_ok=False)
+C:\Python314\Lib\pathlib\__init__.py:1011: in mkdir
+    os.mkdir(self, mode)
+E   FileExistsError: [WinError 183] Cannot create a file when that file already exists: 'C:\\Users\\kayoc\\.zcode\\workspace\\default\\samwise-audit\\scratch\\intermediate\\pytest-of-kayoc\\pytest-0\\test_stuck_running_job_is_requ0\\data'
+
+During handling of the above exception, another exception occurred:
+tests\test_recovery.py:27: in test_stuck_running_job_is_requeued_and_completes
+    app = create_app(settings)
+          ^^^^^^^^^^^^^^^^^^^^
+samwise_companion\web\app.py:153: in create_app
+    ensure_data_dir(settings)
+samwise_companion\config.py:454: in ensure_data_dir
+    return validate_owned_data_dir(directory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+samwise_companion\config.py:414: in validate_owned_data_dir
+    raise SettingsError(f"unmarked data directory {directory}; choose a fresh directory")
+E   samwise_companion.config.SettingsError: unmarked data directory C:\Users\kayoc\.zcode\workspace\default\samwise-audit\scratch\intermediate\pytest-of-kayoc\pytest-0\test_stuck_running_job_is_requ0\data; choose a fresh directory
+_____________ test_stuck_running_job_with_exhausted_budget_fails ______________
+samwise_companion\config.py:452: in ensure_data_dir
+    directory.mkdir(mode=0o700, parents=True, exist_ok=False)
+C:\Python314\Lib\pathlib\__init__.py:1011: in mkdir
+    os.mkdir(self, mode)
+E   FileExistsError: [WinError 183] Cannot create a file when that file already exists: 'C:\\Users\\kayoc\\.zcode\\workspace\\default\\samwise-audit\\scratch\\intermediate\\pytest-of-kayoc\\pytest-0\\test_stuck_running_job_with_ex0\\data'
+
+During handling of the above exception, another exception occurred:
+tests\test_recovery.py:38: in test_stuck_running_job_with_exhausted_budget_fails
+    app = create_app(settings)
+          ^^^^^^^^^^^^^^^^^^^^
+samwise_companion\web\app.py:153: in create_app
+    ensure_data_dir(settings)
+samwise_companion\config.py:454: in ensure_data_dir
+    return validate_owned_data_dir(directory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+samwise_companion\config.py:414: in validate_owned_data_dir
+    raise SettingsError(f"unmarked data directory {directory}; choose a fresh directory")
+E   samwise_companion.config.SettingsError: unmarked data directory C:\Users\kayoc\.zcode\workspace\default\samwise-audit\scratch\intermediate\pytest-of-kayoc\pytest-0\test_stuck_running_job_with_ex0\data; choose a fresh directory
+________________________ test_messages_survive_restart ________________________
+tests\test_recovery.py:52: in test_messages_survive_restart
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+____________________ test_queued_jobs_resume_after_restart ____________________
+samwise_companion\config.py:452: in ensure_data_dir
+    directory.mkdir(mode=0o700, parents=True, exist_ok=False)
+C:\Python314\Lib\pathlib\__init__.py:1011: in mkdir
+    os.mkdir(self, mode)
+E   FileExistsError: [WinError 183] Cannot create a file when that file already exists: 'C:\\Users\\kayoc\\.zcode\\workspace\\default\\samwise-audit\\scratch\\intermediate\\pytest-of-kayoc\\pytest-0\\test_queued_jobs_resume_after_0\\data'
+
+During handling of the above exception, another exception occurred:
+tests\test_recovery.py:70: in test_queued_jobs_resume_after_restart
+    app = create_app(settings)
+          ^^^^^^^^^^^^^^^^^^^^
+samwise_companion\web\app.py:153: in create_app
+    ensure_data_dir(settings)
+samwise_companion\config.py:454: in ensure_data_dir
+    return validate_owned_data_dir(directory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+samwise_companion\config.py:414: in validate_owned_data_dir
+    raise SettingsError(f"unmarked data directory {directory}; choose a fresh directory")
+E   samwise_companion.config.SettingsError: unmarked data directory C:\Users\kayoc\.zcode\workspace\default\samwise-audit\scratch\intermediate\pytest-of-kayoc\pytest-0\test_queued_jobs_resume_after_0\data; choose a fresh directory
+______________ test_pending_approval_jobs_persist_across_restart ______________
+tests\test_recovery.py:81: in test_pending_approval_jobs_persist_across_restart
+    get_csrf(client)
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+_________________ test_database_file_permissions_restrictive __________________
+tests\test_recovery.py:102: in test_database_file_permissions_restrictive
+    assert stat_mod.S_IMODE(db_stat.st_mode) == 0o600
+E   AssertionError: assert 438 == 384
+E    +  where 438 = <built-in function S_IMODE>(33206)
+E    +    where <built-in function S_IMODE> = <module 'stat' (frozen)>.S_IMODE
+E    +    and   33206 = os.stat_result(st_mode=33206, st_ino=4503599629245729, st_dev=10097342283792203568, st_nlink=1, st_uid=0, st_gid=0, st_size=114688, st_atime=1796369859, st_mtime=1796369859, st_ctime=1796369859).st_mode
+____________________ test_v1_database_is_migrated_in_place ____________________
+samwise_companion\config.py:452: in ensure_data_dir
+    directory.mkdir(mode=0o700, parents=True, exist_ok=False)
+C:\Python314\Lib\pathlib\__init__.py:1011: in mkdir
+    os.mkdir(self, mode)
+E   FileExistsError: [WinError 183] Cannot create a file when that file already exists: 'C:\\Users\\kayoc\\.zcode\\workspace\\default\\samwise-audit\\scratch\\intermediate\\pytest-of-kayoc\\pytest-0\\test_v1_database_is_migrated_i0\\data'
+
+During handling of the above exception, another exception occurred:
+tests\test_recovery.py:141: in test_v1_database_is_migrated_in_place
+    app = create_app(settings)
+          ^^^^^^^^^^^^^^^^^^^^
+samwise_companion\web\app.py:153: in create_app
+    ensure_data_dir(settings)
+samwise_companion\config.py:454: in ensure_data_dir
+    return validate_owned_data_dir(directory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+samwise_companion\config.py:414: in validate_owned_data_dir
+    raise SettingsError(f"unmarked data directory {directory}; choose a fresh directory")
+E   samwise_companion.config.SettingsError: unmarked data directory C:\Users\kayoc\.zcode\workspace\default\samwise-audit\scratch\intermediate\pytest-of-kayoc\pytest-0\test_v1_database_is_migrated_i0\data; choose a fresh directory
+______________________ test_localhost_variants_accepted _______________________
+tests\test_security.py:19: in test_localhost_variants_accepted
+    assert r.status_code == 200
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+___________________ test_untrusted_origin_rejected_on_post ____________________
+tests\test_security.py:30: in test_untrusted_origin_rejected_on_post
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+________________________ test_trusted_origin_accepted _________________________
+tests\test_security.py:40: in test_trusted_origin_accepted
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+___________________ test_cross_site_fetch_metadata_rejected ___________________
+tests\test_security.py:47: in test_cross_site_fetch_metadata_rejected
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+______________________ test_csrf_missing_token_rejected _______________________
+tests\test_security.py:56: in test_csrf_missing_token_rejected
+    assert "csrf" in r.json()["detail"].lower() or "session" in r.json()["detail"].lower()
+E   AssertionError: assert ('csrf' in 'only loopback peers are accepted.' or 'session' in 'only loopback peers are accepted.')
+E    +  where 'only loopback peers are accepted.' = <built-in method lower of str object at 0x00000208C37D2C40>()
+E    +    where <built-in method lower of str object at 0x00000208C37D2C40> = 'Only loopback peers are accepted.'.lower
+E    +  and   'only loopback peers are accepted.' = <built-in method lower of str object at 0x00000208C37121A0>()
+E    +    where <built-in method lower of str object at 0x00000208C37121A0> = 'Only loopback peers are accepted.'.lower
+_______________________ test_csrf_wrong_token_rejected ________________________
+tests\test_security.py:60: in test_csrf_wrong_token_rejected
+    get_csrf(client)  # establish session
+    ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+______________________ test_csrf_token_is_session_bound _______________________
+tests\test_security.py:68: in test_csrf_token_is_session_bound
+    token_a = get_csrf(client)
+              ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+________________________ test_oversized_body_rejected _________________________
+tests\test_security.py:80: in test_oversized_body_rejected
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+__________________________ test_session_cookie_flags __________________________
+tests\test_security.py:90: in test_session_cookie_flags
+    assert "HttpOnly" in set_cookie
+E   AssertionError: assert 'HttpOnly' in ''
+__________________ test_api_gets_do_not_reset_session_state ___________________
+tests\test_security.py:97: in test_api_gets_do_not_reset_session_state
+    before = client.get("/api/lab/evidence").json()["items"]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'items'
+________________________ test_rejected_post_is_audited ________________________
+tests\test_security.py:108: in test_rejected_post_is_audited
+    entries = client.get("/api/audit?limit=50").json()["items"]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'items'
+__________________ test_settings_pin_flow_and_approval_gate ___________________
+tests\test_security.py:114: in test_settings_pin_flow_and_approval_gate
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+___________________ test_approval_page_hidden_until_pin_set ___________________
+tests\test_security.py:189: in test_approval_page_hidden_until_pin_set
+    assert "approvals disabled" in page.text
+E   AssertionError: assert 'approvals disabled' in 'Non-local peer: Only loopback peers are accepted.'
+E    +  where 'Non-local peer: Only loopback peers are accepted.' = <Response [403 Forbidden]>.text
+________________ test_sensitive_job_without_adapter_disallowed ________________
+tests\test_security.py:196: in test_sensitive_job_without_adapter_disallowed
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+___________________ test_csrf_failure_on_form_returns_html ____________________
+tests\test_security.py:206: in test_csrf_failure_on_form_returns_html
+    get_csrf(client)
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+____________________ test_validation_error_page_for_forms _____________________
+tests\test_security.py:214: in test_validation_error_page_for_forms
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+________________________________ test_404_page ________________________________
+tests\test_security.py:223: in test_404_page
+    assert r.status_code == 404
+E   assert 403 == 404
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+_____________________ test_first_pin_requires_setup_token _____________________
+tests\test_sw001_approvals.py:26: in test_first_pin_requires_setup_token
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+_________________________ test_setup_token_lifecycle __________________________
+tests\test_sw001_approvals.py:36: in test_setup_token_lifecycle
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+______________________ test_adapter_enable_requires_pin _______________________
+tests\test_sw001_approvals.py:82: in test_adapter_enable_requires_pin
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+_______________ test_approval_request_binding_expiry_single_use _______________
+tests\test_sw001_approvals.py:127: in test_approval_request_binding_expiry_single_use
+    job = wait_job(client, job_id)
+          ^^^^^^^^^^^^^^^^^^^^^^^^
+tests\conftest.py:84: in wait_job
+    assert r.status_code == 200, f"job {job_id} lookup failed: {r.status_code}"
+E   AssertionError: job job_29a3255363e94196a8b82b742f6d0c87 lookup failed: 403
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+______________________ test_denial_is_final_and_audited _______________________
+tests\test_sw001_approvals.py:158: in test_denial_is_final_and_audited
+    entries = client.get("/api/audit?limit=30").json()["items"]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'items'
+___________________ test_wrong_pin_is_rejected_and_audited ____________________
+tests\test_sw001_approvals.py:168: in test_wrong_pin_is_rejected_and_audited
+    entries = client.get("/api/audit?limit=30").json()["items"]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'items'
+____________________ test_api_job_includes_approval_facts _____________________
+tests\test_sw001_approvals.py:175: in test_api_job_includes_approval_facts
+    get_csrf(client)
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+_________ test_same_payload_same_key_returns_original_across_restart __________
+tests\test_sw004_to_sw017.py:15: in test_same_payload_same_key_returns_original_across_restart
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+__________________ test_conflict_is_409_with_explicit_error ___________________
+tests\test_sw004_to_sw017.py:31: in test_conflict_is_409_with_explicit_error
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+__________ test_conflict_leaves_original_untouched_under_concurrency __________
+tests\test_sw004_to_sw017.py:50: in test_conflict_leaves_original_untouched_under_concurrency
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+_______________ test_cancelled_job_is_not_executed_after_retry ________________
+tests\test_sw004_to_sw017.py:70: in test_cancelled_job_is_not_executed_after_retry
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+____________ test_cancelled_flag_survives_simulated_crash_recovery ____________
+tests\test_sw004_to_sw017.py:102: in test_cancelled_flag_survives_simulated_crash_recovery
+    job = wait_job(client, job_id, states=("cancelled",))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\conftest.py:84: in wait_job
+    assert r.status_code == 200, f"job {job_id} lookup failed: {r.status_code}"
+E   AssertionError: job job_2ab2d386195040f7ada9aa8b13d8351d lookup failed: 403
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+_____________ test_concurrency_cap_limits_simultaneous_executions _____________
+tests\test_sw004_to_sw017.py:114: in test_concurrency_cap_limits_simultaneous_executions
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+________________________ test_session_table_is_capped _________________________
+tests\test_sw004_to_sw017.py:141: in test_session_table_is_capped
+    assert "session retained" in page.text or "new session" in page.text
+E   AssertionError: assert ('session retained' in 'Non-local peer: Only loopback peers are accepted.' or 'new session' in 'Non-local peer: Only loopback peers are accepted.')
+E    +  where 'Non-local peer: Only loopback peers are accepted.' = <Response [403 Forbidden]>.text
+E    +  and   'Non-local peer: Only loopback peers are accepted.' = <Response [403 Forbidden]>.text
+___________________ test_job_lookup_rejects_non_identifier ____________________
+tests\test_sw004_to_sw017.py:185: in test_job_lookup_rejects_non_identifier
+    assert r.status_code == 400
+E   assert 403 == 400
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+______________________ test_job_lookup_accepts_valid_id _______________________
+tests\test_sw004_to_sw017.py:192: in test_job_lookup_accepts_valid_id
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+________________ test_challenge_replay_is_flagged_in_evidence _________________
+tests\test_sw004_to_sw017.py:206: in test_challenge_replay_is_flagged_in_evidence
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+___________________ test_challenge_wrong_nonce_marks_failed ___________________
+tests\test_sw004_to_sw017.py:224: in test_challenge_wrong_nonce_marks_failed
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+________________ test_get_endpoints_do_not_mutate_domain_state ________________
+tests\test_sw004_to_sw017.py:245: in test_get_endpoints_do_not_mutate_domain_state
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+_______________ test_settings_json_is_found_in_default_data_dir _______________
+tests\test_sw006_config.py:33: in test_settings_json_is_found_in_default_data_dir
+    assert settings.port == 9999
+E   AssertionError: assert 8787 == 9999
+E    +  where 8787 = Settings(host='127.0.0.1', port=8787, data_dir=WindowsPath('C:/Users/kayoc/AppData/Local/samwise-companion'), max_body_bytes=262144, session_cookie='samwise_session', session_ttl_seconds=604800, session_max_active=256, job_max_attempts=3, job_poll_seconds=0.25, job_backoff_base_seconds=1.0, job_backoff_max_seconds=30.0, job_timeout_min_seconds=1.0, job_timeout_max_seconds=600.0, job_lease_seconds=30.0, max_concurrent_jobs=4, approval_ttl_seconds=900, ollama_base_url='http://127.0.0.1:11434', ollama_enabled=False, ollama_health_timeout_seconds=3.0, ollama_job_timeout_seconds=120.0, ollama_max_prompt_chars=8000).port
+______________________ test_env_overrides_settings_file _______________________
+tests\test_sw006_config.py:43: in test_env_overrides_settings_file
+    settings = load_settings()
+               ^^^^^^^^^^^^^^^
+samwise_companion\config.py:304: in load_settings
+    validate_owned_data_dir(resolved_dir)
+samwise_companion\config.py:414: in validate_owned_data_dir
+    raise SettingsError(f"unmarked data directory {directory}; choose a fresh directory")
+E   samwise_companion.config.SettingsError: unmarked data directory C:\Users\kayoc\.zcode\workspace\default\samwise-audit\scratch\intermediate\pytest-of-kayoc\pytest-0\test_env_overrides_settings_fi0\data; choose a fresh directory
+____________________ test_data_dir_is_not_frozen_at_import ____________________
+tests\test_sw006_config.py:65: in test_data_dir_is_not_frozen_at_import
+    assert first != second
+E   AssertionError: assert WindowsPath('C:/Users/kayoc/AppData/Local/samwise-companion') != WindowsPath('C:/Users/kayoc/AppData/Local/samwise-companion')
+___________ test_direct_launch_run_sh_and_systemd_resolve_the_same ____________
+tests\test_sw006_config.py:74: in test_direct_launch_run_sh_and_systemd_resolve_the_same
+    assert resolve_data_dir() == expected
+E   AssertionError: assert WindowsPath('C:/Users/kayoc/AppData/Local/samwise-companion') == WindowsPath('C:/Users/kayoc/.zcode/workspace/default/samwise-audit/scratch/intermediate/pytest-of-kayoc/pytest-0/test_direct_launch_run_sh_and_0/home/.local/share/samwise-companion')
+E    +  where WindowsPath('C:/Users/kayoc/AppData/Local/samwise-companion') = resolve_data_dir()
+___________________ test_sw039_evidence_clear_requires_pin ____________________
+tests\test_sw017_to_sw061.py:315: in test_sw039_evidence_clear_requires_pin
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+___________________ test_sw040_session_revoke_requires_pin ____________________
+tests\test_sw017_to_sw061.py:332: in test_sw040_session_revoke_requires_pin
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+______________ test_sw043_admin_actions_are_attributed_honestly _______________
+tests\test_sw017_to_sw061.py:350: in test_sw043_admin_actions_are_attributed_honestly
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+________________ test_sw029_timeout_is_part_of_the_fingerprint ________________
+tests\test_sw017_to_sw061.py:379: in test_sw029_timeout_is_part_of_the_fingerprint
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+________________ test_sw029_identical_retry_still_deduplicates ________________
+tests\test_sw017_to_sw061.py:410: in test_sw029_identical_retry_still_deduplicates
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+_________________ test_sw053_html_idempotency_conflict_is_409 _________________
+tests\test_sw017_to_sw061.py:423: in test_sw053_html_idempotency_conflict_is_409
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+__________________ test_sw031_wrong_nonce_replay_is_refused ___________________
+tests\test_sw017_to_sw061.py:534: in test_sw031_wrong_nonce_replay_is_refused
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+_________________ test_sw031_correct_nonce_replay_is_flagged __________________
+tests\test_sw017_to_sw061.py:551: in test_sw031_correct_nonce_replay_is_flagged
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+__________________ test_sw034_solve_update_is_status_guarded __________________
+tests\test_sw017_to_sw061.py:568: in test_sw034_solve_update_is_status_guarded
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+_________________ test_sw056_whitespace_is_preserved_exactly __________________
+tests\test_sw017_to_sw061.py:588: in test_sw056_whitespace_is_preserved_exactly
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+____________________ test_sw056_newline_and_tabs_preserved ____________________
+tests\test_sw017_to_sw061.py:602: in test_sw056_newline_and_tabs_preserved
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+_______________ test_sw057_unknown_payload_fields_are_rejected ________________
+tests\test_sw017_to_sw061.py:616: in test_sw057_unknown_payload_fields_are_rejected
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+___________________ test_sw059_json_message_exact_fidelity ____________________
+tests\test_sw017_to_sw061.py:626: in test_sw059_json_message_exact_fidelity
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+_____________________ test_sw059_lab_json_post_exact_echo _____________________
+tests\test_sw017_to_sw061.py:635: in test_sw059_lab_json_post_exact_echo
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+___________ test_sw060_oversized_html_input_rejected_not_truncated ____________
+tests\test_sw017_to_sw061.py:646: in test_sw060_oversized_html_input_rejected_not_truncated
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+____________________ test_sw061_unicode_counts_are_correct ____________________
+tests\test_sw017_to_sw061.py:657: in test_sw061_unicode_counts_are_correct
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+____________________ test_sw046_symlinked_data_dir_refused ____________________
+tests\test_sw017_to_sw061.py:726: in test_sw046_symlinked_data_dir_refused
+    link.symlink_to(victim)
+C:\Python314\Lib\pathlib\__init__.py:1213: in symlink_to
+    os.symlink(target, self, target_is_directory)
+E   OSError: [WinError 1314] A required privilege is not held by the client: 'C:\\Users\\kayoc\\.zcode\\workspace\\default\\samwise-audit\\scratch\\intermediate\\pytest-of-kayoc\\pytest-0\\test_sw046_symlinked_data_dir_0\\home\\victim' -> 'C:\\Users\\kayoc\\.zcode\\workspace\\default\\samwise-audit\\scratch\\intermediate\\pytest-of-kayoc\\pytest-0\\test_sw046_symlinked_data_dir_0\\home\\data-link'
+_______________ test_sw046_ownership_checked_and_marker_written _______________
+tests\test_sw017_to_sw061.py:740: in test_sw046_ownership_checked_and_marker_written
+    assert stat_mod.S_IMODE(data.stat().st_mode) == 0o700
+E   AssertionError: assert 511 == 448
+E    +  where 511 = <built-in function S_IMODE>(16895)
+E    +    where <built-in function S_IMODE> = <module 'stat' (frozen)>.S_IMODE
+E    +    and   16895 = os.stat_result(st_mode=16895, st_ino=6755399442934587, st_dev=10097342283792203568, st_nlink=1, st_uid=0, st_gid=0, st_size=0, st_atime=1796369871, st_mtime=1796369871, st_ctime=1796369871).st_mode
+E    +      where os.stat_result(st_mode=16895, st_ino=6755399442934587, st_dev=10097342283792203568, st_nlink=1, st_uid=0, st_gid=0, st_size=0, st_atime=1796369871, st_mtime=1796369871, st_ctime=1796369871) = stat()
+E    +        where stat = WindowsPath('C:/Users/kayoc/.zcode/workspace/default/samwise-audit/scratch/intermediate/pytest-of-kayoc/pytest-0/test_sw046_ownership_checked_a0/data').stat
+____________________ test_sw044_health_exposes_diagnostics ____________________
+tests\test_sw017_to_sw061.py:827: in test_sw044_health_exposes_diagnostics
+    assert body["diagnostics"] == {"evidence_write_failures": 0,
+           ^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'diagnostics'
+________________ test_sw032_nonfinite_json_rejected_everywhere ________________
+tests\test_sw017_to_sw061.py:852: in test_sw032_nonfinite_json_rejected_everywhere
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+_________________ test_sw032_delay_rejects_nonfinite_seconds __________________
+tests\test_sw017_to_sw061.py:866: in test_sw032_delay_rejects_nonfinite_seconds
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+_________________ test_sw041_malformed_origin_is_403_not_500 __________________
+tests\test_sw017_to_sw061.py:873: in test_sw041_malformed_origin_is_403_not_500
+    token = get_csrf(client)
+            ^^^^^^^^^^^^^^^^
+tests\conftest.py:57: in get_csrf
+    assert r.status_code == 200, r.text[:400]
+E   AssertionError: Non-local peer: Only loopback peers are accepted.
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+________ test_sw025_get_side_effects_documented_and_session_preserving ________
+tests\test_sw017_to_sw061.py:892: in test_sw025_get_side_effects_documented_and_session_preserving
+    assert (before["last_seen_at"], before["expires_at"]) == (after["last_seen_at"], after["expires_at"]), \
+            ^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+__________________________ test_api_version_matches ___________________________
+tests\test_version.py:17: in test_api_version_matches
+    assert body["version"] == __version__
+           ^^^^^^^^^^^^^^^
+E   KeyError: 'version'
+_________________________ test_health_version_matches _________________________
+tests\test_version.py:22: in test_health_version_matches
+    assert body["version"] == __version__
+           ^^^^^^^^^^^^^^^
+E   KeyError: 'version'
+______________________ test_html_footer_version_matches _______________________
+tests\test_version.py:28: in test_html_footer_version_matches
+    assert f"v{__version__}" in r.text
+E   AssertionError: assert 'v0.1.3' in 'Non-local peer: Only loopback peers are accepted.'
+E    +  where 'Non-local peer: Only loopback peers are accepted.' = <Response [403 Forbidden]>.text
+__________________ test_capabilities_schema_version_matches ___________________
+tests\test_version.py:33: in test_capabilities_schema_version_matches
+    directory = client.get("/api/capabilities").json()["directory"]
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'directory'
+=========================== short test summary info ===========================
+FAILED tests/test_adapters.py::test_adapter_check_endpoint_contract - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_adapters.py::test_ollama_job_requires_approval_and_runs_after_pin - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_adapters.py::test_ollama_job_deny_cancels - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_adapters.py::test_ollama_job_unknown_model_fails_clearly - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_adapters.py::test_adapter_toggle_via_settings_form - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_api_contracts.py::test_health_contract - assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_api_contracts.py::test_version_contract - assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_api_contracts.py::test_capabilities_contract - assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_api_contracts.py::test_unknown_job_returns_404_json - assert 403 == 404
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_api_contracts.py::test_jobs_list_contract - assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_api_contracts.py::test_messages_validation - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_api_contracts.py::test_messages_list_and_persistence - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_api_contracts.py::test_invalid_json_body - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_api_contracts.py::test_unsafe_method_on_read_endpoint - AssertionError: assert 403 == 405
+ +  where 403 = <Response [403 Forbidden]>.status_code
+ +    where <Response [403 Forbidden]> = post('/api/health')
+ +      where post = <starlette.testclient.TestClient object at 0x00000208C0E127A0>.post
+FAILED tests/test_api_contracts.py::test_evidence_recorded_for_health - KeyError: 'items'
+FAILED tests/test_api_contracts.py::test_evidence_recorded_for_jobs_create - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_api_contracts.py::test_audit_records_post - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_api_contracts.py::test_adapters_list_contract - assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_api_contracts.py::test_job_create_and_read_contract - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_forms.py::test_all_pages_render_with_nav - AssertionError: / failed: 403
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_forms.py::test_html_form_post_round_trip - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_forms.py::test_html_form_post_rejects_empty_message - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_forms.py::test_persistent_message_via_form - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_forms.py::test_persistent_counter_increments - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_forms.py::test_challenge_response_full_cycle - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_forms.py::test_task_creation_form_end_to_end - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_forms.py::test_job_lookup_form_redirects - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_forms.py::test_session_persistence_experiment - AssertionError: assert ('new session' in 'Non-local peer: Only loopback peers are accepted.' or 'session retained' in 'Non-local peer: Only loopback peers are accepted.')
+ +  where 'Non-local peer: Only loopback peers are accepted.' = <Response [403 Forbidden]>.text
+ +  and   'Non-local peer: Only loopback peers are accepted.' = <Response [403 Forbidden]>.text
+FAILED tests/test_forms.py::test_audio_experiment_serves_bundled_tone - assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_forms.py::test_evidence_viewer_page_and_filter - assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_forms.py::test_results_page_lists_completed - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_forms.py::test_docs_page_renders_skill - assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_jobs_engine.py::test_echo_completes_with_result - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_jobs_engine.py::test_transform_operations - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_jobs_engine.py::test_transform_rejects_unknown_operation - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_jobs_engine.py::test_delayed_completion - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_jobs_engine.py::test_idempotency_key_returns_same_job - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_jobs_engine.py::test_idempotency_key_validation - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_jobs_engine.py::test_unknown_kind_rejected_with_allowlist_hint - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_jobs_engine.py::test_invalid_payloads_rejected - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_jobs_engine.py::test_concurrent_submissions_all_execute_once - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_jobs_engine.py::test_concurrent_duplicate_idempotency_key_creates_one_job - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_jobs_engine.py::test_cancel_queued_job - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_jobs_engine.py::test_cancel_running_delay_job - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_jobs_engine.py::test_cancel_terminal_job_refused - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_jobs_engine.py::test_bounded_retries_then_failure - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_jobs_engine.py::test_job_timeout_fails_after_retries - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_jobs_engine.py::test_timeout_clamped_to_bounds - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_jobs_engine.py::test_job_events_history - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_recovery.py::test_stuck_running_job_is_requeued_and_completes - samwise_companion.config.SettingsError: unmarked data directory C:\Users\kayoc\.zcode\workspace\default\samwise-audit\scratch\intermediate\pytest-of-kayoc\pytest-0\test_stuck_running_job_is_requ0\data; choose a fresh directory
+FAILED tests/test_recovery.py::test_stuck_running_job_with_exhausted_budget_fails - samwise_companion.config.SettingsError: unmarked data directory C:\Users\kayoc\.zcode\workspace\default\samwise-audit\scratch\intermediate\pytest-of-kayoc\pytest-0\test_stuck_running_job_with_ex0\data; choose a fresh directory
+FAILED tests/test_recovery.py::test_messages_survive_restart - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_recovery.py::test_queued_jobs_resume_after_restart - samwise_companion.config.SettingsError: unmarked data directory C:\Users\kayoc\.zcode\workspace\default\samwise-audit\scratch\intermediate\pytest-of-kayoc\pytest-0\test_queued_jobs_resume_after_0\data; choose a fresh directory
+FAILED tests/test_recovery.py::test_pending_approval_jobs_persist_across_restart - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_recovery.py::test_database_file_permissions_restrictive - AssertionError: assert 438 == 384
+ +  where 438 = <built-in function S_IMODE>(33206)
+ +    where <built-in function S_IMODE> = <module 'stat' (frozen)>.S_IMODE
+ +    and   33206 = os.stat_result(st_mode=33206, st_ino=4503599629245729, st_dev=10097342283792203568, st_nlink=1, st_uid=0, st_gid=0, st_size=114688, st_atime=1796369859, st_mtime=1796369859, st_ctime=1796369859).st_mode
+FAILED tests/test_recovery.py::test_v1_database_is_migrated_in_place - samwise_companion.config.SettingsError: unmarked data directory C:\Users\kayoc\.zcode\workspace\default\samwise-audit\scratch\intermediate\pytest-of-kayoc\pytest-0\test_v1_database_is_migrated_i0\data; choose a fresh directory
+FAILED tests/test_security.py::test_localhost_variants_accepted - assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_security.py::test_untrusted_origin_rejected_on_post - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_security.py::test_trusted_origin_accepted - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_security.py::test_cross_site_fetch_metadata_rejected - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_security.py::test_csrf_missing_token_rejected - AssertionError: assert ('csrf' in 'only loopback peers are accepted.' or 'session' in 'only loopback peers are accepted.')
+ +  where 'only loopback peers are accepted.' = <built-in method lower of str object at 0x00000208C37D2C40>()
+ +    where <built-in method lower of str object at 0x00000208C37D2C40> = 'Only loopback peers are accepted.'.lower
+ +  and   'only loopback peers are accepted.' = <built-in method lower of str object at 0x00000208C37121A0>()
+ +    where <built-in method lower of str object at 0x00000208C37121A0> = 'Only loopback peers are accepted.'.lower
+FAILED tests/test_security.py::test_csrf_wrong_token_rejected - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_security.py::test_csrf_token_is_session_bound - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_security.py::test_oversized_body_rejected - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_security.py::test_session_cookie_flags - AssertionError: assert 'HttpOnly' in ''
+FAILED tests/test_security.py::test_api_gets_do_not_reset_session_state - KeyError: 'items'
+FAILED tests/test_security.py::test_rejected_post_is_audited - KeyError: 'items'
+FAILED tests/test_security.py::test_settings_pin_flow_and_approval_gate - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_security.py::test_approval_page_hidden_until_pin_set - AssertionError: assert 'approvals disabled' in 'Non-local peer: Only loopback peers are accepted.'
+ +  where 'Non-local peer: Only loopback peers are accepted.' = <Response [403 Forbidden]>.text
+FAILED tests/test_security.py::test_sensitive_job_without_adapter_disallowed - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_security.py::test_csrf_failure_on_form_returns_html - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_security.py::test_validation_error_page_for_forms - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_security.py::test_404_page - assert 403 == 404
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_sw001_approvals.py::test_first_pin_requires_setup_token - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_sw001_approvals.py::test_setup_token_lifecycle - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_sw001_approvals.py::test_adapter_enable_requires_pin - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_sw001_approvals.py::test_approval_request_binding_expiry_single_use - AssertionError: job job_29a3255363e94196a8b82b742f6d0c87 lookup failed: 403
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_sw001_approvals.py::test_denial_is_final_and_audited - KeyError: 'items'
+FAILED tests/test_sw001_approvals.py::test_wrong_pin_is_rejected_and_audited - KeyError: 'items'
+FAILED tests/test_sw001_approvals.py::test_api_job_includes_approval_facts - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_sw004_to_sw017.py::test_same_payload_same_key_returns_original_across_restart - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_sw004_to_sw017.py::test_conflict_is_409_with_explicit_error - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_sw004_to_sw017.py::test_conflict_leaves_original_untouched_under_concurrency - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_sw004_to_sw017.py::test_cancelled_job_is_not_executed_after_retry - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_sw004_to_sw017.py::test_cancelled_flag_survives_simulated_crash_recovery - AssertionError: job job_2ab2d386195040f7ada9aa8b13d8351d lookup failed: 403
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_sw004_to_sw017.py::test_concurrency_cap_limits_simultaneous_executions - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_sw004_to_sw017.py::test_session_table_is_capped - AssertionError: assert ('session retained' in 'Non-local peer: Only loopback peers are accepted.' or 'new session' in 'Non-local peer: Only loopback peers are accepted.')
+ +  where 'Non-local peer: Only loopback peers are accepted.' = <Response [403 Forbidden]>.text
+ +  and   'Non-local peer: Only loopback peers are accepted.' = <Response [403 Forbidden]>.text
+FAILED tests/test_sw004_to_sw017.py::test_job_lookup_rejects_non_identifier - assert 403 == 400
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_sw004_to_sw017.py::test_job_lookup_accepts_valid_id - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_sw004_to_sw017.py::test_challenge_replay_is_flagged_in_evidence - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_sw004_to_sw017.py::test_challenge_wrong_nonce_marks_failed - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_sw004_to_sw017.py::test_get_endpoints_do_not_mutate_domain_state - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_sw006_config.py::test_settings_json_is_found_in_default_data_dir - AssertionError: assert 8787 == 9999
+ +  where 8787 = Settings(host='127.0.0.1', port=8787, data_dir=WindowsPath('C:/Users/kayoc/AppData/Local/samwise-companion'), max_body_bytes=262144, session_cookie='samwise_session', session_ttl_seconds=604800, session_max_active=256, job_max_attempts=3, job_poll_seconds=0.25, job_backoff_base_seconds=1.0, job_backoff_max_seconds=30.0, job_timeout_min_seconds=1.0, job_timeout_max_seconds=600.0, job_lease_seconds=30.0, max_concurrent_jobs=4, approval_ttl_seconds=900, ollama_base_url='http://127.0.0.1:11434', ollama_enabled=False, ollama_health_timeout_seconds=3.0, ollama_job_timeout_seconds=120.0, ollama_max_prompt_chars=8000).port
+FAILED tests/test_sw006_config.py::test_env_overrides_settings_file - samwise_companion.config.SettingsError: unmarked data directory C:\Users\kayoc\.zcode\workspace\default\samwise-audit\scratch\intermediate\pytest-of-kayoc\pytest-0\test_env_overrides_settings_fi0\data; choose a fresh directory
+FAILED tests/test_sw006_config.py::test_data_dir_is_not_frozen_at_import - AssertionError: assert WindowsPath('C:/Users/kayoc/AppData/Local/samwise-companion') != WindowsPath('C:/Users/kayoc/AppData/Local/samwise-companion')
+FAILED tests/test_sw006_config.py::test_direct_launch_run_sh_and_systemd_resolve_the_same - AssertionError: assert WindowsPath('C:/Users/kayoc/AppData/Local/samwise-companion') == WindowsPath('C:/Users/kayoc/.zcode/workspace/default/samwise-audit/scratch/intermediate/pytest-of-kayoc/pytest-0/test_direct_launch_run_sh_and_0/home/.local/share/samwise-companion')
+ +  where WindowsPath('C:/Users/kayoc/AppData/Local/samwise-companion') = resolve_data_dir()
+FAILED tests/test_sw017_to_sw061.py::test_sw039_evidence_clear_requires_pin - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_sw017_to_sw061.py::test_sw040_session_revoke_requires_pin - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_sw017_to_sw061.py::test_sw043_admin_actions_are_attributed_honestly - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_sw017_to_sw061.py::test_sw029_timeout_is_part_of_the_fingerprint - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_sw017_to_sw061.py::test_sw029_identical_retry_still_deduplicates - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_sw017_to_sw061.py::test_sw053_html_idempotency_conflict_is_409 - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_sw017_to_sw061.py::test_sw031_wrong_nonce_replay_is_refused - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_sw017_to_sw061.py::test_sw031_correct_nonce_replay_is_flagged - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_sw017_to_sw061.py::test_sw034_solve_update_is_status_guarded - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_sw017_to_sw061.py::test_sw056_whitespace_is_preserved_exactly - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_sw017_to_sw061.py::test_sw056_newline_and_tabs_preserved - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_sw017_to_sw061.py::test_sw057_unknown_payload_fields_are_rejected - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_sw017_to_sw061.py::test_sw059_json_message_exact_fidelity - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_sw017_to_sw061.py::test_sw059_lab_json_post_exact_echo - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_sw017_to_sw061.py::test_sw060_oversized_html_input_rejected_not_truncated - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_sw017_to_sw061.py::test_sw061_unicode_counts_are_correct - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_sw017_to_sw061.py::test_sw046_symlinked_data_dir_refused - OSError: [WinError 1314] A required privilege is not held by the client: 'C:\\Users\\kayoc\\.zcode\\workspace\\default\\samwise-audit\\scratch\\intermediate\\pytest-of-kayoc\\pytest-0\\test_sw046_symlinked_data_dir_0\\home\\victim' -> 'C:\\Users\\kayoc\\.zcode\\workspace\\default\\samwise-audit\\scratch\\intermediate\\pytest-of-kayoc\\pytest-0\\test_sw046_symlinked_data_dir_0\\home\\data-link'
+FAILED tests/test_sw017_to_sw061.py::test_sw046_ownership_checked_and_marker_written - AssertionError: assert 511 == 448
+ +  where 511 = <built-in function S_IMODE>(16895)
+ +    where <built-in function S_IMODE> = <module 'stat' (frozen)>.S_IMODE
+ +    and   16895 = os.stat_result(st_mode=16895, st_ino=6755399442934587, st_dev=10097342283792203568, st_nlink=1, st_uid=0, st_gid=0, st_size=0, st_atime=1796369871, st_mtime=1796369871, st_ctime=1796369871).st_mode
+ +      where os.stat_result(st_mode=16895, st_ino=6755399442934587, st_dev=10097342283792203568, st_nlink=1, st_uid=0, st_gid=0, st_size=0, st_atime=1796369871, st_mtime=1796369871, st_ctime=1796369871) = stat()
+ +        where stat = WindowsPath('C:/Users/kayoc/.zcode/workspace/default/samwise-audit/scratch/intermediate/pytest-of-kayoc/pytest-0/test_sw046_ownership_checked_a0/data').stat
+FAILED tests/test_sw017_to_sw061.py::test_sw044_health_exposes_diagnostics - KeyError: 'diagnostics'
+FAILED tests/test_sw017_to_sw061.py::test_sw032_nonfinite_json_rejected_everywhere - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_sw017_to_sw061.py::test_sw032_delay_rejects_nonfinite_seconds - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_sw017_to_sw061.py::test_sw041_malformed_origin_is_403_not_500 - AssertionError: Non-local peer: Only loopback peers are accepted.
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_sw017_to_sw061.py::test_sw025_get_side_effects_documented_and_session_preserving - TypeError: 'NoneType' object is not subscriptable
+FAILED tests/test_version.py::test_api_version_matches - KeyError: 'version'
+FAILED tests/test_version.py::test_health_version_matches - KeyError: 'version'
+FAILED tests/test_version.py::test_html_footer_version_matches - AssertionError: assert 'v0.1.3' in 'Non-local peer: Only loopback peers are accepted.'
+ +  where 'Non-local peer: Only loopback peers are accepted.' = <Response [403 Forbidden]>.text
+FAILED tests/test_version.py::test_capabilities_schema_version_matches - KeyError: 'directory'
+====================== 123 failed, 102 passed in 21.89s =======================

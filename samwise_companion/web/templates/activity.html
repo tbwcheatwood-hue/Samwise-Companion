@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Activity Log{% endblock %}
+{% block content %}
+<h1>Activity Log</h1>
+<p class="lede">Durable, append-only audit records of security-relevant events: accepted and rejected
+POSTs, CSRF failures, job state changes, adapter checks, approvals and settings changes. Newest first,
+200 most recent shown. JSON: <code>GET /api/audit?limit=200</code>.</p>
+
+<form method="get" action="/activity" class="card-form card-form-inline">
+  <div class="field">
+    <label for="actor-filter">Filter by actor (contains)</label>
+    <input id="actor-filter" name="actor" type="text" value="{{ filter_actor }}"
+           placeholder="e.g. session, human, system, reject">
+  </div>
+  <button type="submit" class="btn">Apply filter</button>
+  <a class="btn" href="/activity">Clear</a>
+</form>
+
+{% if entries %}
+<div class="table-scroll">
+<table>
+  <thead><tr><th scope="col">Time (UTC)</th><th scope="col">Actor</th><th scope="col">Action</th>
+  <th scope="col">Path</th><th scope="col">Status</th><th scope="col">Detail</th></tr></thead>
+  <tbody>
+    {% for e in entries %}
+    <tr>
+      <td data-label="Time"><time>{{ e.created_at }}</time></td>
+      <td data-label="Actor"><code>{{ e.actor }}</code></td>
+      <td data-label="Action"><code>{{ e.action }}</code></td>
+      <td data-label="Path"><code>{{ e.path or "—" }}</code></td>
+      <td data-label="Status">{{ e.status if e.status is not none else "—" }}</td>
+      <td data-label="Detail" class="detail-cell muted">{{ (e.detail or "")[:160] }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="muted">No audit entries match. The log fills as requests and jobs occur.</p>
+{% endif %}
+{% endblock %}

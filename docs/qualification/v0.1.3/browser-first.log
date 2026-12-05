@@ -1,0 +1,50 @@
+Automated browser only; not Samwise Dot. Chromium 158.0.4370.45
+Traceback (most recent call last):
+  File "C:\Users\kayoc\.zcode\workspace\default\samwise-audit\samwise-companion-0.1.3\tools\browser_workflows.py", line 107, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\kayoc\.zcode\workspace\default\samwise-audit\samwise-companion-0.1.3\tools\browser_workflows.py", line 98, in main
+    workflows(browser, f"http://127.0.0.1:{port}", js)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kayoc\.zcode\workspace\default\samwise-audit\samwise-companion-0.1.3\tools\browser_workflows.py", line 38, in workflows
+    expect(page.locator("dd.pre")).to_be_visible()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\kayoc\.zcode\workspace\default\samwise-audit\.venv\Lib\site-packages\playwright\sync_api\_generated.py", line 14844, in to_be_visible
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.to_be_visible(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            timeout=to_milliseconds(timeout), visible=visible
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+        ^
+    )
+    ^
+  File "C:\Users\kayoc\.zcode\workspace\default\samwise-audit\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 124, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "C:\Users\kayoc\.zcode\workspace\default\samwise-audit\.venv\Lib\site-packages\playwright\_impl\assertions.py", line 869, in to_be_visible
+    await self._expect_impl(
+    ...<5 lines>...
+    )
+  File "C:\Users\kayoc\.zcode\workspace\default\samwise-audit\.venv\Lib\site-packages\playwright\_impl\assertions.py", line 122, in _expect_impl
+    _record_soft_or_raise(
+    ~~~~~~~~~~~~~~~~~~~~~^
+        AssertionError(
+        ^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        self._is_soft,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\kayoc\.zcode\workspace\default\samwise-audit\.venv\Lib\site-packages\playwright\_impl\_assertions.py", line 50, in _record_soft_or_raise
+    raise error
+AssertionError: Locator expected to be visible
+Actual value: None
+Error: element(s) not found 
+Call log:
+  - Expect "to_be_visible" locator("dd.pre") with timeout 5000ms
+  - waiting for locator("dd.pre")
+
+Aria snapshot:
+- text: "Untrusted Origin: Cross-site POSTs are not accepted."

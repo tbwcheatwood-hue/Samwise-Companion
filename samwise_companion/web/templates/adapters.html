@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% from "macros.html" import badge %}
+{% block title %}Application Adapters{% endblock %}
+{% block content %}
+<h1>Application Adapters</h1>
+<p class="lede">Adapters connect Samwise Companion to local applications behind explicit allowlists.
+Every adapter is read-only by default, disabled until a human enables it, and contributes its
+capabilities to the <a href="/capabilities">directory</a>. This release ships only the Ollama adapter;
+the interface (see docs/ARCHITECTURE.md) is ready for future adapters.</p>
+
+{% for adapter in adapters %}
+<section class="stat-card">
+  <h2>{{ adapter.title }} <code>{{ adapter.name }}</code></h2>
+  <p>{{ adapter.description }}</p>
+  <h3>Cached status {{ badge(adapter.status.health) }}</h3>
+  {% if adapter.status.detail %}
+  <pre class="code-block">{{ adapter.status.detail }}</pre>
+  {% endif %}
+  {% if adapter.status.checked_at %}<p class="muted">Checked at <time>{{ adapter.status.checked_at }}</time>.</p>{% endif %}
+  <h3>Capabilities</h3>
+  <ul class="plain-list">
+    {% for cap in adapter.capabilities %}
+    <li>
+      <code>{{ cap.id }}</code> ({{ cap.method }}) —
+      {% if cap.available %}<span class="badge badge-completed">available</span>
+      {% else %}<span class="badge badge-disabled">disabled</span>{% endif %}
+      {% if cap.verified %}<span class="muted">· verified: {{ cap.verified }}</span>{% endif %}
+      <span class="muted">{{ cap.description }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}
+
+<section class="stat-card">
+  <h2>Ollama controls</h2>
+  {% if ollama_enabled %}
+  <p><span class="badge badge-completed">enabled</span> Health checks are read-only GETs against
+  <code>{{ cfg.ollama_base_url }}</code>. Inference jobs additionally require a per-job human
+  approval PIN.</p>
+  {% else %}
+  <p><span class="badge badge-disabled">disabled</span> No request will be made to Ollama while
+  disabled. A human operator may enable it below if this machine runs a trusted local Ollama instance.</p>
+  {% endif %}
+
+  <form method="post" action="/settings/ollama" class="card-form card-form-inline">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <input type="hidden" name="enabled" value="{{ '0' if ollama_enabled else '1' }}">
+    {% if not ollama_enabled %}
+    <div class="field">
+      <label for="adapter-pin">Approval PIN (independent human authorization required to enable)</label>
+      <input id="adapter-pin" name="pin" type="password" autocomplete="off" required>
+    </div>
+    {% endif %}
+    <button type="submit" class="btn {{ 'btn-danger' if ollama_enabled else 'btn-primary' }}">
+      {{ 'Disable Ollama adapter' if ollama_enabled else 'Enable Ollama adapter' }}
+    </button>
+  </form>
+  {% if not ollama_enabled %}
+  <p class="muted">Enabling grants local inference capability, so it requires the human approval
+  PIN (SW-001). Disabling stays one click — reducing privilege needs no secret.</p>
+  {% endif %}
+
+  {% if ollama_enabled %}
+  <form method="post" action="/adapters/ollama/check" class="card-form card-form-inline">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <button type="submit" class="btn">Run read-only health check</button>
+  </form>
+  {% endif %}
+
+  {% if ollama_enabled and ollama_models %}
+  <h3>Discovered models (user-selected at submission time)</h3>
+  <ul class="plain-list">
+    {% for m in ollama_models %}
+    <li><code>{{ m }}</code></li>
+    {% endfor %}
+  </ul>
+  <p class="muted">Model discovery lists what is installed; it never downloads anything.</p>
+  {% elif ollama_enabled and models_error %}
+  <p class="error-text">Model discovery failed: {{ models_error }}</p>
+  {% elif ollama_enabled %}
+  <p class="muted">No models discovered yet — run the health check first.</p>
+  {% endif %}
+</section>
+
+<section class="stat-card">
+  <h2>Future adapters (interface defined, intentionally not implemented)</h2>
+  <p class="muted">Kayock Voice · external memory · knowledge management · project tracking · optional
+  MCP support. See the roadmap before enabling anything beyond this release.</p>
+</section>
+{% endblock %}

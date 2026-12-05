@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from "macros.html" import evidence_table %}
+{% block title %}Evidence viewer{% endblock %}
+{% block content %}
+<h1>Communication evidence</h1>
+<p class="lede">Timestamped records written by the communication laboratory. A record describes a
+request, not the identity of a device. Check health diagnostics for any evidence-write failures.
+Total records: <strong>{{ evidence_total }}</strong>.</p>
+
+<form method="get" action="/lab/evidence" class="card-form card-form-inline">
+  <div class="field">
+    <label for="evidence-kind">Filter by kind</label>
+    <select id="evidence-kind" name="kind">
+      <option value="">— all kinds —</option>
+      {% for k in kinds %}
+      <option value="{{ k }}" {% if filter_kind == k %}selected{% endif %}>{{ k }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <button type="submit" class="btn">Apply filter</button>
+  <a class="btn" href="/lab/evidence">Clear</a>
+</form>
+
+{{ evidence_table(evidence, compact=False) }}
+
+<p class="muted">JSON: <code>GET /api/lab/evidence?limit=200</code>. Clearing evidence requires typed
+confirmation and the human PIN on the <a href="/settings">Settings</a> page and is audited.</p>
+{% endblock %}

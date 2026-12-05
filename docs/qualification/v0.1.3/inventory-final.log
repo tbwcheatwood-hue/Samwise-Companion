@@ -1,0 +1,951 @@
+[
+  {
+    "path": "CHANGELOG.md",
+    "sha256": "9aae271b50f41b5dd04136de51284b0a10b4a9ece3b2687cd487f0d0db53da3a"
+  },
+  {
+    "path": "install.ps1",
+    "sha256": "3b84f538a750af3aad4935d14dcd45548c3ad93d87cc352389182c7d2a4e7fad"
+  },
+  {
+    "path": "install.sh",
+    "sha256": "95a09baa334c82dde40e6484e82128eef2264b92775220c19cc6d12b7ce3e17b"
+  },
+  {
+    "path": "packaging/deploy.py",
+    "sha256": "81bed49fdb7f2213f90df308b42aba5bad1a9c6e832f0a1788abcc812444d65d",
+    "definitions": [
+      "Refused",
+      "real_path",
+      "data_path",
+      "expected_receipt",
+      "installed",
+      "wheel_dir",
+      "install",
+      "safe_purge_entries",
+      "import_backup",
+      "uninstall",
+      "render_unit",
+      "main"
+    ]
+  },
+  {
+    "path": "packaging/samwise-companion.service",
+    "sha256": "71028b9d19339fe2832edf41876737b5371074fc7ec03b08e64fef98a5742d12"
+  },
+  {
+    "path": "pytest.ini",
+    "sha256": "437a111d586b077e1c6d6185a63639f09e72424a973b60f995da0b5203c73add"
+  },
+  {
+    "path": "README.md",
+    "sha256": "d3b2d74b518c876d70cc96a749231d93d40d00645aaac14d1191d8d929ebe99d"
+  },
+  {
+    "path": "requirements-dev.txt",
+    "sha256": "df32888817272ba511589b5479bbe065d0bccef1617b645bdf20c8c658508f80"
+  },
+  {
+    "path": "requirements.txt",
+    "sha256": "efee33bd7b6b1730fac0521fd480c11ce6f7c5772c8a3db4efc86636219faf96"
+  },
+  {
+    "path": "run.ps1",
+    "sha256": "76120d8e32fb12948aa05b50849101d4eb97cf60c832b1844ada67e88a090ce4"
+  },
+  {
+    "path": "run.sh",
+    "sha256": "c84e7dbf948aa4d829b87f77178e7c477be43f5467ad95d9a444feb6a734d122"
+  },
+  {
+    "path": "samwise_companion/__init__.py",
+    "sha256": "be46121b8444454821ddecb4da3a1989c97119b3a59778fd341709a2a3a6dd85",
+    "definitions": []
+  },
+  {
+    "path": "samwise_companion/__main__.py",
+    "sha256": "bb435a19b6a25a6f695649997d6cd29be0318c98a123f136e5174831ae52566e",
+    "definitions": [
+      "main"
+    ]
+  },
+  {
+    "path": "samwise_companion/_windows_private.py",
+    "sha256": "f09f04994f9d3130beea8a1303e82f50c73280e0df441dd2e83e076f78a6a820",
+    "definitions": [
+      "_api",
+      "_account_sid",
+      "check_private"
+    ]
+  },
+  {
+    "path": "samwise_companion/adapters/__init__.py",
+    "sha256": "9e748b027a2529b3cd7b0c998448fe2ba921630c361292a1808f25dc204fc816",
+    "definitions": []
+  },
+  {
+    "path": "samwise_companion/adapters/base.py",
+    "sha256": "154d3fcbcff22c6b8fae722aa5eab7955beceb4452a761959fe057909b47a8dd",
+    "definitions": [
+      "AdapterHealth",
+      "AdapterStatus",
+      "AdapterError",
+      "ApplicationAdapter",
+      "AdapterRegistry"
+    ]
+  },
+  {
+    "path": "samwise_companion/adapters/ollama.py",
+    "sha256": "3281bc9fb2ae562a6aee4ef2aa51a8bdc8dab04459e2248784cca87fd20cc5a9",
+    "definitions": [
+      "validate_generation_options",
+      "OllamaAdapter"
+    ]
+  },
+  {
+    "path": "samwise_companion/app.py",
+    "sha256": "a4f0b9325df7433f4adbdee902c3ad2792df0197806d47e9579266a04e2aaa63",
+    "definitions": [
+      "_application",
+      "app"
+    ]
+  },
+  {
+    "path": "samwise_companion/capabilities.py",
+    "sha256": "520e71942551ecaa2a0f4c58b3c266d4298a7c3fcf2ea4604af911b88730c049",
+    "definitions": [
+      "build_capability_directory"
+    ]
+  },
+  {
+    "path": "samwise_companion/config.py",
+    "sha256": "01d019ea379e88807697062e6202ac40ffec585e778156dc8d513d7cba383752",
+    "definitions": [
+      "SettingsError",
+      "Settings",
+      "parse_strict_bool",
+      "_reject_non_finite_constant",
+      "_unique_object",
+      "_apply_override",
+      "validate_settings",
+      "resolve_data_dir",
+      "load_settings",
+      "_linked",
+      "_check_location",
+      "_private",
+      "_plain_file",
+      "_marker_document",
+      "validate_owned_data_dir",
+      "_exclusive_write",
+      "validate_data_dir",
+      "ensure_data_dir",
+      "write_default_settings_file"
+    ]
+  },
+  {
+    "path": "samwise_companion/db.py",
+    "sha256": "491d2bffe51b9d722529fe87184734ee266fb329347df1c67590f153b427079e",
+    "definitions": [
+      "NestedTransaction",
+      "utcnow",
+      "utcnow_iso",
+      "iso_in",
+      "Database"
+    ]
+  },
+  {
+    "path": "samwise_companion/diagnostics.py",
+    "sha256": "4e3755804e0e5c930e83918cd3362717782c8a40baab85246cce0415e5af0d56",
+    "definitions": [
+      "record_failure",
+      "snapshot",
+      "reset"
+    ]
+  },
+  {
+    "path": "samwise_companion/jobs/__init__.py",
+    "sha256": "ebf1ca6df647354fa38446f4140e5876d469482d3df36bdb94b4aac276c18e6f",
+    "definitions": []
+  },
+  {
+    "path": "samwise_companion/jobs/engine.py",
+    "sha256": "975aedbc75e4cbaa313539bc391e89a9c1779afbbd0a244d731cdf142cfb0625",
+    "definitions": [
+      "UnknownJobKind",
+      "PayloadError",
+      "IdempotencyConflict",
+      "AdapterDisabledError",
+      "AdapterProtocolError",
+      "ApprovalError",
+      "JobCancelled",
+      "LeaseLost",
+      "JobContext",
+      "TaskSpec",
+      "TaskRegistry",
+      "compute_request_fingerprint",
+      "new_owner_id",
+      "JobEngine"
+    ]
+  },
+  {
+    "path": "samwise_companion/jobs/tasks.py",
+    "sha256": "4178001b80f3ae2150a3f66d1250d4b874d67d0831ca2b51b09a35cf4ca928cd",
+    "definitions": [
+      "_require_str",
+      "_reject_unknown_fields",
+      "_optional_int",
+      "_echo_validate",
+      "_echo_run",
+      "_transform_validate",
+      "_transform_run",
+      "_delay_validate",
+      "_delay_run",
+      "_diag_validate",
+      "_diag_run",
+      "build_default_registry"
+    ]
+  },
+  {
+    "path": "samwise_companion/security.py",
+    "sha256": "4a4e471e77f51e87690e4ce8a7dcc99fae5ff00469bbe17a06d49486a11c8f6c",
+    "definitions": [
+      "audit",
+      "add_evidence",
+      "json_dumps",
+      "canonical_fingerprint",
+      "header_hostname",
+      "host_is_trusted",
+      "origin_is_trusted",
+      "SessionRecord",
+      "new_session",
+      "peek_session",
+      "get_session",
+      "bump_visits",
+      "delete_session",
+      "purge_expired_sessions",
+      "set_session_cookie",
+      "clear_session_cookie",
+      "csrf_matches",
+      "session_reference",
+      "hash_pin",
+      "verify_pin",
+      "approvals_ready",
+      "ensure_setup_token",
+      "verify_setup_token",
+      "consume_setup_token",
+      "compute_challenge_response",
+      "new_challenge"
+    ]
+  },
+  {
+    "path": "samwise_companion/version.py",
+    "sha256": "d22ff162d8e7ea068860949edec9059f53a5274494ac868b0a399a931c427a02",
+    "definitions": [
+      "version_string"
+    ]
+  },
+  {
+    "path": "samwise_companion/web/__init__.py",
+    "sha256": "36fd843052e42bb3e7c7a47fd0b58c3cbd7004cb0018f40e9b0cd3e32f5d20ae",
+    "definitions": []
+  },
+  {
+    "path": "samwise_companion/web/api.py",
+    "sha256": "5a8ad4ea3d86bf886fe201e3536f10911da542492a820f93b95aeeee0472dd6c",
+    "definitions": [
+      "_state",
+      "_ok",
+      "_err",
+      "_events",
+      "_evidence_row",
+      "_audit_row",
+      "health",
+      "version",
+      "capabilities",
+      "messages_list",
+      "messages_create",
+      "jobs_list",
+      "jobs_create",
+      "job_detail",
+      "job_cancel",
+      "adapters_list",
+      "adapter_check",
+      "challenge_read",
+      "challenge_solve",
+      "_solve_challenge",
+      "evidence_list",
+      "audit_list"
+    ]
+  },
+  {
+    "path": "samwise_companion/web/app.py",
+    "sha256": "360fa260d78cf7962a35b71d6710fe2672888c460bf57f525d44423b65e2f0bb",
+    "definitions": [
+      "AppState",
+      "get_state",
+      "LocalSecurityMiddleware",
+      "create_app"
+    ]
+  },
+  {
+    "path": "samwise_companion/web/deps.py",
+    "sha256": "b7129dd8b30a8f78fd56bef50b0412f255b6859afd9cbf088f39ccbc2ab8ba68",
+    "definitions": [
+      "CsrfFailure",
+      "get_or_create_session",
+      "current_session",
+      "require_csrf",
+      "page_response",
+      "error_response",
+      "record_evidence",
+      "_reject_non_finite",
+      "parse_json_body"
+    ]
+  },
+  {
+    "path": "samwise_companion/web/lab.py",
+    "sha256": "2399171e2d73c73fa7cb4e966ea365edb2acaf765f846d34299ac9f3b1e70d5b",
+    "definitions": [
+      "_state",
+      "FieldTooLong",
+      "_field",
+      "counter_result",
+      "lab_page",
+      "lab_task_create",
+      "form_post",
+      "posted_page",
+      "json_post",
+      "lab_message_post",
+      "lab_counter_post",
+      "challenge_issue",
+      "challenge_page",
+      "challenge_solve_form",
+      "session_page",
+      "test_tone",
+      "evidence_page"
+    ]
+  },
+  {
+    "path": "samwise_companion/web/pages.py",
+    "sha256": "2f01d098dc1e21e06e4a238eddc0e49f1ff438baab0751cb3935b577912ba178",
+    "definitions": [
+      "_state",
+      "_fmt_bytes",
+      "overview",
+      "healthz",
+      "capabilities_page",
+      "task_queue",
+      "task_detail",
+      "task_cancel_form",
+      "results_page",
+      "adapters_page",
+      "adapters_check_form",
+      "permissions_page",
+      "approval_action",
+      "activity_page",
+      "settings_page",
+      "settings_pin",
+      "settings_ollama",
+      "_require_admin_pin",
+      "revoke_session",
+      "clear_evidence",
+      "docs_page",
+      "docs_skill_download"
+    ]
+  },
+  {
+    "path": "samwise_companion/web/static/app.css",
+    "sha256": "4bc3df77cb0dd04a80c85f2d5fe96220a82f4000fed46a5e62a3ab0127ff398a"
+  },
+  {
+    "path": "samwise_companion/web/static/app.js",
+    "sha256": "2eab567a3f260f8cba2526609339c64dc5d8e4b37e870107b74ded2f54d6c6e5"
+  },
+  {
+    "path": "samwise_companion/web/static/audio/test-tone.wav",
+    "sha256": "e68fcadf567cdd5400522f0942f76974c78cb9410e21ce534d44dc0b1bf8ce43",
+    "wav": {
+      "channels": 1,
+      "sample_rate": 22050,
+      "frames": 55125
+    }
+  },
+  {
+    "path": "samwise_companion/web/templates/activity.html",
+    "sha256": "a2c9d030afe61915cd77f475ab9c934f2747ef008ccf1669f752edb01a87bb69",
+    "references": [
+      "base.html"
+    ]
+  },
+  {
+    "path": "samwise_companion/web/templates/adapters.html",
+    "sha256": "a3f8eccfdc9f16d87285e6b2a0bfdb6414a0ea4fd9197c30bc802b956eda81af",
+    "references": [
+      "base.html",
+      "macros.html"
+    ]
+  },
+  {
+    "path": "samwise_companion/web/templates/base.html",
+    "sha256": "25ded4676988bda4d9834de760d2c818c82eadc5d0fd71daecab9ee56790104e",
+    "references": []
+  },
+  {
+    "path": "samwise_companion/web/templates/capabilities.html",
+    "sha256": "3d522f3ec47e3613ce696d9bfae44974a331c7390fafbd0dc55e761167ec59d4",
+    "references": [
+      "base.html"
+    ]
+  },
+  {
+    "path": "samwise_companion/web/templates/challenge.html",
+    "sha256": "7fc26e29ecf2ebd6edb0898ba849e8fdf0027770e2b9892bc0c110c90f888dff",
+    "references": [
+      "base.html"
+    ]
+  },
+  {
+    "path": "samwise_companion/web/templates/counter_result.html",
+    "sha256": "94646faabd8451b3de2272f834167a12b6c3aa4e91651aa782ab9f1dc3eab772",
+    "references": [
+      "base.html"
+    ]
+  },
+  {
+    "path": "samwise_companion/web/templates/docs.html",
+    "sha256": "eaeccc9b92205f9c1cdb18d4ad4d1ba63077ab05c7a7a1dae5d89f39b8619070",
+    "references": [
+      "base.html"
+    ]
+  },
+  {
+    "path": "samwise_companion/web/templates/error.html",
+    "sha256": "abdf03818917f79141b6bcda84bc09cfc1504f7754d78164c1ea74e6e76e3cc0",
+    "references": [
+      "base.html"
+    ]
+  },
+  {
+    "path": "samwise_companion/web/templates/evidence.html",
+    "sha256": "84b233056ad7c24e27d6067a616c2585c0edfdfac64fdf48033d783e102b3270",
+    "references": [
+      "base.html",
+      "macros.html"
+    ]
+  },
+  {
+    "path": "samwise_companion/web/templates/form_posted.html",
+    "sha256": "9574551b66dad2f36f9cd0e18ea81b466fb3aa7a28684bafde6639773e1a266b",
+    "references": [
+      "base.html"
+    ]
+  },
+  {
+    "path": "samwise_companion/web/templates/lab.html",
+    "sha256": "227dd604336c9d43516a0e74e904379d373da4e1c72c26046708fd4188219f30",
+    "references": [
+      "base.html",
+      "macros.html"
+    ]
+  },
+  {
+    "path": "samwise_companion/web/templates/macros.html",
+    "sha256": "9495c78693bc183e2098db072ab844c3509218e8fdfe3c23716eb45c711cde45",
+    "references": []
+  },
+  {
+    "path": "samwise_companion/web/templates/overview.html",
+    "sha256": "7e1392fdec2b3cb8f28f62c166706e0091d1a255fd0c2f7a14110afba91c0a8c",
+    "references": [
+      "base.html",
+      "macros.html"
+    ]
+  },
+  {
+    "path": "samwise_companion/web/templates/permissions.html",
+    "sha256": "60413db40907214003da5bbe1fa52d6d7a21a3c5796d328269ec277f1927e8c7",
+    "references": [
+      "base.html",
+      "macros.html"
+    ]
+  },
+  {
+    "path": "samwise_companion/web/templates/results.html",
+    "sha256": "658635014cee3c28ec1685b2c4877c67ac5edb5c11860606bbb76e157312436a",
+    "references": [
+      "base.html",
+      "macros.html"
+    ]
+  },
+  {
+    "path": "samwise_companion/web/templates/session.html",
+    "sha256": "0488c66773f453d87bd24434546ec13ba7807895f47434bbb78c0f8927705863",
+    "references": [
+      "base.html"
+    ]
+  },
+  {
+    "path": "samwise_companion/web/templates/settings.html",
+    "sha256": "5a4eeccbc9467bb0a2eb4ab943bb102da4f4f8871f737933948087a2a0dc1193",
+    "references": [
+      "base.html"
+    ]
+  },
+  {
+    "path": "samwise_companion/web/templates/task_detail.html",
+    "sha256": "ccdf1fb8969fc70ac4297e5060a8f13e29b19a494849aa640bd7dafd9aaf6cc7",
+    "references": [
+      "base.html",
+      "macros.html"
+    ]
+  },
+  {
+    "path": "samwise_companion/web/templates/tasks.html",
+    "sha256": "65455d594d7e323cd49bcf62640ec2f29ec64ab00c6d9160cfc68a33aaa992b9",
+    "references": [
+      "base.html",
+      "macros.html"
+    ]
+  },
+  {
+    "path": "tests/_install_foreground.py",
+    "sha256": "f37228f6334cbc9d0cdd2be97886a076dce1015c7812fb7c7717412239154053",
+    "definitions": [
+      "main"
+    ]
+  },
+  {
+    "path": "tests/_worker_proc.py",
+    "sha256": "4d6bb3297b9a89a43be9f572da64687d8b6a3a2eee5d9e4fecb3ce71683d5e69",
+    "definitions": [
+      "WorkerSettings",
+      "make_settings",
+      "run_engine",
+      "claim_and_die",
+      "main"
+    ]
+  },
+  {
+    "path": "tests/conftest.py",
+    "sha256": "ae7cc5f581260a1c55ae5b753c8a035072b5065e5667071840dba856d7cb68da",
+    "definitions": [
+      "make_settings",
+      "make_app",
+      "app",
+      "client",
+      "get_csrf",
+      "post_json",
+      "json_dumps",
+      "wait_job",
+      "seed_raw_job",
+      "payload_json",
+      "Concurrent"
+    ]
+  },
+  {
+    "path": "tests/test_adapters.py",
+    "sha256": "2cd63416163d3bbe184d84f8b99725679dbaa100eb8dcdd50ad5c66767326182",
+    "definitions": [
+      "mock_http",
+      "test_adapter_disabled_reports_disabled",
+      "test_adapter_health_check_connection_refused",
+      "test_adapter_health_and_models_with_mock",
+      "test_adapter_check_endpoint_contract",
+      "test_ollama_job_requires_approval_and_runs_after_pin",
+      "test_ollama_job_deny_cancels",
+      "test_ollama_job_unknown_model_fails_clearly",
+      "test_ollama_prompt_too_long_rejected",
+      "test_adapter_toggle_via_settings_form"
+    ]
+  },
+  {
+    "path": "tests/test_api_contracts.py",
+    "sha256": "8655c84f16d2fc2032825b4d7271ba56cefb80fd2ac5589cff9089f08af21e4e",
+    "definitions": [
+      "test_health_contract",
+      "test_version_contract",
+      "test_capabilities_contract",
+      "test_unknown_job_returns_404_json",
+      "test_jobs_list_contract",
+      "test_messages_validation",
+      "test_messages_list_and_persistence",
+      "test_invalid_json_body",
+      "test_unsafe_method_on_read_endpoint",
+      "test_evidence_recorded_for_health",
+      "test_evidence_recorded_for_jobs_create",
+      "test_audit_records_post",
+      "test_adapters_list_contract",
+      "test_job_create_and_read_contract"
+    ]
+  },
+  {
+    "path": "tests/test_decision_audit.py",
+    "sha256": "693acc8b1567bcec226cf992cd0d1e471f2a948c45181c6e6360c00854d8e126",
+    "definitions": [
+      "test_one_decision_produces_one_outcome_record",
+      "test_failed_pin_is_not_attributed_to_a_human"
+    ]
+  },
+  {
+    "path": "tests/test_execution_v013.py",
+    "sha256": "94a32627adc156628014858f959bf70de0f8b4dc57556c68d9b3fe1443c4a745",
+    "definitions": [
+      "worker",
+      "claim",
+      "context",
+      "test_sw066_stale_same_owner_failure_preserves_next_attempt",
+      "test_sw067_checkpoint_requires_exact_live_running_attempt",
+      "test_sw067_lost_executor_does_not_author_terminal_outcome",
+      "test_sw068_recovery_preserves_live_exhausted_own_attempt",
+      "test_sw068_recovery_rechecks_renewal_from_other_process",
+      "test_sw068_stale_reclaim_observation_has_no_effect_or_reclaim_event",
+      "test_sw069_sweeper_does_not_resurrect_expired_untracked_row",
+      "test_sw069_active_worker_renews_short_lease_under_peer_recovery",
+      "test_sw070_accepted_cancel_wins_final_outcome",
+      "test_sw070_pending_cancel_closes_waiting_decision",
+      "test_sw071_decision_uses_final_locked_snapshot",
+      "test_sw071_final_decision_write_rolls_back_both_rows",
+      "test_restart_or_stop_cannot_exceed_budget",
+      "test_legacy_key_requires_proven_request_equivalence",
+      "test_migration_fault_rolls_back_schema_and_data"
+    ]
+  },
+  {
+    "path": "tests/test_forms.py",
+    "sha256": "9287832047167fc70e0d9501fec691a8192c29ca28f99b38f36e9d374d63f378",
+    "definitions": [
+      "test_all_pages_render_with_nav",
+      "test_html_form_post_round_trip",
+      "test_html_form_post_requires_csrf",
+      "test_html_form_post_rejects_empty_message",
+      "test_persistent_message_via_form",
+      "test_persistent_counter_increments",
+      "test_challenge_response_full_cycle",
+      "test_task_creation_form_end_to_end",
+      "test_job_lookup_form_redirects",
+      "test_session_persistence_experiment",
+      "test_audio_experiment_serves_bundled_tone",
+      "test_evidence_viewer_page_and_filter",
+      "test_results_page_lists_completed",
+      "post_json_job",
+      "_json",
+      "test_docs_page_renders_skill"
+    ]
+  },
+  {
+    "path": "tests/test_install_uninstall.py",
+    "sha256": "4882dc926e00c56f7ad3d9b0091d048260ad8cd1e9fa236d2b002c46d2be3b7a",
+    "definitions": [
+      "box",
+      "command",
+      "call",
+      "ok",
+      "wheels",
+      "tool",
+      "test_version_read_from_canonical_module_even_if_changed",
+      "test_unowned_destination_blocks_install_before_venv_or_marker",
+      "test_db_name_and_exact_confirmation_do_not_authorize_purge",
+      "test_unmanaged_venv_is_not_adopted_or_removed",
+      "test_confirmation_and_unknown_files_precede_any_removal",
+      "test_protected_locations_refused_without_touching_them",
+      "test_ancestor_symlink_or_junction_refused",
+      "test_missing_offline_wheelhouse_has_no_side_effects",
+      "test_incomplete_offline_install_cleans_new_venv_but_keeps_initialized_data",
+      "test_hardlinked_data_entry_and_copied_marker_do_not_authorize_purge",
+      "test_unit_renderer_literal_paths_and_nonrecursive_substitution",
+      "test_unit_renderer_refuses_unrepresentable_paths_in_either_field",
+      "test_native_unit_syntax_without_installing_a_service",
+      "test_offline_lifecycle_import_reinstall_launch_rollback_remove"
+    ]
+  },
+  {
+    "path": "tests/test_jobs_engine.py",
+    "sha256": "03675072d66eef9921e7b257cecc8849811c40d10c7c0fef1989e03d4bd708f1",
+    "definitions": [
+      "_create_job",
+      "test_echo_completes_with_result",
+      "test_transform_operations",
+      "test_transform_rejects_unknown_operation",
+      "test_delayed_completion",
+      "test_idempotency_key_returns_same_job",
+      "test_idempotency_key_validation",
+      "test_unknown_kind_rejected_with_allowlist_hint",
+      "test_invalid_payloads_rejected",
+      "test_concurrent_submissions_all_execute_once",
+      "test_concurrent_duplicate_idempotency_key_creates_one_job",
+      "test_cancel_queued_job",
+      "test_cancel_running_delay_job",
+      "test_cancel_terminal_job_refused",
+      "test_bounded_retries_then_failure",
+      "test_job_timeout_fails_after_retries",
+      "test_timeout_clamped_to_bounds",
+      "test_job_events_history"
+    ]
+  },
+  {
+    "path": "tests/test_native_queue.py",
+    "sha256": "979f236f9d91ccb3e59906db5fc8e04c22297a38c553643599eddf72800165e5",
+    "definitions": [
+      "_claim",
+      "test_two_live_spawn_workers_hold_distinct_claims",
+      "test_sqlite_abort_rolls_back_approval_on_disk"
+    ]
+  },
+  {
+    "path": "tests/test_recovery.py",
+    "sha256": "0d60adbfde883c76ea1c044a715e4b130907b4bb10d29aef0dc87ede21eb8e2b",
+    "definitions": [
+      "_client_for",
+      "test_stuck_running_job_is_requeued_and_completes",
+      "test_stuck_running_job_with_exhausted_budget_fails",
+      "test_messages_survive_restart",
+      "test_queued_jobs_resume_after_restart",
+      "test_pending_approval_jobs_persist_across_restart",
+      "test_database_file_permissions_restrictive",
+      "test_wal_mode_active",
+      "test_schema_version_recorded",
+      "test_v1_database_is_migrated_in_place"
+    ]
+  },
+  {
+    "path": "tests/test_release_layout.py",
+    "sha256": "5fb2ab090501fc5739b66f07568e64e83a0cffd357abb7cd7d7aca31d08c972d",
+    "definitions": [
+      "test_sw062_manifest_must_verify_from_extraction_root",
+      "test_manifest_rejects_modified_and_unlisted_files"
+    ]
+  },
+  {
+    "path": "tests/test_runtime_v013.py",
+    "sha256": "d1133625e2daafcc49c4fa5c7fce57041cbda6412b29cec9bfdc9a538f2254d0",
+    "definitions": [
+      "local",
+      "test_platform_private_default",
+      "test_unmarked_tree_is_never_adopted",
+      "test_marker_is_private_and_bound_to_fresh_leaf",
+      "test_linked_runtime_file_refused_before_open",
+      "test_config_file_cannot_relocate_data",
+      "test_bootstrap_lifecycle_without_logging",
+      "test_bootstrap_rejects_mismatched_hash",
+      "test_revocation_handle_is_not_bearer",
+      "test_exact_form_message",
+      "test_counter_receipt_is_persisted",
+      "test_evidence_failure_is_counted_once",
+      "test_chunked_body_accounted_before_parser",
+      "test_adapter_configuration_and_disabled_transport",
+      "test_embedding_checks_settings_before_any_write",
+      "test_nonlocal_asgi_peer_is_refused_without_creating_session",
+      "test_asgi_import_is_read_only",
+      "test_actual_session_is_bound_to_first_visit_and_headers_are_not_identity"
+    ]
+  },
+  {
+    "path": "tests/test_security.py",
+    "sha256": "349ed531b83b8f9ced532e29a5c9ad5960e44402c9517aeff8b72d1f7daee5f9",
+    "definitions": [
+      "test_untrusted_host_rejected",
+      "test_localhost_variants_accepted",
+      "test_wrong_port_host_rejected",
+      "test_untrusted_origin_rejected_on_post",
+      "test_trusted_origin_accepted",
+      "test_cross_site_fetch_metadata_rejected",
+      "test_csrf_missing_token_rejected",
+      "test_csrf_wrong_token_rejected",
+      "test_csrf_token_is_session_bound",
+      "test_oversized_body_rejected",
+      "test_session_cookie_flags",
+      "test_api_gets_do_not_reset_session_state",
+      "test_rejected_post_is_audited",
+      "test_settings_pin_flow_and_approval_gate",
+      "test_approval_page_hidden_until_pin_set",
+      "test_sensitive_job_without_adapter_disallowed",
+      "test_csrf_failure_on_form_returns_html",
+      "test_validation_error_page_for_forms",
+      "test_404_page"
+    ]
+  },
+  {
+    "path": "tests/test_sw001_approvals.py",
+    "sha256": "4a55ae5d374fb0460007496c20238e234db65a1400914e95ec6c0e5a3e7f7b40",
+    "definitions": [
+      "_token_file",
+      "test_first_pin_requires_setup_token",
+      "test_setup_token_lifecycle",
+      "test_setup_token_never_served_over_http",
+      "test_adapter_enable_requires_pin",
+      "test_approval_request_binding_expiry_single_use",
+      "test_expired_approval_request_parks_job",
+      "test_denial_is_final_and_audited",
+      "test_wrong_pin_is_rejected_and_audited",
+      "test_api_job_includes_approval_facts"
+    ]
+  },
+  {
+    "path": "tests/test_sw003_leases.py",
+    "sha256": "73fc6000f19c2fb8c16279c9b15ebd15afcdb0e0fbda089cc3e1b42a414dedd1",
+    "definitions": [
+      "_spawn",
+      "_wait_all_done",
+      "_spawn_concurrent",
+      "_wait_procs",
+      "test_three_processes_execute_queue_without_duplicates",
+      "_stub_settings",
+      "test_live_lease_is_not_reclaimed_by_recovery",
+      "test_expired_lease_is_reclaimed_and_cancellation_preserved",
+      "test_graceful_stop_releases_leases"
+    ]
+  },
+  {
+    "path": "tests/test_sw004_to_sw017.py",
+    "sha256": "c4fa7d33d2d26ec47cbf92e82aeef0c41d8f468847fd4f0824b4c07937106c4d",
+    "definitions": [
+      "test_same_payload_same_key_returns_original_across_restart",
+      "test_conflict_is_409_with_explicit_error",
+      "test_conflict_leaves_original_untouched_under_concurrency",
+      "test_cancelled_job_is_not_executed_after_retry",
+      "test_cancelled_flag_survives_simulated_crash_recovery",
+      "test_concurrency_cap_limits_simultaneous_executions",
+      "test_session_table_is_capped",
+      "test_nested_transaction_raises",
+      "test_transaction_rollback_is_atomic",
+      "test_job_lookup_rejects_non_identifier",
+      "test_job_lookup_accepts_valid_id",
+      "test_challenge_replay_is_flagged_in_evidence",
+      "test_challenge_wrong_nonce_marks_failed",
+      "test_get_endpoints_do_not_mutate_domain_state"
+    ]
+  },
+  {
+    "path": "tests/test_sw006_config.py",
+    "sha256": "6d933c9150e144f3906351863f6b11606b9566eb9716c62e40225052c4a6160f",
+    "definitions": [
+      "_private_settings",
+      "_default",
+      "test_settings_json_is_found_in_default_data_dir",
+      "test_env_overrides_settings_file",
+      "test_call_site_arguments_win_over_everything",
+      "test_data_dir_is_not_frozen_at_import",
+      "test_direct_launch_run_sh_and_systemd_resolve_the_same",
+      "test_invalid_settings_are_rejected_with_actionable_errors",
+      "test_settings_error_names_field_and_value",
+      "test_nan_rejected_explicitly",
+      "test_valid_settings_still_accepted",
+      "test_samwise_port_env_is_honoured",
+      "test_run_sh_references_samwise_port_not_port",
+      "test_service_and_readme_document_samwise_port"
+    ]
+  },
+  {
+    "path": "tests/test_sw017_to_sw061.py",
+    "sha256": "a8a707c2ca0c74649bf9287af4b495cc3083a2a053bd21bfe4755e36e02f982d",
+    "definitions": [
+      "test_sw017_stale_finish_cannot_overwrite_reowned_job",
+      "test_sw017_stale_finish_cannot_overwrite_completed_result",
+      "test_sw018_stale_failure_handling_cannot_requeue_foreign_job",
+      "test_sw018_own_failure_still_retries",
+      "test_sw020_cancel_is_atomic_and_honest",
+      "test_sw020_cancel_queued_job_atomically",
+      "test_sw020_cancel_completed_job_reports_reality",
+      "test_sw021_checkpoint_detects_lost_lease",
+      "test_sw021_checkpoint_allows_own_live_lease",
+      "test_sw028_recovery_stats_match_reality",
+      "test_sw028_recovery_stats_count_actual_requeues",
+      "test_sw019_approval_release_is_transactional",
+      "test_sw022_approval_recalculates_payload_fingerprint",
+      "test_sw027_no_orphaned_pending_jobs_on_request_failure",
+      "test_sw035_execute_never_commits_outer_transaction",
+      "test_sw035_execute_commits_standalone",
+      "_set_pin",
+      "test_sw039_evidence_clear_requires_pin",
+      "test_sw040_session_revoke_requires_pin",
+      "test_sw043_admin_actions_are_attributed_honestly",
+      "test_sw029_timeout_is_part_of_the_fingerprint",
+      "test_sw029_source_is_part_of_the_fingerprint",
+      "test_sw029_identical_retry_still_deduplicates",
+      "test_sw053_html_idempotency_conflict_is_409",
+      "test_sw023_generation_options_are_bounded",
+      "_mock_ollama",
+      "test_sw036_malformed_health_is_controlled",
+      "test_sw036_valid_health_is_healthy",
+      "test_sw037_malformed_model_discovery_is_controlled",
+      "test_sw037_valid_model_discovery",
+      "test_sw038_disabled_adapter_advertises_nothing",
+      "test_sw052_inference_response_validation",
+      "test_sw031_wrong_nonce_replay_is_refused",
+      "test_sw031_correct_nonce_replay_is_flagged",
+      "test_sw034_solve_update_is_status_guarded",
+      "test_sw056_whitespace_is_preserved_exactly",
+      "test_sw056_newline_and_tabs_preserved",
+      "test_sw057_unknown_payload_fields_are_rejected",
+      "test_sw059_json_message_exact_fidelity",
+      "test_sw059_lab_json_post_exact_echo",
+      "test_sw060_oversized_html_input_rejected_not_truncated",
+      "test_sw061_unicode_counts_are_correct",
+      "test_sw033_fractional_integers_rejected",
+      "test_sw033_integral_floats_accepted",
+      "test_sw047_invalid_settings_structures_rejected",
+      "test_sw048_invalid_booleans_rejected",
+      "test_sw048_valid_booleans_accepted",
+      "test_sw046_symlinked_data_dir_refused",
+      "test_sw046_ownership_checked_and_marker_written",
+      "test_sw024_evidence_failures_are_visible",
+      "test_sw026_job_event_failures_are_visible",
+      "test_sw044_audit_failures_are_visible",
+      "test_sw044_health_exposes_diagnostics",
+      "_StubURL",
+      "_StubHeaders",
+      "_StubRequest",
+      "_stub_request",
+      "test_sw032_nonfinite_json_rejected_everywhere",
+      "test_sw032_delay_rejects_nonfinite_seconds",
+      "test_sw041_malformed_origin_is_403_not_500",
+      "test_sw025_get_side_effects_documented_and_session_preserving"
+    ]
+  },
+  {
+    "path": "tests/test_version.py",
+    "sha256": "2de118deaece0adf24a2972bb646bdc32392838d92548aabe014d214109112b4",
+    "definitions": [
+      "test_package_version",
+      "test_api_version_matches",
+      "test_health_version_matches",
+      "test_html_footer_version_matches",
+      "test_capabilities_schema_version_matches",
+      "test_version_string_format"
+    ]
+  },
+  {
+    "path": "tools/browser_workflows.py",
+    "sha256": "c63d743dcfc3fc2ff8fcd8b62069ff523b00e63bc6ad8b09f5a4a5bc2bc7423f",
+    "definitions": [
+      "workflows",
+      "main"
+    ]
+  },
+  {
+    "path": "tools/ordered_suite.py",
+    "sha256": "70113e85c472f296cda08150b5e80b10e34989dae4f916b8a1aa30b4602b3303",
+    "definitions": [
+      "Order"
+    ]
+  },
+  {
+    "path": "tools/verify_release.py",
+    "sha256": "b7b577fa6fade667c696fffe0e6522d2af32fc8c3f8775e374b01dd4d0a37e6e",
+    "definitions": [
+      "verify"
+    ]
+  },
+  {
+    "path": "uninstall.ps1",
+    "sha256": "e99493c709187f9b1854c02cd5bc49e99da70644df267e6b65a7af420352b9e3"
+  },
+  {
+    "path": "uninstall.sh",
+    "sha256": "b752fb5461a3e28992a9134e60b2fbed86f4401497e09d90ff18a830e841e5ba"
+  },
+  {
+    "path": "UPGRADING.md",
+    "sha256": "50bff72ce15e1b65daa4e535970fbb426d18fc17be85afe3723f4b30ca07c6be"
+  }
+]

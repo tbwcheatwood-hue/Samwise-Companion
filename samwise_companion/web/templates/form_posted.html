@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Message stored{% endblock %}
+{% block content %}
+<h1>Message stored</h1>
+<p class="lede">The submission was accepted, validated and persisted. This page is the
+server-generated acknowledgment of a genuine write.</p>
+<dl class="detail-grid">
+  <dt>Stored ID</dt><dd><code>#{{ message.id }}</code></dd>
+  <dt>Channel</dt><dd><code>{{ message.channel }}</code></dd>
+  <dt>Source</dt><dd><code>{{ message.source }}</code></dd>
+  <dt>Stored at (UTC)</dt><dd><time>{{ message.created_at }}</time></dd>
+  <dt>Content</dt><dd class="pre">{{ message.content }}</dd>
+</dl>
+<p><a class="btn" href="/lab">Back to the Laboratory</a> · <a class="btn" href="/api/messages">All messages (JSON)</a></p>
+{% endblock %}

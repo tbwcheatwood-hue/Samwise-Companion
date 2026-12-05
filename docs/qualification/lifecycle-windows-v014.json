@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "C:\\Users\\kayoc\\.zcode\\workspace\\default\\samwise-audit\\.venv\\Scripts\\python.exe",
+    "win_lifecycle.py"
+  ],
+  "cwd": ".",
+  "start_epoch": 1796372247.9303067,
+  "duration_s": 18.384,
+  "exit": 0,
+  "source_before": null,
+  "source_after": null
+}

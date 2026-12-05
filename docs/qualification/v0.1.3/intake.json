@@ -1,0 +1,832 @@
+{
+  "archive": "samwise-companion-0.1.2.zip",
+  "sha256": "e29fc647d60a1e8fcb875484d0cd8c49e6207117102bca277b0f59b368db21b4",
+  "entries": 166,
+  "manifest_records": [
+    {
+      "file": "CHANGELOG.md",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "README.md",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "UPGRADING.md",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/ACCEPTANCE.md",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/API.md",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/ARCHITECTURE.md",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/CORRECTIVE_REPORT.md",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/LIMITATIONS.md",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/ROADMAP.md",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/SECURITY.md",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-001.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-002.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-003.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-004.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-005.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-006.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-007.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-008.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-009.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-010.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-011.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-012.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-013.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-014.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-015.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-016.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-017.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-018.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-019.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-020.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-021.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-022.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-023.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-024.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-026.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-027.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-028.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-029.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-031.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-032.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-033.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-034.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-035.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-036.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-037.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-038.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-039.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-040.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-041.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-042.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-043.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-044.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-045.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-046.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-047.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-048.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-049.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-050.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-051.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-052.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-053.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-054.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-055.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-056.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-057.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-058.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-059.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-060.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/SW-061.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/baseline-checksum.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/baseline-test-run.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/baseline-v010-test-run.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/baseline-v011-checksum.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/ids.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/install-multiproc-evidence.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/install.log",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/matrix-normal.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/matrix-random.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/matrix-reverse-2.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/matrix-reverse-3.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/matrix-reverse.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/pip-audit-final.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/pip-audit-v012.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/pyflakes-final.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/suite-lockverify.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/uninstall-confirmed.log",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/uninstall-refused.log",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/v011-browser-qualification.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/v011-evidence-page.png",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/v011-server.log",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/v012-baseline-suite.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/v012-browser-qualification.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/v012-evidence-page.png",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/v012-matrix-normal.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/v012-matrix-random.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/v012-matrix-reverse.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/v012-multiproc-install.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/v012-server.log",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "docs/evidence/v012-strict-collect.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "install.sh",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "packaging/samwise-companion.service",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "pytest.ini",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "requirements-dev.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "requirements.txt",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "run.sh",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "samwise_companion/__init__.py",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "samwise_companion/__main__.py",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "samwise_companion/adapters/__init__.py",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "samwise_companion/adapters/base.py",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "samwise_companion/adapters/ollama.py",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "samwise_companion/app.py",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "samwise_companion/capabilities.py",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "samwise_companion/config.py",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "samwise_companion/db.py",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "samwise_companion/diagnostics.py",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "samwise_companion/jobs/__init__.py",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "samwise_companion/jobs/engine.py",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "samwise_companion/jobs/tasks.py",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "samwise_companion/security.py",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "samwise_companion/version.py",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "samwise_companion/web/__init__.py",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "samwise_companion/web/api.py",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "samwise_companion/web/app.py",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "samwise_companion/web/deps.py",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "samwise_companion/web/lab.py",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "samwise_companion/web/pages.py",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "samwise_companion/web/static/app.css",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "samwise_companion/web/static/app.js",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "samwise_companion/web/static/audio/test-tone.wav",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "samwise_companion/web/templates/activity.html",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "samwise_companion/web/templates/adapters.html",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "samwise_companion/web/templates/base.html",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "samwise_companion/web/templates/capabilities.html",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "samwise_companion/web/templates/challenge.html",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "samwise_companion/web/templates/counter_result.html",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "samwise_companion/web/templates/docs.html",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "samwise_companion/web/templates/error.html",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "samwise_companion/web/templates/evidence.html",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "samwise_companion/web/templates/form_posted.html",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "samwise_companion/web/templates/lab.html",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "samwise_companion/web/templates/macros.html",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "samwise_companion/web/templates/overview.html",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "samwise_companion/web/templates/permissions.html",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "samwise_companion/web/templates/results.html",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "samwise_companion/web/templates/session.html",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "samwise_companion/web/templates/settings.html",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "samwise_companion/web/templates/task_detail.html",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "samwise_companion/web/templates/tasks.html",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "skill/SKILL.md",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "tests/_worker_proc.py",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "tests/conftest.py",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "tests/test_adapters.py",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "tests/test_api_contracts.py",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "tests/test_forms.py",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "tests/test_install_uninstall.py",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "tests/test_jobs_engine.py",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "tests/test_recovery.py",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "tests/test_security.py",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "tests/test_sw001_approvals.py",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "tests/test_sw003_leases.py",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "tests/test_sw004_to_sw017.py",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "tests/test_sw006_config.py",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "tests/test_sw017_to_sw061.py",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "tests/test_version.py",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    },
+    {
+      "file": "uninstall.sh",
+      "present_from_manifest_root": false,
+      "matches_from_source_root": true
+    }
+  ]
+}

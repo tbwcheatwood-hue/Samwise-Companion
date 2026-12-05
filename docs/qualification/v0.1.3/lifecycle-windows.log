@@ -1,0 +1,9 @@
+Installed samwise-companion 0.1.3; data: C:\Users\kayoc\.zcode\workspace\default\samwise-audit\scratch\lifecycle-windows\lifecycle-jp3m4yo_\new data. Start with the foreground launcher.
+samwise-companion 0.1.3 already installed; data: C:\Users\kayoc\.zcode\workspace\default\samwise-audit\scratch\lifecycle-windows\lifecycle-jp3m4yo_\new data
+Imported a copy; source preserved. Review settings before starting.
+Native PowerShell foreground launcher served imported evidence via loopback.
+Console break: exit 3 lifespan shutdown: True
+Removed managed runtime (if present); data preserved.
+Rollback: original snapshot reopened by original data layer.
+Removed managed runtime (if present); data purged (if present).
+Default removal preserved data; confirmed removal removed only the new instance.

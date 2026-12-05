@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% from "macros.html" import badge, evidence_table %}
+{% block title %}Overview{% endblock %}
+{% block content %}
+<h1>Overview</h1>
+<p class="lede">Local capability companion for the <strong>Samwise</strong> cloud reasoning assistant.
+Everything on this dashboard runs on your machine, bound to <code>127.0.0.1</code>, with no paid services
+and no external accounts. The Integration Laboratory is where the real Dot proves which browser
+capabilities actually work.</p>
+
+<section class="notice notice-info" aria-label="Integration status">
+  <h2 class="notice-title">Integration status — honest ledger</h2>
+  <ul class="status-list">
+    <li>Earlier developer reports describe a direct Ollama version lookup and a skill load. Neither independently verifies this Companion release or this machine.</li>
+    <li><span class="pill pill-todo">Unverified</span> Browser JSON POST, HTML form submission, session persistence, audio playback and unattended access — <strong>do not assume these work</strong>; prove each one in the <a href="/lab">Integration Laboratory</a>.</li>
+    <li>Direct terminal networking is not a supported Dot transport.</li>
+  </ul>
+</section>
+
+<h2>Live state</h2>
+<div class="stat-grid">
+  <div class="stat-card">
+    <h3>Jobs</h3>
+    <dl class="stat-list">
+      <dt>Queued</dt><dd>{{ job_counts.get('queued', 0) }}</dd>
+      <dt>Running</dt><dd>{{ job_counts.get('running', 0) }}</dd>
+      <dt>Pending approval</dt><dd>{{ job_counts.get('pending-approval', 0) }}</dd>
+      <dt>Completed</dt><dd>{{ job_counts.get('completed', 0) }}</dd>
+      <dt>Failed</dt><dd>{{ job_counts.get('failed', 0) }}</dd>
+      <dt>Cancelled</dt><dd>{{ job_counts.get('cancelled', 0) }}</dd>
+    </dl>
+    <p><a href="/tasks">Open Task Queue →</a></p>
+  </div>
+  <div class="stat-card">
+    <h3>Communication evidence</h3>
+    <dl class="stat-list">
+      <dt>Evidence records</dt><dd>{{ evidence_total }}</dd>
+      <dt>Persistent messages</dt><dd>{{ messages_total }}</dd>
+      <dt>Challenges issued</dt><dd>{{ challenges_total }}</dd>
+    </dl>
+    <p><a href="/lab/evidence">Open evidence viewer →</a></p>
+  </div>
+  <div class="stat-card">
+    <h3>Adapters</h3>
+    <ul class="plain-list">
+      {% for a in adapters %}
+      <li><code>{{ a.name }}</code> — {{ badge(a.health) }} {% if not a.enabled %}<span class="badge badge-disabled">disabled</span>{% endif %}</li>
+      {% else %}
+      <li class="muted">No adapters registered.</li>
+      {% endfor %}
+    </ul>
+    <p><a href="/adapters">Manage adapters →</a></p>
+  </div>
+</div>
+
+<h2>Start here</h2>
+<ol class="start-steps">
+  <li>Human: read <a href="/docs">Documentation</a> and set an approval PIN under <a href="/settings">Settings</a> if you intend to use sensitive operations.</li>
+  <li>Agent (Samwise Dot): follow <a href="/docs/skill">SKILL.md</a> — establish a session, then run the Laboratory experiments in order.</li>
+  <li>Human: review the timestamped <a href="/lab/evidence">communication evidence</a> and record the outcome in <code>docs/ACCEPTANCE.md</code>.</li>
+</ol>
+
+<h2>Latest evidence</h2>
+{{ evidence_table(recent_evidence) }}
+{% endblock %}

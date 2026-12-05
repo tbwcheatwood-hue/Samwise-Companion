@@ -1,0 +1,84 @@
+Collecting annotated-doc==0.0.7 (from -r requirements.txt (line 18))
+  Using cached annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+Collecting annotated-types==0.8.0 (from -r requirements.txt (line 19))
+  Using cached annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting anyio==4.14.2 (from -r requirements.txt (line 20))
+  Using cached anyio-4.14.2-py3-none-any.whl.metadata (4.6 kB)
+Collecting certifi==2026.10.18 (from -r requirements.txt (line 21))
+  Using cached certifi-2026.10.18-py3-none-any.whl.metadata (2.5 kB)
+Collecting click==8.5.1 (from -r requirements.txt (line 22))
+  Using cached click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting fastapi==0.165.1 (from -r requirements.txt (line 23))
+  Using cached fastapi-0.165.1-py3-none-any.whl.metadata (27 kB)
+Collecting h11==0.16.0 (from -r requirements.txt (line 24))
+  Using cached h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting httpcore==1.0.9 (from -r requirements.txt (line 25))
+  Using cached httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+Collecting httpx==0.28.1 (from -r requirements.txt (line 26))
+  Using cached httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+Collecting idna==3.15 (from -r requirements.txt (line 27))
+  Using cached idna-3.15-py3-none-any.whl.metadata (7.7 kB)
+Collecting Jinja2==3.1.6 (from -r requirements.txt (line 28))
+  Using cached jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting MarkupSafe==3.0.4 (from -r requirements.txt (line 29))
+  Using cached markupsafe-3.0.4-cp314-cp314-win_amd64.whl.metadata (2.8 kB)
+Collecting opentelemetry-api==1.45.3 (from -r requirements.txt (line 30))
+  Using cached opentelemetry_api-1.45.3-py3-none-any.whl.metadata (1.4 kB)
+Collecting pydantic==2.14.4 (from -r requirements.txt (line 31))
+  Using cached pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+Collecting pydantic-core==2.50.5 (from -r requirements.txt (line 32))
+  Using cached pydantic_core-2.50.5-cp314-cp314-win_amd64.whl.metadata (6.7 kB)
+Collecting python-multipart==0.0.34 (from -r requirements.txt (line 33))
+  Using cached python_multipart-0.0.34-py3-none-any.whl.metadata (6.3 kB)
+Collecting starlette==1.10.0 (from -r requirements.txt (line 34))
+  Using cached starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting typing-extensions==4.16.0 (from -r requirements.txt (line 35))
+  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting typing-inspection==0.4.5 (from -r requirements.txt (line 36))
+  Using cached typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting uvicorn==0.44.0 (from -r requirements.txt (line 37))
+  Using cached uvicorn-0.44.0-py3-none-any.whl.metadata (6.7 kB)
+Using cached annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+Using cached annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Using cached anyio-4.14.2-py3-none-any.whl (125 kB)
+Using cached certifi-2026.10.18-py3-none-any.whl (134 kB)
+Using cached click-8.5.1-py3-none-any.whl (126 kB)
+Using cached fastapi-0.165.1-py3-none-any.whl (159 kB)
+Using cached h11-0.16.0-py3-none-any.whl (37 kB)
+Using cached httpcore-1.0.9-py3-none-any.whl (78 kB)
+Using cached httpx-0.28.1-py3-none-any.whl (73 kB)
+Using cached idna-3.15-py3-none-any.whl (72 kB)
+Using cached jinja2-3.1.6-py3-none-any.whl (134 kB)
+Using cached markupsafe-3.0.4-cp314-cp314-win_amd64.whl (14 kB)
+Using cached opentelemetry_api-1.45.3-py3-none-any.whl (60 kB)
+Using cached pydantic-2.14.4-py3-none-any.whl (494 kB)
+Using cached pydantic_core-2.50.5-cp314-cp314-win_amd64.whl (2.3 MB)
+Using cached python_multipart-0.0.34-py3-none-any.whl (32 kB)
+Using cached starlette-1.10.0-py3-none-any.whl (80 kB)
+Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Using cached typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Using cached uvicorn-0.44.0-py3-none-any.whl (69 kB)
+Saved c:\users\kayoc\.zcode\workspace\default\samwise-audit\wheelhouse\annotated_doc-0.0.7-py3-none-any.whl
+Saved c:\users\kayoc\.zcode\workspace\default\samwise-audit\wheelhouse\annotated_types-0.8.0-py3-none-any.whl
+Saved c:\users\kayoc\.zcode\workspace\default\samwise-audit\wheelhouse\anyio-4.14.2-py3-none-any.whl
+Saved c:\users\kayoc\.zcode\workspace\default\samwise-audit\wheelhouse\certifi-2026.10.18-py3-none-any.whl
+Saved c:\users\kayoc\.zcode\workspace\default\samwise-audit\wheelhouse\click-8.5.1-py3-none-any.whl
+Saved c:\users\kayoc\.zcode\workspace\default\samwise-audit\wheelhouse\fastapi-0.165.1-py3-none-any.whl
+Saved c:\users\kayoc\.zcode\workspace\default\samwise-audit\wheelhouse\h11-0.16.0-py3-none-any.whl
+Saved c:\users\kayoc\.zcode\workspace\default\samwise-audit\wheelhouse\httpcore-1.0.9-py3-none-any.whl
+Saved c:\users\kayoc\.zcode\workspace\default\samwise-audit\wheelhouse\httpx-0.28.1-py3-none-any.whl
+Saved c:\users\kayoc\.zcode\workspace\default\samwise-audit\wheelhouse\idna-3.15-py3-none-any.whl
+Saved c:\users\kayoc\.zcode\workspace\default\samwise-audit\wheelhouse\jinja2-3.1.6-py3-none-any.whl
+Saved c:\users\kayoc\.zcode\workspace\default\samwise-audit\wheelhouse\markupsafe-3.0.4-cp314-cp314-win_amd64.whl
+Saved c:\users\kayoc\.zcode\workspace\default\samwise-audit\wheelhouse\opentelemetry_api-1.45.3-py3-none-any.whl
+Saved c:\users\kayoc\.zcode\workspace\default\samwise-audit\wheelhouse\pydantic-2.14.4-py3-none-any.whl
+Saved c:\users\kayoc\.zcode\workspace\default\samwise-audit\wheelhouse\pydantic_core-2.50.5-cp314-cp314-win_amd64.whl
+Saved c:\users\kayoc\.zcode\workspace\default\samwise-audit\wheelhouse\python_multipart-0.0.34-py3-none-any.whl
+Saved c:\users\kayoc\.zcode\workspace\default\samwise-audit\wheelhouse\starlette-1.10.0-py3-none-any.whl
+Saved c:\users\kayoc\.zcode\workspace\default\samwise-audit\wheelhouse\typing_extensions-4.16.0-py3-none-any.whl
+Saved c:\users\kayoc\.zcode\workspace\default\samwise-audit\wheelhouse\typing_inspection-0.4.5-py3-none-any.whl
+Saved c:\users\kayoc\.zcode\workspace\default\samwise-audit\wheelhouse\uvicorn-0.44.0-py3-none-any.whl
+Successfully downloaded annotated-doc annotated-types anyio certifi click fastapi h11 httpcore httpx idna Jinja2 MarkupSafe opentelemetry-api pydantic pydantic-core python-multipart starlette typing-extensions typing-inspection uvicorn
+
+[notice] A new release of pip is available: 26.1.2 -> 26.3
+[notice] To update, run: C:\Users\kayoc\.zcode\workspace\default\samwise-audit\.venv\Scripts\python.exe -m pip install --upgrade pip

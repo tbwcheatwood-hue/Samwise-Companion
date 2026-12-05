@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "node",
+    "--version"
+  ],
+  "cwd": ".",
+  "start_epoch": 1796370108.435038,
+  "duration_s": 0.027,
+  "exit": 0,
+  "source_before": null,
+  "source_after": null
+}

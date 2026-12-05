@@ -1,0 +1,37 @@
+# Runtime contract — introduced in 0.1.3, unchanged in 0.1.4
+
+## What changed and why
+
+The supplied archive's directory is named `samwise-companion-0.1.1`, but its runtime identifies itself as 0.1.2. The following defects were recorded from the intake before changing production code.
+
+- `config.py` used `getuid()` on Windows, changed permissions on pre-existing user directories and minted an ownership marker merely because a directory existed. `settings.json` could redirect the data location. Configuration supplied directly to the application did not go through the normal safety validation.
+- `security.py` reused a setup-token file without verifying its hash and used a truncating write followed by a best-effort `chmod`. Startup logged the token value. Setting the PIN and consuming the token were separate writes.
+- `web/pages.py` and the forms exposed other sessions' bearer cookie values in revocation links. Administrative controls omitted required PIN fields. Enabling an already-enabled adapter could claim PIN verification without performing it.
+- The form endpoints stripped submitted messages; distinct timestamp calls could disagree about when a message was stored. Counter acknowledgments rendered values from the URL rather than a committed result. Failed evidence inserts were double-counted, and process-local failure counts were described as persistent.
+- The adapter's HTTP client inherited proxy settings. The low-level generation method didn't check disabled policy. Some capability descriptions treated a prior direct Ollama GET as proof of this release's support. Declared request size alone was insufficient for streamed HTML/forms.
+
+## Runtime storage
+
+Default: `%LOCALAPPDATA%\samwise-companion` on Windows (`%USERPROFILE%\AppData\Local` fallback), `~/.local/share/samwise-companion` on Ubuntu. `SAMWISE_DATA_DIR` or an explicit application argument may select a **new absolute local leaf under a personally controlled parent**. Do not select network/synchronized/shared storage, system locations, links/junctions, a release tree or an existing unrelated directory. Only the private settings file inside the selected directory is read; it cannot redirect the application elsewhere.
+
+`ensure_data_dir` exclusively creates the directory, verifies its protection, then exclusively creates `.samwise-companion-data`. On restart a regular, unlinked, privately held marker must contain the JSON object `{"app":"samwise-companion","kind":"data","schema":1,"path":"<canonical absolute directory>"}`. A moved marker, an older marker, an empty existing directory or a database filename alone is not ownership evidence. `validate_data_dir(path, require_marker=...)` is the stdlib-only, read-only installer preflight. There is no automatic conversion of legacy markers or adoption of an existing database; see `UPGRADING.md`. A crash leaving a partial initialization fails closed; choose a fresh directory rather than hand-minting a marker.
+
+On Windows use a fixed local drive with ACL support and a Python build supporting private `mkdir(mode=0o700)` (3.13+). The runtime reads the Windows security descriptor and checks the owner and allowed access entries for the data directory and its known runtime files. It permits the current account, Administrators, SYSTEM and appropriate owner-rights grants; the directory must provide inheritance for new files. Unknown/broad policies fail closed. POSIX requires a current-user private directory and marker. Links, reparse points, hardlinked files and special files at runtime filenames are refused. Existing directories are **not repaired or chmodded**. Never loosen access to make a check pass. The marker is an accidental-misuse guard, not a cryptographic signature against the OS account that owns it. Parent paths must not be concurrently replaced; private ACLs do not defend against the account itself, an administrator or a compromised OS.
+
+## Independent authorization and adapter policy
+
+The supported launcher binds `127.0.0.1`; it ignores forwarded-client headers. The application also checks the ASGI peer address and Host, limits actual request bytes, and validates Origin/fetch metadata and a per-session CSRF token for mutations. Do not expose it through a proxy, tunnel or external server configuration. Local reads are not a multi-user authentication boundary.
+
+First startup creates a random token in the private `setup-token.txt` and stores only its hash in SQLite. The value is **never printed to application logs or served by HTTP**. A human, without the agent controlling the browser, reads the file and sets a PIN in Settings. The initial setting checks the live token and database state together, installs the salted hash, removes the token file and invalidates the token hash. Subsequent changes require the current PIN. If the private token and its stored hash disagree, stop and investigate; do not use either as proof. With the application stopped, a trusted operator may remove *only the known bootstrap file in an already validated private installation* and restart to regenerate it if no PIN exists. This does not reset a configured PIN. SQLite and the filesystem do not share an atomic commit; an interruption may require this recovery.
+
+Enabling Ollama in the UI, clearing lab evidence, revoking sessions, and approving sensitive jobs require an independent PIN. The setup token only bootstraps the PIN. The Permissions view uses non-bearer revocation handles. CSRF alone is not authority for an elevation. A PIN or token typed under observation by another process or agent cannot establish independence.
+
+Ollama is **off by default**. Enabling permits read-only discovery and eligibility for individually PIN-approved jobs; enabling alone does not approve any job. Operator-controlled `SAMWISE_OLLAMA_URL`/`ollama_base_url` can specify an HTTP(S) loopback origin with a port, not arbitrary paths, userinfo, hosts or query strings. The adapter sends fixed API paths to numeric loopback, without inherited proxy settings or redirects. No general command runner, model downloader or arbitrary URL API is provided. Runtime qualification does not require an Ollama installation, a model or any real inference.
+
+## Evidence and limits
+
+HTML form and JSON message values are preserved as **decoded Unicode text**, including leading/trailing whitespace, without Unicode normalization. Character and UTF-8 byte lengths are separate; this is not a raw TCP/JSON byte capture. Browsers can normalize textarea line endings before submission. An accepted API timestamp is the same one stored in SQLite. Counter receipts identify a committed evidence row, not client-supplied numbers. A User-Agent, audio-file fetch, automated browser or challenge response **does not authenticate a Dot or demonstrate audible playback**.
+
+`/api/health` keeps liveness separate from diagnostic degradation. A failed sink operation counts once; counts cover the current process since startup, not past restarts or other workers. SQLite audit/evidence is local and is not tamper-evident. Out-of-band logging and assessments by a real device/human remain separate.
+
+`tests/test_runtime_v013.py` covers private defaults and marker reuse/refusal, token lifecycle and log exclusion, non-bearer revocation, exact form data, counter receipts, evidence-failure accounting, body bounds, and disabled/fixed-origin mock adapter transport. Tests use disposable state and do not exercise a live Dot, real host adapter, service manager, remote network or changes to existing user permissions.

@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% from "macros.html" import badge %}
+{% block title %}Job {{ job.id[:24] }}…{% endblock %}
+{% block content %}
+{% if is_active %}<meta http-equiv="refresh" content="2">{% endif %}
+<h1>Job detail</h1>
+<p class="lede">Full status, payload, result and event history for one durable job.
+JSON twin: <a href="/api/jobs/{{ job.id }}"><code>GET /api/jobs/{{ job.id }}</code></a>.</p>
+
+<section class="stat-card">
+  <h2>Status <span data-testid="job-state">{{ badge(job.state) }}</span>
+    {% if is_active %}<span class="muted">(auto-refreshing)</span>{% endif %}
+  </h2>
+  <dl class="detail-grid">
+    <dt>ID</dt><dd><code>{{ job.id }}</code></dd>
+    <dt>Kind</dt><dd><code>{{ job.kind }}</code></dd>
+    <dt>State</dt><dd>{{ badge(job.state) }}</dd>
+    <dt>Attempts</dt><dd>{{ job.attempts }} / {{ job.max_attempts }}</dd>
+    <dt>Requires approval</dt><dd>{{ "yes" if job.requires_approval else "no" }}</dd>
+    <dt>Source</dt><dd><code>{{ job.source }}</code></dd>
+    <dt>Idempotency key</dt><dd>{{ job.idempotency_key or "—" }}</dd>
+    <dt>Created at</dt><dd><time>{{ job.created_at }}</time></dd>
+    <dt>Started at</dt><dd><time>{{ job.started_at or "—" }}</time></dd>
+    <dt>Finished at</dt><dd><time>{{ job.finished_at or "—" }}</time></dd>
+  </dl>
+  {% if job.state in ['queued', 'running', 'pending-approval'] %}
+  <form method="post" action="/tasks/{{ job.id }}/cancel" class="card-form card-form-inline">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <button type="submit" class="btn btn-danger">Cancel this job</button>
+  </form>
+  {% endif %}
+</section>
+
+<section class="stat-card">
+  <h2>Payload</h2>
+  <pre class="code-block">{{ job.payload }}</pre>
+</section>
+
+<section class="stat-card">
+  <h2>Result</h2>
+  {% if job.result is not none %}
+  <pre class="code-block code-ok">{{ job.result }}</pre>
+  {% elif job.error %}
+  <pre class="code-block code-error">{{ job.error }}</pre>
+  {% else %}
+  <p class="muted">No result yet. The page refreshes automatically while the job is active.</p>
+  {% endif %}
+</section>
+
+<section class="stat-card">
+  <h2>Event history</h2>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th scope="col">Time (UTC)</th><th scope="col">Event</th><th scope="col">Detail</th></tr></thead>
+    <tbody>
+      {% for e in events %}
+      <tr>
+        <td data-label="Time"><time>{{ e.created_at }}</time></td>
+        <td data-label="Event"><code>{{ e.event }}</code></td>
+        <td data-label="Detail" class="muted">{{ e.detail or "" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+<p><a class="btn" href="/tasks">Back to Task Queue</a></p>
+{% endblock %}

@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "node",
+    "--check",
+    "samwise_companion/web/static/app.js"
+  ],
+  "cwd": "frozen/samwise-companion-0.1.4",
+  "start_epoch": 1796371917.767549,
+  "duration_s": 0.049,
+  "exit": 0,
+  "source_before": null,
+  "source_after": null
+}

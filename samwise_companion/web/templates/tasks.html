@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% from "macros.html" import badge, job_table %}
+{% block title %}Task Queue{% endblock %}
+{% block content %}
+<h1>Task Queue</h1>
+<p class="lede">Durable jobs in the SQLite-backed queue. Counts: {{ counts.get('queued',0) }} queued ·
+{{ counts.get('running',0) }} running · {{ counts.get('pending-approval',0) }} pending approval ·
+{{ counts.get('completed',0) }} completed · {{ counts.get('failed',0) }} failed ·
+{{ counts.get('cancelled',0) }} cancelled.</p>
+
+<h2>Filter</h2>
+<nav class="toc" aria-label="State filter">
+  <a href="/tasks" {% if not filter_state %}aria-current="page"{% endif %}>all</a>
+  {% for st in ['queued','running','pending-approval','completed','failed','cancelled'] %}
+  <a href="/tasks?state={{ st }}" {% if filter_state == st %}aria-current="page"{% endif %}>{{ st }}</a>
+  {% endfor %}
+</nav>
+
+<h2>Jobs</h2>
+{{ job_table(jobs, "No jobs match this filter yet. Create one below or from the Laboratory.") }}
+
+<h2>Create a job</h2>
+<form method="post" action="/lab/tasks/create" class="card-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <div class="field-row">
+    <div class="field">
+      <label for="queue-kind">Task kind</label>
+      <select id="queue-kind" name="kind" required>
+        {% for spec in specs %}
+        <option value="{{ spec.kind }}">{{ spec.kind }}{% if spec.requires_approval %} (approval required){% endif %}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="queue-idem">Idempotency key (optional, ≥6 chars)</label>
+      <input id="queue-idem" name="idempotency_key" type="text" maxlength="128" minlength="6" autocomplete="off">
+    </div>
+  </div>
+  <div class="field">
+    <label for="queue-payload">Payload (JSON object)</label>
+    <textarea id="queue-payload" name="payload" rows="3" required>{}</textarea>
+  </div>
+  <button type="submit" class="btn btn-primary">Create job</button>
+</form>
+{% endblock %}

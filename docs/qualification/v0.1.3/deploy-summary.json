@@ -1,0 +1,28 @@
+{
+  "findings": ["SW-063", "SW-064", "SW-065", "SW-072", "SW-073"],
+  "before_evidence": "deploy-before.md; also reproduced in docs/DEPLOY-013.md",
+  "baseline_gate": "baseline.json existed before target edits",
+  "os": "Windows",
+  "python": "3.14.6",
+  "method": "Disposable release copies, scratch directories, isolated HOME/USERPROFILE and real PowerShell wrappers; no host service registration, control, policy, permissions or persistence changes",
+  "command": "python -B -m pytest -p no:cacheprovider -rA -v -s tests/test_install_uninstall.py --basetemp=../scratch/dpl03",
+  "environment_relative_to_audit": {
+    "SAMWISE_TEST_WHEELHOUSE": "wheelhouse",
+    "SAMWISE_TEST_LEGACY_RELEASE": "intake/samwise-companion-0.1.1"
+  },
+  "final_group": {"raw": "deploy-qualification-03.log", "passed": 27, "skipped": 1, "failed": 0, "pytest_seconds": 43.58},
+  "prior_runs": [
+    {"raw": "deploy-qualification-01.log", "passed": 24, "skipped": 1, "failed": 1, "reason": "Incomplete offline wheelhouse missing colorama==0.4.6 in updated Windows lock"},
+    {"raw": "deploy-qualification-02.log", "passed": 1, "deselected": 25, "failed": 0, "reason": "Targeted lifecycle retry after completing trusted wheelhouse"}
+  ],
+  "verified": [
+    "five finding regressions, fail-closed data preflight, installed runtime receipt checks, no database-name-only purge",
+    "offline install, duplicate install/import, actual legacy schema-2 snapshot plus rollback via original database code",
+    "native PowerShell foreground health/version, dashboard, WAV and private-console Ctrl+Break graceful lifespan shutdown",
+    "repeated preserve and confirmed purge; legacy source snapshot digest preserved across import and new app run",
+    "pyflakes and Python compilation passed on installer helper and test modules"
+  ],
+  "not_verified": ["native Ubuntu Bash install/launch/remove", "systemd-analyze or manager start/boot/stop", "full legacy Ubuntu application rollback", "manual interactive Windows Ctrl+C keystroke"],
+  "shared_contract": "config.validate_data_dir(path, require_marker=...), config.ensure_data_dir(Settings(...)), config.validate_owned_data_dir(path)",
+  "operator_docs": ["docs/DEPLOY-013.md", "UPGRADING.md"]
+}

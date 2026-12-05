@@ -1,0 +1,541 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.6, pytest-9.0.2, pluggy-1.7.0
+rootdir: C:\Users\kayoc\.zcode\workspace\default\samwise-audit\intake\samwise-companion-0.1.1
+configfile: pytest.ini
+collected 218 items
+
+tests\test_adapters.py EFFEFFFFE                                         [  4%]
+tests\test_api_contracts.py EEEEEEEEEEEEEE                               [ 10%]
+tests\test_forms.py EEEEEEEEEEEEEE                                       [ 16%]
+tests\test_install_uninstall.py FFFFFFFFFFssssFF                         [ 24%]
+tests\test_jobs_engine.py EEEEEEEEEEEEEEEEE                              [ 32%]
+tests\test_recovery.py FFFFFFFFF                                         [ 36%]
+tests\test_security.py EEEEEEEEEEEEEEEEEEE                               [ 44%]
+tests\test_sw001_approvals.py EEEEEEEEE                                  [ 49%]
+tests\test_sw003_leases.py ....                                          [ 50%]
+tests\test_sw004_to_sw017.py EEEEEEE..EEEEE                              [ 57%]
+tests\test_sw006_config.py F..FF...........................              [ 72%]
+tests\test_sw017_to_sw061.py EEEEEEEEEEEEEE..EEEEEEEEEEEEEEEEEEEEEEEE... [ 91%]
+..FFEEEEEEEE                                                             [ 97%]
+tests\test_version.py .EEEE.                                             [100%]
+
+=================================== ERRORS ====================================
+__________ ERROR at setup of test_adapter_disabled_reports_disabled ___________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+___________ ERROR at setup of test_adapter_check_endpoint_contract ____________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+___________ ERROR at setup of test_adapter_toggle_via_settings_form ___________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+___________________ ERROR at setup of test_health_contract ____________________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+___________________ ERROR at setup of test_version_contract ___________________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+________________ ERROR at setup of test_capabilities_contract _________________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_____________ ERROR at setup of test_unknown_job_returns_404_json _____________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+__________________ ERROR at setup of test_jobs_list_contract __________________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_________________ ERROR at setup of test_messages_validation __________________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+____________ ERROR at setup of test_messages_list_and_persistence _____________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+__________________ ERROR at setup of test_invalid_json_body ___________________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+____________ ERROR at setup of test_unsafe_method_on_read_endpoint ____________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_____________ ERROR at setup of test_evidence_recorded_for_health _____________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+__________ ERROR at setup of test_evidence_recorded_for_jobs_create ___________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+__________________ ERROR at setup of test_audit_records_post __________________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+________________ ERROR at setup of test_adapters_list_contract ________________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_____________ ERROR at setup of test_job_create_and_read_contract _____________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+______________ ERROR at setup of test_all_pages_render_with_nav _______________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+______________ ERROR at setup of test_html_form_post_round_trip _______________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_____________ ERROR at setup of test_html_form_post_requires_csrf _____________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_________ ERROR at setup of test_html_form_post_rejects_empty_message _________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_____________ ERROR at setup of test_persistent_message_via_form ______________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+____________ ERROR at setup of test_persistent_counter_increments _____________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+____________ ERROR at setup of test_challenge_response_full_cycle _____________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+____________ ERROR at setup of test_task_creation_form_end_to_end _____________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+______________ ERROR at setup of test_job_lookup_form_redirects _______________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+____________ ERROR at setup of test_session_persistence_experiment ____________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_________ ERROR at setup of test_audio_experiment_serves_bundled_tone _________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+___________ ERROR at setup of test_evidence_viewer_page_and_filter ____________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_____________ ERROR at setup of test_results_page_lists_completed _____________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_______________ ERROR at setup of test_docs_page_renders_skill ________________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+______________ ERROR at setup of test_echo_completes_with_result ______________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_________________ ERROR at setup of test_transform_operations _________________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_________ ERROR at setup of test_transform_rejects_unknown_operation __________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+__________________ ERROR at setup of test_delayed_completion __________________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+___________ ERROR at setup of test_idempotency_key_returns_same_job ___________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+______________ ERROR at setup of test_idempotency_key_validation ______________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+______ ERROR at setup of test_unknown_kind_rejected_with_allowlist_hint _______
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+______________ ERROR at setup of test_invalid_payloads_rejected _______________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_______ ERROR at setup of test_concurrent_submissions_all_execute_once ________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_ ERROR at setup of test_concurrent_duplicate_idempotency_key_creates_one_job _
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+__________________ ERROR at setup of test_cancel_queued_job ___________________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_______________ ERROR at setup of test_cancel_running_delay_job _______________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_____________ ERROR at setup of test_cancel_terminal_job_refused ______________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_____________ ERROR at setup of test_bounded_retries_then_failure _____________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+___________ ERROR at setup of test_job_timeout_fails_after_retries ____________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+______________ ERROR at setup of test_timeout_clamped_to_bounds _______________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+__________________ ERROR at setup of test_job_events_history __________________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_______________ ERROR at setup of test_untrusted_host_rejected ________________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_____________ ERROR at setup of test_localhost_variants_accepted ______________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_______________ ERROR at setup of test_wrong_port_host_rejected _______________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+__________ ERROR at setup of test_untrusted_origin_rejected_on_post ___________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_______________ ERROR at setup of test_trusted_origin_accepted ________________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+__________ ERROR at setup of test_cross_site_fetch_metadata_rejected __________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_____________ ERROR at setup of test_csrf_missing_token_rejected ______________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+______________ ERROR at setup of test_csrf_wrong_token_rejected _______________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_____________ ERROR at setup of test_csrf_token_is_session_bound ______________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_______________ ERROR at setup of test_oversized_body_rejected ________________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_________________ ERROR at setup of test_session_cookie_flags _________________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_________ ERROR at setup of test_api_gets_do_not_reset_session_state __________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_______________ ERROR at setup of test_rejected_post_is_audited _______________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_________ ERROR at setup of test_settings_pin_flow_and_approval_gate __________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+__________ ERROR at setup of test_approval_page_hidden_until_pin_set __________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_______ ERROR at setup of test_sensitive_job_without_adapter_disallowed _______
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+__________ ERROR at setup of test_csrf_failure_on_form_returns_html ___________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+___________ ERROR at setup of test_validation_error_page_for_forms ____________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_______________________ ERROR at setup of test_404_page _______________________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+____________ ERROR at setup of test_first_pin_requires_setup_token ____________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+________________ ERROR at setup of test_setup_token_lifecycle _________________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+__________ ERROR at setup of test_setup_token_never_served_over_http __________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_____________ ERROR at setup of test_adapter_enable_requires_pin ______________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+______ ERROR at setup of test_approval_request_binding_expiry_single_use ______
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+__________ ERROR at setup of test_expired_approval_request_parks_job __________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_____________ ERROR at setup of test_denial_is_final_and_audited ______________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+__________ ERROR at setup of test_wrong_pin_is_rejected_and_audited ___________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+___________ ERROR at setup of test_api_job_includes_approval_facts ____________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_ ERROR at setup of test_same_payload_same_key_returns_original_across_restart _
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_________ ERROR at setup of test_conflict_is_409_with_explicit_error __________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_ ERROR at setup of test_conflict_leaves_original_untouched_under_concurrency _
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+______ ERROR at setup of test_cancelled_job_is_not_executed_after_retry _______
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+___ ERROR at setup of test_cancelled_flag_survives_simulated_crash_recovery ___
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+____ ERROR at setup of test_concurrency_cap_limits_simultaneous_executions ____
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_______________ ERROR at setup of test_session_table_is_capped ________________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+__________ ERROR at setup of test_job_lookup_rejects_non_identifier ___________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_____________ ERROR at setup of test_job_lookup_accepts_valid_id ______________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_______ ERROR at setup of test_challenge_replay_is_flagged_in_evidence ________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+__________ ERROR at setup of test_challenge_wrong_nonce_marks_failed __________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_______ ERROR at setup of test_get_endpoints_do_not_mutate_domain_state _______
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+___ ERROR at setup of test_sw017_stale_finish_cannot_overwrite_reowned_job ____
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_ ERROR at setup of test_sw017_stale_finish_cannot_overwrite_completed_result _
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_ ERROR at setup of test_sw018_stale_failure_handling_cannot_requeue_foreign_job _
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+___________ ERROR at setup of test_sw018_own_failure_still_retries ____________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+__________ ERROR at setup of test_sw020_cancel_is_atomic_and_honest ___________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+__________ ERROR at setup of test_sw020_cancel_queued_job_atomically __________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+______ ERROR at setup of test_sw020_cancel_completed_job_reports_reality ______
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_________ ERROR at setup of test_sw021_checkpoint_detects_lost_lease __________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+________ ERROR at setup of test_sw021_checkpoint_allows_own_live_lease ________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+__________ ERROR at setup of test_sw028_recovery_stats_match_reality __________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+______ ERROR at setup of test_sw028_recovery_stats_count_actual_requeues ______
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_______ ERROR at setup of test_sw019_approval_release_is_transactional ________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+___ ERROR at setup of test_sw022_approval_recalculates_payload_fingerprint ____
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+__ ERROR at setup of test_sw027_no_orphaned_pending_jobs_on_request_failure ___
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+__________ ERROR at setup of test_sw039_evidence_clear_requires_pin ___________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+__________ ERROR at setup of test_sw040_session_revoke_requires_pin ___________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_____ ERROR at setup of test_sw043_admin_actions_are_attributed_honestly ______
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_______ ERROR at setup of test_sw029_timeout_is_part_of_the_fingerprint _______
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_______ ERROR at setup of test_sw029_source_is_part_of_the_fingerprint ________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_______ ERROR at setup of test_sw029_identical_retry_still_deduplicates _______
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+________ ERROR at setup of test_sw053_html_idempotency_conflict_is_409 ________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_________ ERROR at setup of test_sw023_generation_options_are_bounded _________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_________ ERROR at setup of test_sw036_malformed_health_is_controlled _________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+____________ ERROR at setup of test_sw036_valid_health_is_healthy _____________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+____ ERROR at setup of test_sw037_malformed_model_discovery_is_controlled _____
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_____________ ERROR at setup of test_sw037_valid_model_discovery ______________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+______ ERROR at setup of test_sw038_disabled_adapter_advertises_nothing _______
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_________ ERROR at setup of test_sw052_inference_response_validation __________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_________ ERROR at setup of test_sw031_wrong_nonce_replay_is_refused __________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+________ ERROR at setup of test_sw031_correct_nonce_replay_is_flagged _________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_________ ERROR at setup of test_sw034_solve_update_is_status_guarded _________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+________ ERROR at setup of test_sw056_whitespace_is_preserved_exactly _________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+___________ ERROR at setup of test_sw056_newline_and_tabs_preserved ___________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+______ ERROR at setup of test_sw057_unknown_payload_fields_are_rejected _______
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+__________ ERROR at setup of test_sw059_json_message_exact_fidelity ___________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+____________ ERROR at setup of test_sw059_lab_json_post_exact_echo ____________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+__ ERROR at setup of test_sw060_oversized_html_input_rejected_not_truncated ___
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+___________ ERROR at setup of test_sw061_unicode_counts_are_correct ___________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_________ ERROR at setup of test_sw024_evidence_failures_are_visible __________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_________ ERROR at setup of test_sw026_job_event_failures_are_visible _________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+___________ ERROR at setup of test_sw044_audit_failures_are_visible ___________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+___________ ERROR at setup of test_sw044_health_exposes_diagnostics ___________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_______ ERROR at setup of test_sw032_nonfinite_json_rejected_everywhere _______
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+________ ERROR at setup of test_sw032_delay_rejects_nonfinite_seconds _________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+________ ERROR at setup of test_sw041_malformed_origin_is_403_not_500 _________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_ ERROR at setup of test_sw025_get_side_effects_documented_and_session_preserving _
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_________________ ERROR at setup of test_api_version_matches __________________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+________________ ERROR at setup of test_health_version_matches ________________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_____________ ERROR at setup of test_html_footer_version_matches ______________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+_________ ERROR at setup of test_capabilities_schema_version_matches __________
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+================================== FAILURES ===================================
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\intake\samwise-companion-0.1.1\samwise_companion\config.py:362: AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\intake\samwise-companion-0.1.1\samwise_companion\config.py:362: AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\intake\samwise-companion-0.1.1\samwise_companion\config.py:362: AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\intake\samwise-companion-0.1.1\samwise_companion\config.py:362: AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\intake\samwise-companion-0.1.1\samwise_companion\config.py:362: AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\intake\samwise-companion-0.1.1\samwise_companion\config.py:362: AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+E   FileNotFoundError: [WinError 2] The system cannot find the file specified
+C:\Python314\Lib\subprocess.py:1553: FileNotFoundError: [WinError 2] The system cannot find the file specified
+E   FileNotFoundError: [WinError 2] The system cannot find the file specified
+C:\Python314\Lib\subprocess.py:1553: FileNotFoundError: [WinError 2] The system cannot find the file specified
+E   FileNotFoundError: [WinError 2] The system cannot find the file specified
+C:\Python314\Lib\subprocess.py:1553: FileNotFoundError: [WinError 2] The system cannot find the file specified
+E   FileNotFoundError: [WinError 2] The system cannot find the file specified
+C:\Python314\Lib\subprocess.py:1553: FileNotFoundError: [WinError 2] The system cannot find the file specified
+E   OSError: [WinError 1314] A required privilege is not held by the client: 'C:\\Users\\kayoc\\.zcode\\workspace\\default\\samwise-audit\\scratch\\baseline\\pytest-of-kayoc\\pytest-0\\test_rejects_symlink_target0\\home\\.local\\share\\samwise-companion' -> 'C:\\Users\\kayoc\\.zcode\\workspace\\default\\samwise-audit\\scratch\\baseline\\pytest-of-kayoc\\pytest-0\\test_rejects_symlink_target0\\home\\data-link'
+C:\Python314\Lib\pathlib\__init__.py:1213: OSError: [WinError 1314] A required privilege is not held by the client: 'C:\\Users\\kayoc\\.zcode\\workspace\\default\\samwise-audit\\scratch\\baseline\\pytest-of-kayoc\\pytest-0\\test_rejects_symlink_target0\\home\\.local\\share\\samwise-companion' -> 'C:\\Users\\kayoc\\.zcode\\workspace\\default\\samwise-audit\\scratch\\baseline\\pytest-of-kayoc\\pytest-0\\test_rejects_symlink_target0\\home\\data-link'
+E   FileNotFoundError: [WinError 2] The system cannot find the file specified
+C:\Python314\Lib\subprocess.py:1553: FileNotFoundError: [WinError 2] The system cannot find the file specified
+E   FileNotFoundError: [WinError 2] The system cannot find the file specified
+C:\Python314\Lib\subprocess.py:1553: FileNotFoundError: [WinError 2] The system cannot find the file specified
+E   FileNotFoundError: [WinError 2] The system cannot find the file specified
+C:\Python314\Lib\subprocess.py:1553: FileNotFoundError: [WinError 2] The system cannot find the file specified
+E   FileNotFoundError: [WinError 2] The system cannot find the file specified
+C:\Python314\Lib\subprocess.py:1553: FileNotFoundError: [WinError 2] The system cannot find the file specified
+E   FileNotFoundError: [WinError 2] The system cannot find the file specified
+C:\Python314\Lib\subprocess.py:1553: FileNotFoundError: [WinError 2] The system cannot find the file specified
+E   FileNotFoundError: [WinError 2] The system cannot find the file specified
+C:\Python314\Lib\subprocess.py:1553: FileNotFoundError: [WinError 2] The system cannot find the file specified
+E   NotADirectoryError: [WinError 267] The directory name is invalid
+C:\Python314\Lib\subprocess.py:1553: NotADirectoryError: [WinError 267] The directory name is invalid
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\intake\samwise-companion-0.1.1\samwise_companion\config.py:356: AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\intake\samwise-companion-0.1.1\samwise_companion\config.py:356: AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\intake\samwise-companion-0.1.1\samwise_companion\config.py:362: AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\intake\samwise-companion-0.1.1\samwise_companion\config.py:356: AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\intake\samwise-companion-0.1.1\samwise_companion\config.py:362: AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\intake\samwise-companion-0.1.1\samwise_companion\config.py:362: AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\intake\samwise-companion-0.1.1\samwise_companion\config.py:362: AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\intake\samwise-companion-0.1.1\samwise_companion\config.py:362: AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\intake\samwise-companion-0.1.1\samwise_companion\config.py:356: AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+E   AssertionError: assert 8787 == 9999
+     +  where 8787 = Settings(host='127.0.0.1', port=8787, data_dir=None, max_body_bytes=262144, session_cookie='samwise_session', session_...llama_enabled=False, ollama_health_timeout_seconds=3.0, ollama_job_timeout_seconds=120.0, ollama_max_prompt_chars=8000).port
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\intake\samwise-companion-0.1.1\tests\test_sw006_config.py:33: AssertionError: assert 8787 == 9999
+E   AssertionError: assert WindowsPath('C:/Users/kayoc/.local/share/samwise-companion') != WindowsPath('C:/Users/kayoc/.local/share/samwise-companion')
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\intake\samwise-companion-0.1.1\tests\test_sw006_config.py:65: AssertionError: assert WindowsPath('C:/Users/kayoc/.local/share/samwise-companion') != WindowsPath('C:/Users/kayoc/.local/share/samwise-companion')
+E   AssertionError: assert WindowsPath('C:/Users/kayoc/.local/share/samwise-companion') == WindowsPath('C:/Users/kayoc/.zcode/workspace/default/samwise-audit/scratch/baseline/pytest-of-kayoc/pytest-0/test_direct_launch_run_sh_and_0/home/.local/share/samwise-companion')
+     +  where WindowsPath('C:/Users/kayoc/.local/share/samwise-companion') = resolve_data_dir()
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\intake\samwise-companion-0.1.1\tests\test_sw006_config.py:74: AssertionError: assert WindowsPath('C:/Users/kayoc/.local/share/samwise-companion') == WindowsPath('C:/Users/kayoc/.zcode/workspace/default/samwise-audit/scratch/baseline/pytest-of-kayoc/pytest-0/test_direct_launch_run_sh_and_0/home/.local/share/samwise-companion')
+E   OSError: [WinError 1314] A required privilege is not held by the client: 'C:\\Users\\kayoc\\.zcode\\workspace\\default\\samwise-audit\\scratch\\baseline\\pytest-of-kayoc\\pytest-0\\test_sw046_symlinked_data_dir_0\\home\\victim' -> 'C:\\Users\\kayoc\\.zcode\\workspace\\default\\samwise-audit\\scratch\\baseline\\pytest-of-kayoc\\pytest-0\\test_sw046_symlinked_data_dir_0\\home\\data-link'
+C:\Python314\Lib\pathlib\__init__.py:1213: OSError: [WinError 1314] A required privilege is not held by the client: 'C:\\Users\\kayoc\\.zcode\\workspace\\default\\samwise-audit\\scratch\\baseline\\pytest-of-kayoc\\pytest-0\\test_sw046_symlinked_data_dir_0\\home\\victim' -> 'C:\\Users\\kayoc\\.zcode\\workspace\\default\\samwise-audit\\scratch\\baseline\\pytest-of-kayoc\\pytest-0\\test_sw046_symlinked_data_dir_0\\home\\data-link'
+E   AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\intake\samwise-companion-0.1.1\samwise_companion\config.py:362: AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'?
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_install_uninstall.py:197: no wheelhouse available; build one with: pip download -r requirements-dev.txt -d wheelhouse  or set SAMWISE_TEST_WHEELHOUSE (recorded as SKIP, never as PASS)
+SKIPPED [1] tests\test_install_uninstall.py:227: no wheelhouse available; build one with: pip download -r requirements-dev.txt -d wheelhouse  or set SAMWISE_TEST_WHEELHOUSE (recorded as SKIP, never as PASS)
+SKIPPED [1] tests\test_install_uninstall.py:241: no wheelhouse available; build one with: pip download -r requirements-dev.txt -d wheelhouse  or set SAMWISE_TEST_WHEELHOUSE (recorded as SKIP, never as PASS)
+SKIPPED [1] tests\test_install_uninstall.py:266: no wheelhouse available; build one with: pip download -r requirements-dev.txt -d wheelhouse  or set SAMWISE_TEST_WHEELHOUSE (recorded as SKIP, never as PASS)
+ERROR tests/test_adapters.py::test_adapter_disabled_reports_disabled - Attrib...
+ERROR tests/test_adapters.py::test_adapter_check_endpoint_contract - Attribut...
+ERROR tests/test_adapters.py::test_adapter_toggle_via_settings_form - Attribu...
+ERROR tests/test_api_contracts.py::test_health_contract - AttributeError: mod...
+ERROR tests/test_api_contracts.py::test_version_contract - AttributeError: mo...
+ERROR tests/test_api_contracts.py::test_capabilities_contract - AttributeErro...
+ERROR tests/test_api_contracts.py::test_unknown_job_returns_404_json - Attrib...
+ERROR tests/test_api_contracts.py::test_jobs_list_contract - AttributeError: ...
+ERROR tests/test_api_contracts.py::test_messages_validation - AttributeError:...
+ERROR tests/test_api_contracts.py::test_messages_list_and_persistence - Attri...
+ERROR tests/test_api_contracts.py::test_invalid_json_body - AttributeError: m...
+ERROR tests/test_api_contracts.py::test_unsafe_method_on_read_endpoint - Attr...
+ERROR tests/test_api_contracts.py::test_evidence_recorded_for_health - Attrib...
+ERROR tests/test_api_contracts.py::test_evidence_recorded_for_jobs_create - A...
+ERROR tests/test_api_contracts.py::test_audit_records_post - AttributeError: ...
+ERROR tests/test_api_contracts.py::test_adapters_list_contract - AttributeErr...
+ERROR tests/test_api_contracts.py::test_job_create_and_read_contract - Attrib...
+ERROR tests/test_forms.py::test_all_pages_render_with_nav - AttributeError: m...
+ERROR tests/test_forms.py::test_html_form_post_round_trip - AttributeError: m...
+ERROR tests/test_forms.py::test_html_form_post_requires_csrf - AttributeError...
+ERROR tests/test_forms.py::test_html_form_post_rejects_empty_message - Attrib...
+ERROR tests/test_forms.py::test_persistent_message_via_form - AttributeError:...
+ERROR tests/test_forms.py::test_persistent_counter_increments - AttributeErro...
+ERROR tests/test_forms.py::test_challenge_response_full_cycle - AttributeErro...
+ERROR tests/test_forms.py::test_task_creation_form_end_to_end - AttributeErro...
+ERROR tests/test_forms.py::test_job_lookup_form_redirects - AttributeError: m...
+ERROR tests/test_forms.py::test_session_persistence_experiment - AttributeErr...
+ERROR tests/test_forms.py::test_audio_experiment_serves_bundled_tone - Attrib...
+ERROR tests/test_forms.py::test_evidence_viewer_page_and_filter - AttributeEr...
+ERROR tests/test_forms.py::test_results_page_lists_completed - AttributeError...
+ERROR tests/test_forms.py::test_docs_page_renders_skill - AttributeError: mod...
+ERROR tests/test_jobs_engine.py::test_echo_completes_with_result - AttributeE...
+ERROR tests/test_jobs_engine.py::test_transform_operations - AttributeError: ...
+ERROR tests/test_jobs_engine.py::test_transform_rejects_unknown_operation - A...
+ERROR tests/test_jobs_engine.py::test_delayed_completion - AttributeError: mo...
+ERROR tests/test_jobs_engine.py::test_idempotency_key_returns_same_job - Attr...
+ERROR tests/test_jobs_engine.py::test_idempotency_key_validation - AttributeE...
+ERROR tests/test_jobs_engine.py::test_unknown_kind_rejected_with_allowlist_hint
+ERROR tests/test_jobs_engine.py::test_invalid_payloads_rejected - AttributeEr...
+ERROR tests/test_jobs_engine.py::test_concurrent_submissions_all_execute_once
+ERROR tests/test_jobs_engine.py::test_concurrent_duplicate_idempotency_key_creates_one_job
+ERROR tests/test_jobs_engine.py::test_cancel_queued_job - AttributeError: mod...
+ERROR tests/test_jobs_engine.py::test_cancel_running_delay_job - AttributeErr...
+ERROR tests/test_jobs_engine.py::test_cancel_terminal_job_refused - Attribute...
+ERROR tests/test_jobs_engine.py::test_bounded_retries_then_failure - Attribut...
+ERROR tests/test_jobs_engine.py::test_job_timeout_fails_after_retries - Attri...
+ERROR tests/test_jobs_engine.py::test_timeout_clamped_to_bounds - AttributeEr...
+ERROR tests/test_jobs_engine.py::test_job_events_history - AttributeError: mo...
+ERROR tests/test_security.py::test_untrusted_host_rejected - AttributeError: ...
+ERROR tests/test_security.py::test_localhost_variants_accepted - AttributeErr...
+ERROR tests/test_security.py::test_wrong_port_host_rejected - AttributeError:...
+ERROR tests/test_security.py::test_untrusted_origin_rejected_on_post - Attrib...
+ERROR tests/test_security.py::test_trusted_origin_accepted - AttributeError: ...
+ERROR tests/test_security.py::test_cross_site_fetch_metadata_rejected - Attri...
+ERROR tests/test_security.py::test_csrf_missing_token_rejected - AttributeErr...
+ERROR tests/test_security.py::test_csrf_wrong_token_rejected - AttributeError...
+ERROR tests/test_security.py::test_csrf_token_is_session_bound - AttributeErr...
+ERROR tests/test_security.py::test_oversized_body_rejected - AttributeError: ...
+ERROR tests/test_security.py::test_session_cookie_flags - AttributeError: mod...
+ERROR tests/test_security.py::test_api_gets_do_not_reset_session_state - Attr...
+ERROR tests/test_security.py::test_rejected_post_is_audited - AttributeError:...
+ERROR tests/test_security.py::test_settings_pin_flow_and_approval_gate - Attr...
+ERROR tests/test_security.py::test_approval_page_hidden_until_pin_set - Attri...
+ERROR tests/test_security.py::test_sensitive_job_without_adapter_disallowed
+ERROR tests/test_security.py::test_csrf_failure_on_form_returns_html - Attrib...
+ERROR tests/test_security.py::test_validation_error_page_for_forms - Attribut...
+ERROR tests/test_security.py::test_404_page - AttributeError: module 'os' has...
+ERROR tests/test_sw001_approvals.py::test_first_pin_requires_setup_token - At...
+ERROR tests/test_sw001_approvals.py::test_setup_token_lifecycle - AttributeEr...
+ERROR tests/test_sw001_approvals.py::test_setup_token_never_served_over_http
+ERROR tests/test_sw001_approvals.py::test_adapter_enable_requires_pin - Attri...
+ERROR tests/test_sw001_approvals.py::test_approval_request_binding_expiry_single_use
+ERROR tests/test_sw001_approvals.py::test_expired_approval_request_parks_job
+ERROR tests/test_sw001_approvals.py::test_denial_is_final_and_audited - Attri...
+ERROR tests/test_sw001_approvals.py::test_wrong_pin_is_rejected_and_audited
+ERROR tests/test_sw001_approvals.py::test_api_job_includes_approval_facts - A...
+ERROR tests/test_sw004_to_sw017.py::test_same_payload_same_key_returns_original_across_restart
+ERROR tests/test_sw004_to_sw017.py::test_conflict_is_409_with_explicit_error
+ERROR tests/test_sw004_to_sw017.py::test_conflict_leaves_original_untouched_under_concurrency
+ERROR tests/test_sw004_to_sw017.py::test_cancelled_job_is_not_executed_after_retry
+ERROR tests/test_sw004_to_sw017.py::test_cancelled_flag_survives_simulated_crash_recovery
+ERROR tests/test_sw004_to_sw017.py::test_concurrency_cap_limits_simultaneous_executions
+ERROR tests/test_sw004_to_sw017.py::test_session_table_is_capped - AttributeE...
+ERROR tests/test_sw004_to_sw017.py::test_job_lookup_rejects_non_identifier - ...
+ERROR tests/test_sw004_to_sw017.py::test_job_lookup_accepts_valid_id - Attrib...
+ERROR tests/test_sw004_to_sw017.py::test_challenge_replay_is_flagged_in_evidence
+ERROR tests/test_sw004_to_sw017.py::test_challenge_wrong_nonce_marks_failed
+ERROR tests/test_sw004_to_sw017.py::test_get_endpoints_do_not_mutate_domain_state
+ERROR tests/test_sw017_to_sw061.py::test_sw017_stale_finish_cannot_overwrite_reowned_job
+ERROR tests/test_sw017_to_sw061.py::test_sw017_stale_finish_cannot_overwrite_completed_result
+ERROR tests/test_sw017_to_sw061.py::test_sw018_stale_failure_handling_cannot_requeue_foreign_job
+ERROR tests/test_sw017_to_sw061.py::test_sw018_own_failure_still_retries - At...
+ERROR tests/test_sw017_to_sw061.py::test_sw020_cancel_is_atomic_and_honest - ...
+ERROR tests/test_sw017_to_sw061.py::test_sw020_cancel_queued_job_atomically
+ERROR tests/test_sw017_to_sw061.py::test_sw020_cancel_completed_job_reports_reality
+ERROR tests/test_sw017_to_sw061.py::test_sw021_checkpoint_detects_lost_lease
+ERROR tests/test_sw017_to_sw061.py::test_sw021_checkpoint_allows_own_live_lease
+ERROR tests/test_sw017_to_sw061.py::test_sw028_recovery_stats_match_reality
+ERROR tests/test_sw017_to_sw061.py::test_sw028_recovery_stats_count_actual_requeues
+ERROR tests/test_sw017_to_sw061.py::test_sw019_approval_release_is_transactional
+ERROR tests/test_sw017_to_sw061.py::test_sw022_approval_recalculates_payload_fingerprint
+ERROR tests/test_sw017_to_sw061.py::test_sw027_no_orphaned_pending_jobs_on_request_failure
+ERROR tests/test_sw017_to_sw061.py::test_sw039_evidence_clear_requires_pin - ...
+ERROR tests/test_sw017_to_sw061.py::test_sw040_session_revoke_requires_pin - ...
+ERROR tests/test_sw017_to_sw061.py::test_sw043_admin_actions_are_attributed_honestly
+ERROR tests/test_sw017_to_sw061.py::test_sw029_timeout_is_part_of_the_fingerprint
+ERROR tests/test_sw017_to_sw061.py::test_sw029_source_is_part_of_the_fingerprint
+ERROR tests/test_sw017_to_sw061.py::test_sw029_identical_retry_still_deduplicates
+ERROR tests/test_sw017_to_sw061.py::test_sw053_html_idempotency_conflict_is_409
+ERROR tests/test_sw017_to_sw061.py::test_sw023_generation_options_are_bounded
+ERROR tests/test_sw017_to_sw061.py::test_sw036_malformed_health_is_controlled
+ERROR tests/test_sw017_to_sw061.py::test_sw036_valid_health_is_healthy - Attr...
+ERROR tests/test_sw017_to_sw061.py::test_sw037_malformed_model_discovery_is_controlled
+ERROR tests/test_sw017_to_sw061.py::test_sw037_valid_model_discovery - Attrib...
+ERROR tests/test_sw017_to_sw061.py::test_sw038_disabled_adapter_advertises_nothing
+ERROR tests/test_sw017_to_sw061.py::test_sw052_inference_response_validation
+ERROR tests/test_sw017_to_sw061.py::test_sw031_wrong_nonce_replay_is_refused
+ERROR tests/test_sw017_to_sw061.py::test_sw031_correct_nonce_replay_is_flagged
+ERROR tests/test_sw017_to_sw061.py::test_sw034_solve_update_is_status_guarded
+ERROR tests/test_sw017_to_sw061.py::test_sw056_whitespace_is_preserved_exactly
+ERROR tests/test_sw017_to_sw061.py::test_sw056_newline_and_tabs_preserved - A...
+ERROR tests/test_sw017_to_sw061.py::test_sw057_unknown_payload_fields_are_rejected
+ERROR tests/test_sw017_to_sw061.py::test_sw059_json_message_exact_fidelity - ...
+ERROR tests/test_sw017_to_sw061.py::test_sw059_lab_json_post_exact_echo - Att...
+ERROR tests/test_sw017_to_sw061.py::test_sw060_oversized_html_input_rejected_not_truncated
+ERROR tests/test_sw017_to_sw061.py::test_sw061_unicode_counts_are_correct - A...
+ERROR tests/test_sw017_to_sw061.py::test_sw024_evidence_failures_are_visible
+ERROR tests/test_sw017_to_sw061.py::test_sw026_job_event_failures_are_visible
+ERROR tests/test_sw017_to_sw061.py::test_sw044_audit_failures_are_visible - A...
+ERROR tests/test_sw017_to_sw061.py::test_sw044_health_exposes_diagnostics - A...
+ERROR tests/test_sw017_to_sw061.py::test_sw032_nonfinite_json_rejected_everywhere
+ERROR tests/test_sw017_to_sw061.py::test_sw032_delay_rejects_nonfinite_seconds
+ERROR tests/test_sw017_to_sw061.py::test_sw041_malformed_origin_is_403_not_500
+ERROR tests/test_sw017_to_sw061.py::test_sw025_get_side_effects_documented_and_session_preserving
+ERROR tests/test_version.py::test_api_version_matches - AttributeError: modul...
+ERROR tests/test_version.py::test_health_version_matches - AttributeError: mo...
+ERROR tests/test_version.py::test_html_footer_version_matches - AttributeErro...
+ERROR tests/test_version.py::test_capabilities_schema_version_matches - Attri...
+FAILED tests/test_adapters.py::test_adapter_health_check_against_closed_port
+FAILED tests/test_adapters.py::test_adapter_health_and_models_with_mock - Att...
+FAILED tests/test_adapters.py::test_ollama_job_requires_approval_and_runs_after_pin
+FAILED tests/test_adapters.py::test_ollama_job_deny_cancels - AttributeError:...
+FAILED tests/test_adapters.py::test_ollama_job_unknown_model_fails_clearly - ...
+FAILED tests/test_adapters.py::test_ollama_prompt_too_long_rejected - Attribu...
+FAILED tests/test_install_uninstall.py::TestUninstallSafety::test_rejects_home_directory
+FAILED tests/test_install_uninstall.py::TestUninstallSafety::test_rejects_system_directories
+FAILED tests/test_install_uninstall.py::TestUninstallSafety::test_rejects_root_path
+FAILED tests/test_install_uninstall.py::TestUninstallSafety::test_rejects_directory_containing_this_release
+FAILED tests/test_install_uninstall.py::TestUninstallSafety::test_rejects_symlink_target
+FAILED tests/test_install_uninstall.py::TestUninstallSafety::test_rejects_mismatched_confirmation
+FAILED tests/test_install_uninstall.py::TestUninstallSafety::test_valid_purge_requires_explicit_confirmation_and_owns_target
+FAILED tests/test_install_uninstall.py::TestUninstallSafety::test_purge_refused_without_application_marker
+FAILED tests/test_install_uninstall.py::TestUninstallSafety::test_refused_purge_removes_nothing_else
+FAILED tests/test_install_uninstall.py::TestUninstallSafety::test_default_keeps_data_and_is_idempotent
+FAILED tests/test_install_uninstall.py::TestWorkingDirectoryIndependence::test_run_sh_works_from_any_cwd
+FAILED tests/test_install_uninstall.py::TestWorkingDirectoryIndependence::test_module_launch_without_release_on_path_fails_cleanly_and_docs_warn
+FAILED tests/test_recovery.py::test_stuck_running_job_is_requeued_and_completes
+FAILED tests/test_recovery.py::test_stuck_running_job_with_exhausted_budget_fails
+FAILED tests/test_recovery.py::test_messages_survive_restart - AttributeError...
+FAILED tests/test_recovery.py::test_queued_jobs_resume_after_restart - Attrib...
+FAILED tests/test_recovery.py::test_pending_approval_jobs_persist_across_restart
+FAILED tests/test_recovery.py::test_database_file_permissions_restrictive - A...
+FAILED tests/test_recovery.py::test_wal_mode_active - AttributeError: module ...
+FAILED tests/test_recovery.py::test_schema_version_recorded - AttributeError:...
+FAILED tests/test_recovery.py::test_v1_database_is_migrated_in_place - Attrib...
+FAILED tests/test_sw006_config.py::test_settings_json_is_found_in_default_data_dir
+FAILED tests/test_sw006_config.py::test_data_dir_is_not_frozen_at_import - As...
+FAILED tests/test_sw006_config.py::test_direct_launch_run_sh_and_systemd_resolve_the_same
+FAILED tests/test_sw017_to_sw061.py::test_sw046_symlinked_data_dir_refused - ...
+FAILED tests/test_sw017_to_sw061.py::test_sw046_ownership_checked_and_marker_written
+============ 32 failed, 44 passed, 4 skipped, 138 errors in 9.50s =============

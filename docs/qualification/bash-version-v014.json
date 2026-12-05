@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "C:\\Program Files\\Git\\bin\\bash.exe",
+    "install.sh",
+    "--version"
+  ],
+  "cwd": "frozen/samwise-companion-0.1.4",
+  "start_epoch": 1796371918.6506863,
+  "duration_s": 0.339,
+  "exit": 0,
+  "source_before": null,
+  "source_after": null
+}

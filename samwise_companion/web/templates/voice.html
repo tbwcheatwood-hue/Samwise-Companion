@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Kayock Voice{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div><p class="eyebrow">Kayock Voice</p><h1>Voice control</h1>
+  <p class="lede">Speech is synthesized remotely as WAV and may be played by native Windows audio. Jobs and results persist.</p></div>
+</section>
+<section class="card-grid two">
+  <article class="card"><h2>Service</h2>
+    <dl class="facts"><dt>Status</dt><dd>{{ 'healthy' if health.healthy else 'unavailable' }}</dd>
+    <dt>Endpoint</dt><dd><code>{{ health.endpoint }}</code></dd>
+    <dt>Default voice</dt><dd><code>{{ cfg.kayock_voice_default_voice }}</code></dd>
+    <dt>Automatic speaker playback</dt><dd>{{ 'enabled' if cfg.kayock_auto_play_enabled else 'disabled (safe default)' }}</dd></dl>
+    {% if health.error %}<p class="callout danger">{{ health.error }}</p>{% endif %}
+    {% if discovery_error %}<p class="callout danger">{{ discovery_error }}</p>{% endif %}
+  </article>
+  <article class="card"><h2>Speak</h2>
+    <form method="post" action="/voice/speak">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label>Text<textarea name="text" rows="5" maxlength="{{ cfg.kayock_voice_max_chars }}" required></textarea></label>
+      <label>Voice<select name="voice">{% for item in voices %}<option value="{{ item.voice }}" {% if item.voice == cfg.kayock_voice_default_voice %}selected{% endif %}>{{ item.name }} ({{ item.voice }})</option>{% endfor %}</select></label>
+      <label>Idempotency key (recommended)<input name="idempotency_key" minlength="6" maxlength="128"></label>
+      <label><input type="checkbox" name="play" {% if not cfg.kayock_auto_play_enabled %}disabled{% endif %}> Play through Windows speakers</label>
+      <button type="submit">Create speech job</button>
+    </form>
+    <form method="post" action="/voice/stop"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="danger" type="submit">Stop local playback</button></form>
+    <p class="muted">Stop affects local playback only. Kayock Voice does not advertise remote synthesis cancellation.</p>
+  </article>
+</section>
+{% endblock %}

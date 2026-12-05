@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "C:\\Users\\kayoc\\.zcode\\workspace\\default\\samwise-audit\\.dependency-audit\\Scripts\\python.exe",
+    "-m",
+    "pip_audit",
+    "--disable-pip",
+    "--no-deps",
+    "--progress-spinner",
+    "off",
+    "--cache-dir",
+    "C:\\Users\\kayoc\\.zcode\\workspace\\default\\samwise-audit\\advisory-cache",
+    "--strict",
+    "-r",
+    "requirements-dev.txt"
+  ],
+  "cwd": "samwise-companion-0.1.3",
+  "start_epoch": 1796369841.5008264,
+  "duration_s": 2.156,
+  "exit": 1
+}

@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "C:\\Users\\kayoc\\.zcode\\workspace\\default\\samwise-audit\\.venv\\Scripts\\python.exe",
+    "-B",
+    "sw074_intake.py"
+  ],
+  "cwd": ".",
+  "start_epoch": 1796371371.6036632,
+  "duration_s": 1.241,
+  "exit": 1,
+  "source_before": null,
+  "source_after": null
+}

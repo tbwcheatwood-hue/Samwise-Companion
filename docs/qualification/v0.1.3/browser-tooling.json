@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "C:\\Users\\kayoc\\.zcode\\workspace\\default\\samwise-audit\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pip",
+    "install",
+    "playwright"
+  ],
+  "cwd": ".",
+  "start_epoch": 1796369578.0910678,
+  "duration_s": 7.51,
+  "exit": 0
+}

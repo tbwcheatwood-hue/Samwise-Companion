@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "C:\\Users\\kayoc\\.zcode\\workspace\\default\\samwise-audit\\.venv\\Scripts\\python.exe",
+    "-B",
+    "upgrade_v013_to_v014.py"
+  ],
+  "cwd": ".",
+  "start_epoch": 1796372290.4775572,
+  "duration_s": 42.516,
+  "exit": 0,
+  "source_before": null,
+  "source_after": null
+}

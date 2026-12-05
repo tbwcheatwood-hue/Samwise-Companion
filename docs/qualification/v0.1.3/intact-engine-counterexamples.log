@@ -1,0 +1,731 @@
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\intake/samwise-companion-0.1.1\samwise_companion\__init__.py
+============================= test session starts =============================
+platform win32 -- Python 3.14.6, pytest-9.0.3, pluggy-1.7.0 -- C:\Users\kayoc\.zcode\workspace\default\samwise-audit\.venv\Scripts\python.exe
+rootdir: C:\Users\kayoc\.zcode\workspace\default\samwise-audit\samwise-companion-0.1.3
+configfile: pytest.ini
+collecting ... collected 29 items
+
+samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw066_stale_same_owner_failure_preserves_next_attempt FAILED [  3%]
+samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw067_checkpoint_requires_exact_live_running_attempt[attempts=attempts+1] FAILED [  6%]
+samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw067_checkpoint_requires_exact_live_running_attempt[state='queued', owner=NULL] FAILED [ 10%]
+samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw067_checkpoint_requires_exact_live_running_attempt[state='completed'] FAILED [ 13%]
+samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw067_checkpoint_requires_exact_live_running_attempt[lease_expires_at=NULL] FAILED [ 17%]
+samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw067_lost_executor_does_not_author_terminal_outcome FAILED [ 20%]
+samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw068_recovery_preserves_live_exhausted_own_attempt FAILED [ 24%]
+samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw068_recovery_rechecks_renewal_from_other_process[peer] FAILED [ 27%]
+samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw068_recovery_rechecks_renewal_from_other_process[None] FAILED [ 31%]
+samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw068_stale_reclaim_observation_has_no_effect_or_reclaim_event FAILED [ 34%]
+samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw069_sweeper_does_not_resurrect_expired_untracked_row FAILED [ 37%]
+samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw069_active_worker_renews_short_lease_under_peer_recovery FAILED [ 41%]
+samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw070_accepted_cancel_wins_final_outcome[completion] FAILED [ 44%]
+samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw070_accepted_cancel_wins_final_outcome[timeout] FAILED [ 48%]
+samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw070_pending_cancel_closes_waiting_decision FAILED [ 51%]
+samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw071_decision_uses_final_locked_snapshot[expiry-approve] FAILED [ 55%]
+samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw071_decision_uses_final_locked_snapshot[expiry-deny] FAILED [ 58%]
+samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw071_decision_uses_final_locked_snapshot[payload-approve] FAILED [ 62%]
+samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw071_decision_uses_final_locked_snapshot[payload-deny] FAILED [ 65%]
+samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw071_decision_uses_final_locked_snapshot[rotated-pin-approve] FAILED [ 68%]
+samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw071_decision_uses_final_locked_snapshot[rotated-pin-deny] FAILED [ 72%]
+samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw071_final_decision_write_rolls_back_both_rows[expiry-approve] FAILED [ 75%]
+samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw071_final_decision_write_rolls_back_both_rows[expiry-deny] FAILED [ 79%]
+samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw071_final_decision_write_rolls_back_both_rows[payload-approve] FAILED [ 82%]
+samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw071_final_decision_write_rolls_back_both_rows[payload-deny] FAILED [ 86%]
+samwise-companion-0.1.3\tests\test_execution_v013.py::test_restart_or_stop_cannot_exceed_budget[True] FAILED [ 89%]
+samwise-companion-0.1.3\tests\test_execution_v013.py::test_restart_or_stop_cannot_exceed_budget[False] FAILED [ 93%]
+samwise-companion-0.1.3\tests\test_execution_v013.py::test_legacy_key_requires_proven_request_equivalence FAILED [ 96%]
+samwise-companion-0.1.3\tests\test_execution_v013.py::test_migration_fault_rolls_back_schema_and_data FAILED [100%]
+
+================================== FAILURES ===================================
+E   assert {'id': 'job_105f32ac226843ab831155e2484f3f8f', 'kind': 'echo', 'payload': '{"message":"sample","repeat":1}', 'state': 'queued', 'priority': 5, 'attempts': 2, 'max_attempts': 3, 'timeout_seconds': 15.0, 'idempotency_key': None, 'payload_fingerprint': '3075c877135e8d05128b2f77acf9a5a4420c0e80b4d75e1e213c44f3b8bdbfd5', 'result': None, 'error': '{"attempts":2,"message":"old task","type":"RuntimeError"}', 'created_at': '2026-12-04T07:44:29.842+00:00', 'started_at': '2026-12-04T07:44:29.842+00:00', 'finished_at': None, 'deadline_at': None, 'next_attempt_at': '2026-12-04T07:44:31.843+00:00', 'heartbeat_at': '2026-12-04T07:44:29.842+00:00', 'cancel_requested': 0, 'requires_approval': 0, 'approval_token': None, 'owner': None, 'lease_expires_at': None, 'source': 'api', 'session_id': None} == {'id': 'job_105f32ac226843ab831155e2484f3f8f', 'kind': 'echo', 'payload': '{"message":"sample","repeat":1}', 'state': 'running', 'priority': 5, 'attempts': 2, 'max_attempts': 3, 'timeout_seconds': 15.0, 'idempotency_key': None, 'payload_fingerprint': '3075c877135e8d05128b2f77acf9a5a4420c0e80b4d75e1e213c44f3b8bdbfd5', 'result': None, 'error': None, 'created_at': '2026-12-04T07:44:29.842+00:00', 'started_at': '2026-12-04T07:44:29.842+00:00', 'finished_at': None, 'deadline_at': '2026-12-04T07:44:44.842+00:00', 'next_attempt_at': None, 'heartbeat_at': '2026-12-04T07:44:29.842+00:00', 'cancel_requested': 0, 'requires_approval': 0, 'approval_token': None, 'owner': 'DESKTOP-G9ERN9B:60264:0c1bc0db', 'lease_expires_at': '2026-12-04T07:44:59.842+00:00', 'source': 'api', 'session_id': None}
+      
+      Common items:
+      {'approval_token': None,
+       'attempts': 2,
+       'cancel_requested': 0,
+       'created_at': '2026-12-04T07:44:29.842+00:00',
+       'finished_at': None,
+       'heartbeat_at': '2026-12-04T07:44:29.842+00:00',
+       'id': 'job_105f32ac226843ab831155e2484f3f8f',
+       'idempotency_key': None,
+       'kind': 'echo',
+       'max_attempts': 3,
+       'payload': '{"message":"sample","repeat":1}',
+       'payload_fingerprint': '3075c877135e8d05128b2f77acf9a5a4420c0e80b4d75e1e213c44f3b8bdbfd5',
+       'priority': 5,
+       'requires_approval': 0,
+       'result': None,
+       'session_id': None,
+       'source': 'api',
+       'started_at': '2026-12-04T07:44:29.842+00:00',
+       'timeout_seconds': 15.0}
+      Differing items:
+      {'state': 'queued'} != {'state': 'running'}
+      {'deadline_at': None} != {'deadline_at': '2026-12-04T07:44:44.842+00:00'}
+      {'lease_expires_at': None} != {'lease_expires_at': '2026-12-04T07:44:59.842+00:00'}
+      {'error': '{"attempts":2,"message":"old task","type":"RuntimeError"}'} != {'error': None}
+      {'next_attempt_at': '2026-12-04T07:44:31.843+00:00'} != {'next_attempt_at': None}
+      {'owner': None} != {'owner': 'DESKTOP-G9ERN9B:60264:0c1bc0db'}
+      
+      Full diff:
+        {
+            'approval_token': None,
+            'attempts': 2,
+            'cancel_requested': 0,
+            'created_at': '2026-12-04T07:44:29.842+00:00',
+      -     'deadline_at': '2026-12-04T07:44:44.842+00:00',
+      -     'error': None,
+      +     'deadline_at': None,
+      +     'error': '{"attempts":2,"message":"old task","type":"RuntimeError"}',
+            'finished_at': None,
+            'heartbeat_at': '2026-12-04T07:44:29.842+00:00',
+            'id': 'job_105f32ac226843ab831155e2484f3f8f',
+            'idempotency_key': None,
+            'kind': 'echo',
+      -     'lease_expires_at': '2026-12-04T07:44:59.842+00:00',
+      +     'lease_expires_at': None,
+            'max_attempts': 3,
+      -     'next_attempt_at': None,
+      -     'owner': 'DESKTOP-G9ERN9B:60264:0c1bc0db',
+      +     'next_attempt_at': '2026-12-04T07:44:31.843+00:00',
+      +     'owner': None,
+            'payload': '{"message":"sample","repeat":1}',
+            'payload_fingerprint': '3075c877135e8d05128b2f77acf9a5a4420c0e80b4d75e1e213c44f3b8bdbfd5',
+            'priority': 5,
+            'requires_approval': 0,
+            'result': None,
+            'session_id': None,
+            'source': 'api',
+            'started_at': '2026-12-04T07:44:29.842+00:00',
+      -     'state': 'running',
+      ?               ^ ^^^^^
+      +     'state': 'queued',
+      ?               ^ ^^^^
+            'timeout_seconds': 15.0,
+        }
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\samwise-companion-0.1.3\tests\test_execution_v013.py:50: assert {'id': 'job_105f32ac226843ab831155e2484f3f8f', 'kind': 'echo', 'payload': '{"message":"sample","repeat":1}', 'state': 'queued', 'priority': 5, 'attempts': 2, 'max_attempts': 3, 'timeout_seconds': 15.0, 'idempotency_key': None, 'payload_fingerprint': '3075c877135e8d05128b2f77acf9a5a4420c0e80b4d75e1e213c44f3b8bdbfd5', 'result': None, 'error': '{"attempts":2,"message":"old task","type":"RuntimeError"}', 'created_at': '2026-12-04T07:44:29.842+00:00', 'started_at': '2026-12-04T07:44:29.842+00:00', 'finished_at': None, 'deadline_at': None, 'next_attempt_at': '2026-12-04T07:44:31.843+00:00', 'heartbeat_at': '2026-12-04T07:44:29.842+00:00', 'cancel_requested': 0, 'requires_approval': 0, 'approval_token': None, 'owner': None, 'lease_expires_at': None, 'source': 'api', 'session_id': None} == {'id': 'job_105f32ac226843ab831155e2484f3f8f', 'kind': 'echo', 'payload': '{"message":"sample","repeat":1}', 'state': 'running', 'priority': 5, 'attempts': 2, 'max_attempts': 3, 'timeout_seconds': 15.0, 'idempotency_key': None, 'payload_fingerprint': '3075c877135e8d05128b2f77acf9a5a4420c0e80b4d75e1e213c44f3b8bdbfd5', 'result': None, 'error': None, 'created_at': '2026-12-04T07:44:29.842+00:00', 'started_at': '2026-12-04T07:44:29.842+00:00', 'finished_at': None, 'deadline_at': '2026-12-04T07:44:44.842+00:00', 'next_attempt_at': None, 'heartbeat_at': '2026-12-04T07:44:29.842+00:00', 'cancel_requested': 0, 'requires_approval': 0, 'approval_token': None, 'owner': 'DESKTOP-G9ERN9B:60264:0c1bc0db', 'lease_expires_at': '2026-12-04T07:44:59.842+00:00', 'source': 'api', 'session_id': None}
+E   Failed: DID NOT RAISE <class 'samwise_companion.jobs.engine.JobCancelled'>
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\samwise-companion-0.1.3\tests\test_execution_v013.py:61: Failed: DID NOT RAISE <class 'samwise_companion.jobs.engine.JobCancelled'>
+E   Failed: DID NOT RAISE <class 'samwise_companion.jobs.engine.JobCancelled'>
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\samwise-companion-0.1.3\tests\test_execution_v013.py:61: Failed: DID NOT RAISE <class 'samwise_companion.jobs.engine.JobCancelled'>
+E   Failed: DID NOT RAISE <class 'samwise_companion.jobs.engine.JobCancelled'>
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\samwise-companion-0.1.3\tests\test_execution_v013.py:61: Failed: DID NOT RAISE <class 'samwise_companion.jobs.engine.JobCancelled'>
+E   Failed: DID NOT RAISE <class 'samwise_companion.jobs.engine.JobCancelled'>
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\samwise-companion-0.1.3\tests\test_execution_v013.py:61: Failed: DID NOT RAISE <class 'samwise_companion.jobs.engine.JobCancelled'>
+E   AssertionError: assert 'cancelled' == 'running'
+      
+      - running
+      + cancelled
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\samwise-companion-0.1.3\tests\test_execution_v013.py:69: AssertionError: assert 'cancelled' == 'running'
+E   assert (0 == 1)
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\samwise-companion-0.1.3\tests\test_execution_v013.py:77: assert (0 == 1)
+E   assert ([<sqlite3.Row object at 0x000001E440EAF940>] and 0 == 1)
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\samwise-companion-0.1.3\tests\test_execution_v013.py:103: assert ([<sqlite3.Row object at 0x000001E440EAF940>] and 0 == 1)
+E   assert ([<sqlite3.Row object at 0x000001E440EB06A0>] and 0 == 1)
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\samwise-companion-0.1.3\tests\test_execution_v013.py:103: assert ([<sqlite3.Row object at 0x000001E440EB06A0>] and 0 == 1)
+E   AssertionError: assert 'queued' == 'running'
+      
+      - running
+      + queued
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\samwise-companion-0.1.3\tests\test_execution_v013.py:114: AssertionError: assert 'queued' == 'running'
+E   AssertionError: assert ('running' != 'running' or '2026-12-04T07:44:31.157+00:00' == '2000-01-01T00:00:00.000+00:00'
+      
+      - 2000-01-01T00:00:00.000+00:00
+      + 2026-12-04T07:44:31.157+00:00)
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\samwise-companion-0.1.3\tests\test_execution_v013.py:133: AssertionError: assert ('running' != 'running' or '2026-12-04T07:44:31.157+00:00' == '2000-01-01T00:00:00.000+00:00'
+E   AssertionError: assert '2026-12-04T07:44:31.172+00:00' > '2026-12-04T07:44:31.172+00:00'
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\samwise-companion-0.1.3\tests\test_execution_v013.py:156: AssertionError: assert '2026-12-04T07:44:31.172+00:00' > '2026-12-04T07:44:31.172+00:00'
+E   AssertionError: assert ('completed' == 'cancelled'
+      
+      - cancelled
+      + completed)
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\samwise-companion-0.1.3\tests\test_execution_v013.py:190: AssertionError: assert ('completed' == 'cancelled'
+E   AssertionError: assert ('queued' == 'cancelled'
+      
+      - cancelled
+      + queued)
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\samwise-companion-0.1.3\tests\test_execution_v013.py:190: AssertionError: assert ('queued' == 'cancelled'
+E   AssertionError: assert ('waiting' == 'cancelled'
+      
+      - cancelled
+      + waiting)
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\samwise-companion-0.1.3\tests\test_execution_v013.py:198: AssertionError: assert ('waiting' == 'cancelled'
+E   Failed: DID NOT RAISE <class 'samwise_companion.jobs.engine.ApprovalError'>
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\samwise-companion-0.1.3\tests\test_execution_v013.py:224: Failed: DID NOT RAISE <class 'samwise_companion.jobs.engine.ApprovalError'>
+E   Failed: DID NOT RAISE <class 'samwise_companion.jobs.engine.ApprovalError'>
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\samwise-companion-0.1.3\tests\test_execution_v013.py:224: Failed: DID NOT RAISE <class 'samwise_companion.jobs.engine.ApprovalError'>
+E   Failed: DID NOT RAISE <class 'samwise_companion.jobs.engine.ApprovalError'>
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\samwise-companion-0.1.3\tests\test_execution_v013.py:224: Failed: DID NOT RAISE <class 'samwise_companion.jobs.engine.ApprovalError'>
+E   Failed: DID NOT RAISE <class 'samwise_companion.jobs.engine.ApprovalError'>
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\samwise-companion-0.1.3\tests\test_execution_v013.py:224: Failed: DID NOT RAISE <class 'samwise_companion.jobs.engine.ApprovalError'>
+E   Failed: DID NOT RAISE <class 'samwise_companion.jobs.engine.ApprovalError'>
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\samwise-companion-0.1.3\tests\test_execution_v013.py:224: Failed: DID NOT RAISE <class 'samwise_companion.jobs.engine.ApprovalError'>
+E   Failed: DID NOT RAISE <class 'samwise_companion.jobs.engine.ApprovalError'>
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\samwise-companion-0.1.3\tests\test_execution_v013.py:224: Failed: DID NOT RAISE <class 'samwise_companion.jobs.engine.ApprovalError'>
+E   Failed: DID NOT RAISE <class 'samwise_companion.jobs.engine.ApprovalError'>
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\samwise-companion-0.1.3\tests\test_execution_v013.py:240: Failed: DID NOT RAISE <class 'samwise_companion.jobs.engine.ApprovalError'>
+E   Failed: DID NOT RAISE <class 'samwise_companion.jobs.engine.ApprovalError'>
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\samwise-companion-0.1.3\tests\test_execution_v013.py:240: Failed: DID NOT RAISE <class 'samwise_companion.jobs.engine.ApprovalError'>
+E   Failed: DID NOT RAISE <class 'samwise_companion.jobs.engine.ApprovalError'>
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\samwise-companion-0.1.3\tests\test_execution_v013.py:240: Failed: DID NOT RAISE <class 'samwise_companion.jobs.engine.ApprovalError'>
+E   Failed: DID NOT RAISE <class 'samwise_companion.jobs.engine.ApprovalError'>
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\samwise-companion-0.1.3\tests\test_execution_v013.py:240: Failed: DID NOT RAISE <class 'samwise_companion.jobs.engine.ApprovalError'>
+E   assert <sqlite3.Row object at 0x000001E440AEC5E0> is None
+     +  where <sqlite3.Row object at 0x000001E440AEC5E0> = _claim_next()
+     +    where _claim_next = <samwise_companion.jobs.engine.JobEngine object at 0x000001E44270F3E0>._claim_next
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\samwise-companion-0.1.3\tests\test_execution_v013.py:253: assert <sqlite3.Row object at 0x000001E440AEC5E0> is None
+E   assert <sqlite3.Row object at 0x000001E440EAD930> is None
+     +  where <sqlite3.Row object at 0x000001E440EAD930> = _claim_next()
+     +    where _claim_next = <samwise_companion.jobs.engine.JobEngine object at 0x000001E44270F5C0>._claim_next
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\samwise-companion-0.1.3\tests\test_execution_v013.py:253: assert <sqlite3.Row object at 0x000001E440EAD930> is None
+E   Failed: DID NOT RAISE <class 'samwise_companion.jobs.engine.IdempotencyConflict'>
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\samwise-companion-0.1.3\tests\test_execution_v013.py:262: Failed: DID NOT RAISE <class 'samwise_companion.jobs.engine.IdempotencyConflict'>
+E   assert ([('table', 'approval_requests', "CREATE TABLE approval_requests (\n           id           TEXT PRIMARY KEY,\n           job_id       TEXT NOT NULL UNIQUE,\n           kind         TEXT NOT NULL,\n           payload_hash TEXT NOT NULL,\n           status       TEXT NOT NULL DEFAULT 'waiting',\n           created_at   TEXT NOT NULL,\n           expires_at   TEXT NOT NULL,\n           decided_at   TEXT\n       )"), ('table', 'audit_log', "CREATE TABLE audit_log (\n    id         INTEGER PRIMARY KEY AUTOINCREMENT,\n    created_at TEXT NOT NULL,\n    actor      TEXT NOT NULL DEFAULT 'unknown',\n    action     TEXT NOT NULL,\n    path       TEXT,\n    status     INTEGER,\n    detail     TEXT\n)"), ('table', 'challenges', "CREATE TABLE challenges (\n    id        TEXT PRIMARY KEY,\n    nonce     TEXT NOT NULL,\n    response  TEXT,\n    status    TEXT NOT NULL DEFAULT 'issued',\n    issued_at TEXT NOT NULL,\n    solved_at TEXT\n)"), ('table', 'counters', 'CREATE TABLE counters (\n    name       TEXT PRIMARY KEY,\n    value      INTEGER NOT NULL DEFAULT 0,\n    updated_at TEXT NOT NULL\n)'), ('index', 'idx_audit_created', 'CREATE INDEX idx_audit_created ON audit_log(created_at)'), ('index', 'idx_evidence_created', 'CREATE INDEX idx_evidence_created ON lab_evidence(created_at)'), ('index', 'idx_job_events_job', 'CREATE INDEX idx_job_events_job ON job_events(job_id)'), ('index', 'idx_jobs_kind', 'CREATE INDEX idx_jobs_kind  ON jobs(kind)'), ('index', 'idx_jobs_state', 'CREATE INDEX idx_jobs_state ON jobs(state, priority, created_at)'), ('table', 'job_events', 'CREATE TABLE job_events (\n    id         INTEGER PRIMARY KEY AUTOINCREMENT,\n    job_id     TEXT NOT NULL,\n    event      TEXT NOT NULL,\n    detail     TEXT,\n    created_at TEXT NOT NULL\n)'), ('table', 'jobs', "CREATE TABLE jobs (\n    id               TEXT PRIMARY KEY,\n    kind             TEXT NOT NULL,\n    payload          TEXT NOT NULL,\n    state            TEXT NOT NULL DEFAULT 'queued',\n    priority         INTEGER NOT NULL DEFAULT 5,\n    attempts         INTEGER NOT NULL DEFAULT 0,\n    max_attempts     INTEGER NOT NULL DEFAULT 3,\n    timeout_seconds  REAL,\n    idempotency_key  TEXT UNIQUE,\n    result           TEXT,\n    error            TEXT,\n    created_at       TEXT NOT NULL,\n    started_at       TEXT,\n    finished_at      TEXT,\n    deadline_at      TEXT,\n    next_attempt_at  TEXT,\n    heartbeat_at     TEXT,\n    cancel_requested INTEGER NOT NULL DEFAULT 0,\n    requires_approval INTEGER NOT NULL DEFAULT 0,\n    approval_token   TEXT,\n    source           TEXT NOT NULL DEFAULT 'api',\n    session_id       TEXT\n, payload_fingerprint TEXT, owner TEXT, lease_expires_at TEXT)"), ('table', 'lab_evidence', 'CREATE TABLE lab_evidence (\n    id          INTEGER PRIMARY KEY AUTOINCREMENT,\n    created_at  TEXT NOT NULL,\n    kind        TEXT NOT NULL,\n    method      TEXT NOT NULL,\n    path        TEXT NOT NULL,\n    origin      TEXT,\n    user_agent  TEXT,\n    session_id  TEXT,\n    status      INTEGER,\n    detail      TEXT\n)'), ('table', 'messages', "CREATE TABLE messages (\n    id         INTEGER PRIMARY KEY AUTOINCREMENT,\n    channel    TEXT NOT NULL DEFAULT 'general',\n    content    TEXT NOT NULL,\n    source     TEXT NOT NULL,\n    session_id TEXT,\n    created_at TEXT NOT NULL\n)"), ('table', 'meta', 'CREATE TABLE meta (\n    key   TEXT PRIMARY KEY,\n    value TEXT NOT NULL\n)'), ('table', 'sessions', "CREATE TABLE sessions (\n    id           TEXT PRIMARY KEY,\n    kind         TEXT NOT NULL DEFAULT 'browser',\n    label        TEXT,\n    csrf_token   TEXT NOT NULL,\n    visits       INTEGER NOT NULL DEFAULT 0,\n    created_at   TEXT NOT NULL,\n    last_seen_at TEXT NOT NULL,\n    expires_at   TEXT NOT NULL\n)"), ('index', 'sqlite_autoindex_approval_requests_1', None), ('index', 'sqlite_autoindex_approval_requests_2', None), ('index', 'sqlite_autoindex_challenges_1', None), ('index', 'sqlite_autoindex_counters_1', None), ('index', 'sqlite_autoindex_jobs_1', None), ('index', 'sqlite_autoindex_jobs_2', None), ('index', 'sqlite_autoindex_meta_1', None), ('index', 'sqlite_autoindex_sessions_1', None), ('table', 'sqlite_sequence', 'CREATE TABLE sqlite_sequence(name,seq)')] == [('table', 'audit_log', "CREATE TABLE audit_log (\n    id         INTEGER PRIMARY KEY AUTOINCREMENT,\n    created_at TEXT NOT NULL,\n    actor      TEXT NOT NULL DEFAULT 'unknown',\n    action     TEXT NOT NULL,\n    path       TEXT,\n    status     INTEGER,\n    detail     TEXT\n)"), ('table', 'challenges', "CREATE TABLE challenges (\n    id        TEXT PRIMARY KEY,\n    nonce     TEXT NOT NULL,\n    response  TEXT,\n    status    TEXT NOT NULL DEFAULT 'issued',\n    issued_at TEXT NOT NULL,\n    solved_at TEXT\n)"), ('table', 'counters', 'CREATE TABLE counters (\n    name       TEXT PRIMARY KEY,\n    value      INTEGER NOT NULL DEFAULT 0,\n    updated_at TEXT NOT NULL\n)'), ('index', 'idx_audit_created', 'CREATE INDEX idx_audit_created ON audit_log(created_at)'), ('index', 'idx_evidence_created', 'CREATE INDEX idx_evidence_created ON lab_evidence(created_at)'), ('index', 'idx_job_events_job', 'CREATE INDEX idx_job_events_job ON job_events(job_id)'), ('index', 'idx_jobs_kind', 'CREATE INDEX idx_jobs_kind  ON jobs(kind)'), ('index', 'idx_jobs_state', 'CREATE INDEX idx_jobs_state ON jobs(state, priority, created_at)'), ('table', 'job_events', 'CREATE TABLE job_events (\n    id         INTEGER PRIMARY KEY AUTOINCREMENT,\n    job_id     TEXT NOT NULL,\n    event      TEXT NOT NULL,\n    detail     TEXT,\n    created_at TEXT NOT NULL\n)'), ('table', 'jobs', "CREATE TABLE jobs (\n    id               TEXT PRIMARY KEY,\n    kind             TEXT NOT NULL,\n    payload          TEXT NOT NULL,\n    state            TEXT NOT NULL DEFAULT 'queued',\n    priority         INTEGER NOT NULL DEFAULT 5,\n    attempts         INTEGER NOT NULL DEFAULT 0,\n    max_attempts     INTEGER NOT NULL DEFAULT 3,\n    timeout_seconds  REAL,\n    idempotency_key  TEXT UNIQUE,\n    result           TEXT,\n    error            TEXT,\n    created_at       TEXT NOT NULL,\n    started_at       TEXT,\n    finished_at      TEXT,\n    deadline_at      TEXT,\n    next_attempt_at  TEXT,\n    heartbeat_at     TEXT,\n    cancel_requested INTEGER NOT NULL DEFAULT 0,\n    requires_approval INTEGER NOT NULL DEFAULT 0,\n    approval_token   TEXT,\n    source           TEXT NOT NULL DEFAULT 'api',\n    session_id       TEXT\n)"), ('table', 'lab_evidence', 'CREATE TABLE lab_evidence (\n    id          INTEGER PRIMARY KEY AUTOINCREMENT,\n    created_at  TEXT NOT NULL,\n    kind        TEXT NOT NULL,\n    method      TEXT NOT NULL,\n    path        TEXT NOT NULL,\n    origin      TEXT,\n    user_agent  TEXT,\n    session_id  TEXT,\n    status      INTEGER,\n    detail      TEXT\n)'), ('table', 'messages', "CREATE TABLE messages (\n    id         INTEGER PRIMARY KEY AUTOINCREMENT,\n    channel    TEXT NOT NULL DEFAULT 'general',\n    content    TEXT NOT NULL,\n    source     TEXT NOT NULL,\n    session_id TEXT,\n    created_at TEXT NOT NULL\n)"), ('table', 'meta', 'CREATE TABLE meta (\n    key   TEXT PRIMARY KEY,\n    value TEXT NOT NULL\n)'), ('table', 'sessions', "CREATE TABLE sessions (\n    id           TEXT PRIMARY KEY,\n    kind         TEXT NOT NULL DEFAULT 'browser',\n    label        TEXT,\n    csrf_token   TEXT NOT NULL,\n    visits       INTEGER NOT NULL DEFAULT 0,\n    created_at   TEXT NOT NULL,\n    last_seen_at TEXT NOT NULL,\n    expires_at   TEXT NOT NULL\n)"), ('index', 'sqlite_autoindex_challenges_1', None), ('index', 'sqlite_autoindex_counters_1', None), ('index', 'sqlite_autoindex_jobs_1', None), ('index', 'sqlite_autoindex_jobs_2', None), ('index', 'sqlite_autoindex_meta_1', None), ('index', 'sqlite_autoindex_sessions_1', None), ('table', 'sqlite_sequence', 'CREATE TABLE sqlite_sequence(name,seq)')]
+      
+      At index 0 diff: ('table', 'approval_requests', "CREATE TABLE approval_requests (\n           id           TEXT PRIMARY KEY,\n           job_id       TEXT NOT NULL UNIQUE,\n           kind         TEXT NOT NULL,\n           payload_hash TEXT NOT NULL,\n           status       TEXT NOT NULL DEFAULT 'waiting',\n           created_at   TEXT NOT NULL,\n           expires_at   TEXT NOT NULL,\n           decided_at   TEXT\n       )") != ('table', 'audit_log', "CREATE TABLE audit_log (\n    id         INTEGER PRIMARY KEY AUTOINCREMENT,\n    created_at TEXT NOT NULL,\n    actor      TEXT NOT NULL DEFAULT 'unknown',\n    action     TEXT NOT NULL,\n    path       TEXT,\n    status     INTEGER,\n    detail     TEXT\n)")
+      Left contains 3 more items, first extra item: ('index', 'sqlite_autoindex_meta_1', None)
+      
+      Full diff:
+        [
+      +     (
+      +         'table',
+      +         'approval_requests',
+      +         'CREATE TABLE approval_requests (\n'
+      +         '           id           TEXT PRIMARY KEY,\n'
+      +         '           job_id       TEXT NOT NULL UNIQUE,\n'
+      +         '           kind         TEXT NOT NULL,\n'
+      +         '           payload_hash TEXT NOT NULL,\n'
+      +         "           status       TEXT NOT NULL DEFAULT 'waiting',\n"
+      +         '           created_at   TEXT NOT NULL,\n'
+      +         '           expires_at   TEXT NOT NULL,\n'
+      +         '           decided_at   TEXT\n'
+      +         '       )',
+      +     ),
+            (
+                'table',
+                'audit_log',
+                'CREATE TABLE audit_log (\n'
+                '    id         INTEGER PRIMARY KEY AUTOINCREMENT,\n'
+                '    created_at TEXT NOT NULL,\n'
+                "    actor      TEXT NOT NULL DEFAULT 'unknown',\n"
+                '    action     TEXT NOT NULL,\n'
+                '    path       TEXT,\n'
+                '    status     INTEGER,\n'
+                '    detail     TEXT\n'
+                ')',
+            ),
+            (
+                'table',
+                'challenges',
+                'CREATE TABLE challenges (\n'
+                '    id        TEXT PRIMARY KEY,\n'
+                '    nonce     TEXT NOT NULL,\n'
+                '    response  TEXT,\n'
+                "    status    TEXT NOT NULL DEFAULT 'issued',\n"
+                '    issued_at TEXT NOT NULL,\n'
+                '    solved_at TEXT\n'
+                ')',
+            ),
+            (
+                'table',
+                'counters',
+                'CREATE TABLE counters (\n'
+                '    name       TEXT PRIMARY KEY,\n'
+                '    value      INTEGER NOT NULL DEFAULT 0,\n'
+                '    updated_at TEXT NOT NULL\n'
+                ')',
+            ),
+            (
+                'index',
+                'idx_audit_created',
+                'CREATE INDEX idx_audit_created ON audit_log(created_at)',
+            ),
+            (
+                'index',
+                'idx_evidence_created',
+                'CREATE INDEX idx_evidence_created ON lab_evidence(created_at)',
+            ),
+            (
+                'index',
+                'idx_job_events_job',
+                'CREATE INDEX idx_job_events_job ON job_events(job_id)',
+            ),
+            (
+                'index',
+                'idx_jobs_kind',
+                'CREATE INDEX idx_jobs_kind  ON jobs(kind)',
+            ),
+            (
+                'index',
+                'idx_jobs_state',
+                'CREATE INDEX idx_jobs_state ON jobs(state, priority, created_at)',
+            ),
+            (
+                'table',
+                'job_events',
+                'CREATE TABLE job_events (\n'
+                '    id         INTEGER PRIMARY KEY AUTOINCREMENT,\n'
+                '    job_id     TEXT NOT NULL,\n'
+                '    event      TEXT NOT NULL,\n'
+                '    detail     TEXT,\n'
+                '    created_at TEXT NOT NULL\n'
+                ')',
+            ),
+            (
+                'table',
+                'jobs',
+                'CREATE TABLE jobs (\n'
+                '    id               TEXT PRIMARY KEY,\n'
+                '    kind             TEXT NOT NULL,\n'
+                '    payload          TEXT NOT NULL,\n'
+                "    state            TEXT NOT NULL DEFAULT 'queued',\n"
+                '    priority         INTEGER NOT NULL DEFAULT 5,\n'
+                '    attempts         INTEGER NOT NULL DEFAULT 0,\n'
+                '    max_attempts     INTEGER NOT NULL DEFAULT 3,\n'
+                '    timeout_seconds  REAL,\n'
+                '    idempotency_key  TEXT UNIQUE,\n'
+                '    result           TEXT,\n'
+                '    error            TEXT,\n'
+                '    created_at       TEXT NOT NULL,\n'
+                '    started_at       TEXT,\n'
+                '    finished_at      TEXT,\n'
+                '    deadline_at      TEXT,\n'
+                '    next_attempt_at  TEXT,\n'
+                '    heartbeat_at     TEXT,\n'
+                '    cancel_requested INTEGER NOT NULL DEFAULT 0,\n'
+                '    requires_approval INTEGER NOT NULL DEFAULT 0,\n'
+                '    approval_token   TEXT,\n'
+                "    source           TEXT NOT NULL DEFAULT 'api',\n"
+                '    session_id       TEXT\n'
+      -         ')',
+      +         ', payload_fingerprint TEXT, owner TEXT, lease_expires_at TEXT)',
+            ),
+            (
+                'table',
+                'lab_evidence',
+                'CREATE TABLE lab_evidence (\n'
+                '    id          INTEGER PRIMARY KEY AUTOINCREMENT,\n'
+                '    created_at  TEXT NOT NULL,\n'
+                '    kind        TEXT NOT NULL,\n'
+                '    method      TEXT NOT NULL,\n'
+                '    path        TEXT NOT NULL,\n'
+                '    origin      TEXT,\n'
+                '    user_agent  TEXT,\n'
+                '    session_id  TEXT,\n'
+                '    status      INTEGER,\n'
+                '    detail      TEXT\n'
+                ')',
+            ),
+            (
+                'table',
+                'messages',
+                'CREATE TABLE messages (\n'
+                '    id         INTEGER PRIMARY KEY AUTOINCREMENT,\n'
+                "    channel    TEXT NOT NULL DEFAULT 'general',\n"
+                '    content    TEXT NOT NULL,\n'
+                '    source     TEXT NOT NULL,\n'
+                '    session_id TEXT,\n'
+                '    created_at TEXT NOT NULL\n'
+                ')',
+            ),
+            (
+                'table',
+                'meta',
+                'CREATE TABLE meta (\n'
+                '    key   TEXT PRIMARY KEY,\n'
+                '    value TEXT NOT NULL\n'
+                ')',
+            ),
+            (
+                'table',
+                'sessions',
+                'CREATE TABLE sessions (\n'
+                '    id           TEXT PRIMARY KEY,\n'
+                "    kind         TEXT NOT NULL DEFAULT 'browser',\n"
+                '    label        TEXT,\n'
+                '    csrf_token   TEXT NOT NULL,\n'
+                '    visits       INTEGER NOT NULL DEFAULT 0,\n'
+                '    created_at   TEXT NOT NULL,\n'
+                '    last_seen_at TEXT NOT NULL,\n'
+                '    expires_at   TEXT NOT NULL\n'
+                ')',
+            ),
+            (
+                'index',
+      +         'sqlite_autoindex_approval_requests_1',
+      +         None,
+      +     ),
+      +     (
+      +         'index',
+      +         'sqlite_autoindex_approval_requests_2',
+      +         None,
+      +     ),
+      +     (
+      +         'index',
+                'sqlite_autoindex_challenges_1',
+                None,
+            ),
+            (
+                'index',
+                'sqlite_autoindex_counters_1',
+                None,
+            ),
+            (
+                'index',
+                'sqlite_autoindex_jobs_1',
+                None,
+            ),
+            (
+                'index',
+                'sqlite_autoindex_jobs_2',
+                None,
+            ),
+            (
+                'index',
+                'sqlite_autoindex_meta_1',
+                None,
+            ),
+            (
+                'index',
+                'sqlite_autoindex_sessions_1',
+                None,
+            ),
+            (
+                'table',
+                'sqlite_sequence',
+                'CREATE TABLE sqlite_sequence(name,seq)',
+            ),
+        ])
+C:\Users\kayoc\.zcode\workspace\default\samwise-audit\samwise-companion-0.1.3\tests\test_execution_v013.py:288: assert ([('table', 'approval_requests', "CREATE TABLE approval_requests (\n           id           TEXT PRIMARY KEY,\n           job_id       TEXT NOT NULL UNIQUE,\n           kind         TEXT NOT NULL,\n           payload_hash TEXT NOT NULL,\n           status       TEXT NOT NULL DEFAULT 'waiting',\n           created_at   TEXT NOT NULL,\n           expires_at   TEXT NOT NULL,\n           decided_at   TEXT\n       )"), ('table', 'audit_log', "CREATE TABLE audit_log (\n    id         INTEGER PRIMARY KEY AUTOINCREMENT,\n    created_at TEXT NOT NULL,\n    actor      TEXT NOT NULL DEFAULT 'unknown',\n    action     TEXT NOT NULL,\n    path       TEXT,\n    status     INTEGER,\n    detail     TEXT\n)"), ('table', 'challenges', "CREATE TABLE challenges (\n    id        TEXT PRIMARY KEY,\n    nonce     TEXT NOT NULL,\n    response  TEXT,\n    status    TEXT NOT NULL DEFAULT 'issued',\n    issued_at TEXT NOT NULL,\n    solved_at TEXT\n)"), ('table', 'counters', 'CREATE TABLE counters (\n    name       TEXT PRIMARY KEY,\n    value      INTEGER NOT NULL DEFAULT 0,\n    updated_at TEXT NOT NULL\n)'), ('index', 'idx_audit_created', 'CREATE INDEX idx_audit_created ON audit_log(created_at)'), ('index', 'idx_evidence_created', 'CREATE INDEX idx_evidence_created ON lab_evidence(created_at)'), ('index', 'idx_job_events_job', 'CREATE INDEX idx_job_events_job ON job_events(job_id)'), ('index', 'idx_jobs_kind', 'CREATE INDEX idx_jobs_kind  ON jobs(kind)'), ('index', 'idx_jobs_state', 'CREATE INDEX idx_jobs_state ON jobs(state, priority, created_at)'), ('table', 'job_events', 'CREATE TABLE job_events (\n    id         INTEGER PRIMARY KEY AUTOINCREMENT,\n    job_id     TEXT NOT NULL,\n    event      TEXT NOT NULL,\n    detail     TEXT,\n    created_at TEXT NOT NULL\n)'), ('table', 'jobs', "CREATE TABLE jobs (\n    id               TEXT PRIMARY KEY,\n    kind             TEXT NOT NULL,\n    payload          TEXT NOT NULL,\n    state            TEXT NOT NULL DEFAULT 'queued',\n    priority         INTEGER NOT NULL DEFAULT 5,\n    attempts         INTEGER NOT NULL DEFAULT 0,\n    max_attempts     INTEGER NOT NULL DEFAULT 3,\n    timeout_seconds  REAL,\n    idempotency_key  TEXT UNIQUE,\n    result           TEXT,\n    error            TEXT,\n    created_at       TEXT NOT NULL,\n    started_at       TEXT,\n    finished_at      TEXT,\n    deadline_at      TEXT,\n    next_attempt_at  TEXT,\n    heartbeat_at     TEXT,\n    cancel_requested INTEGER NOT NULL DEFAULT 0,\n    requires_approval INTEGER NOT NULL DEFAULT 0,\n    approval_token   TEXT,\n    source           TEXT NOT NULL DEFAULT 'api',\n    session_id       TEXT\n, payload_fingerprint TEXT, owner TEXT, lease_expires_at TEXT)"), ('table', 'lab_evidence', 'CREATE TABLE lab_evidence (\n    id          INTEGER PRIMARY KEY AUTOINCREMENT,\n    created_at  TEXT NOT NULL,\n    kind        TEXT NOT NULL,\n    method      TEXT NOT NULL,\n    path        TEXT NOT NULL,\n    origin      TEXT,\n    user_agent  TEXT,\n    session_id  TEXT,\n    status      INTEGER,\n    detail      TEXT\n)'), ('table', 'messages', "CREATE TABLE messages (\n    id         INTEGER PRIMARY KEY AUTOINCREMENT,\n    channel    TEXT NOT NULL DEFAULT 'general',\n    content    TEXT NOT NULL,\n    source     TEXT NOT NULL,\n    session_id TEXT,\n    created_at TEXT NOT NULL\n)"), ('table', 'meta', 'CREATE TABLE meta (\n    key   TEXT PRIMARY KEY,\n    value TEXT NOT NULL\n)'), ('table', 'sessions', "CREATE TABLE sessions (\n    id           TEXT PRIMARY KEY,\n    kind         TEXT NOT NULL DEFAULT 'browser',\n    label        TEXT,\n    csrf_token   TEXT NOT NULL,\n    visits       INTEGER NOT NULL DEFAULT 0,\n    created_at   TEXT NOT NULL,\n    last_seen_at TEXT NOT NULL,\n    expires_at   TEXT NOT NULL\n)"), ('index', 'sqlite_autoindex_approval_requests_1', None), ('index', 'sqlite_autoindex_approval_requests_2', None), ('index', 'sqlite_autoindex_challenges_1', None), ('index', 'sqlite_autoindex_counters_1', None), ('index', 'sqlite_autoindex_jobs_1', None), ('index', 'sqlite_autoindex_jobs_2', None), ('index', 'sqlite_autoindex_meta_1', None), ('index', 'sqlite_autoindex_sessions_1', None), ('table', 'sqlite_sequence', 'CREATE TABLE sqlite_sequence(name,seq)')] == [('table', 'audit_log', "CREATE TABLE audit_log (\n    id         INTEGER PRIMARY KEY AUTOINCREMENT,\n    created_at TEXT NOT NULL,\n    actor      TEXT NOT NULL DEFAULT 'unknown',\n    action     TEXT NOT NULL,\n    path       TEXT,\n    status     INTEGER,\n    detail     TEXT\n)"), ('table', 'challenges', "CREATE TABLE challenges (\n    id        TEXT PRIMARY KEY,\n    nonce     TEXT NOT NULL,\n    response  TEXT,\n    status    TEXT NOT NULL DEFAULT 'issued',\n    issued_at TEXT NOT NULL,\n    solved_at TEXT\n)"), ('table', 'counters', 'CREATE TABLE counters (\n    name       TEXT PRIMARY KEY,\n    value      INTEGER NOT NULL DEFAULT 0,\n    updated_at TEXT NOT NULL\n)'), ('index', 'idx_audit_created', 'CREATE INDEX idx_audit_created ON audit_log(created_at)'), ('index', 'idx_evidence_created', 'CREATE INDEX idx_evidence_created ON lab_evidence(created_at)'), ('index', 'idx_job_events_job', 'CREATE INDEX idx_job_events_job ON job_events(job_id)'), ('index', 'idx_jobs_kind', 'CREATE INDEX idx_jobs_kind  ON jobs(kind)'), ('index', 'idx_jobs_state', 'CREATE INDEX idx_jobs_state ON jobs(state, priority, created_at)'), ('table', 'job_events', 'CREATE TABLE job_events (\n    id         INTEGER PRIMARY KEY AUTOINCREMENT,\n    job_id     TEXT NOT NULL,\n    event      TEXT NOT NULL,\n    detail     TEXT,\n    created_at TEXT NOT NULL\n)'), ('table', 'jobs', "CREATE TABLE jobs (\n    id               TEXT PRIMARY KEY,\n    kind             TEXT NOT NULL,\n    payload          TEXT NOT NULL,\n    state            TEXT NOT NULL DEFAULT 'queued',\n    priority         INTEGER NOT NULL DEFAULT 5,\n    attempts         INTEGER NOT NULL DEFAULT 0,\n    max_attempts     INTEGER NOT NULL DEFAULT 3,\n    timeout_seconds  REAL,\n    idempotency_key  TEXT UNIQUE,\n    result           TEXT,\n    error            TEXT,\n    created_at       TEXT NOT NULL,\n    started_at       TEXT,\n    finished_at      TEXT,\n    deadline_at      TEXT,\n    next_attempt_at  TEXT,\n    heartbeat_at     TEXT,\n    cancel_requested INTEGER NOT NULL DEFAULT 0,\n    requires_approval INTEGER NOT NULL DEFAULT 0,\n    approval_token   TEXT,\n    source           TEXT NOT NULL DEFAULT 'api',\n    session_id       TEXT\n)"), ('table', 'lab_evidence', 'CREATE TABLE lab_evidence (\n    id          INTEGER PRIMARY KEY AUTOINCREMENT,\n    created_at  TEXT NOT NULL,\n    kind        TEXT NOT NULL,\n    method      TEXT NOT NULL,\n    path        TEXT NOT NULL,\n    origin      TEXT,\n    user_agent  TEXT,\n    session_id  TEXT,\n    status      INTEGER,\n    detail      TEXT\n)'), ('table', 'messages', "CREATE TABLE messages (\n    id         INTEGER PRIMARY KEY AUTOINCREMENT,\n    channel    TEXT NOT NULL DEFAULT 'general',\n    content    TEXT NOT NULL,\n    source     TEXT NOT NULL,\n    session_id TEXT,\n    created_at TEXT NOT NULL\n)"), ('table', 'meta', 'CREATE TABLE meta (\n    key   TEXT PRIMARY KEY,\n    value TEXT NOT NULL\n)'), ('table', 'sessions', "CREATE TABLE sessions (\n    id           TEXT PRIMARY KEY,\n    kind         TEXT NOT NULL DEFAULT 'browser',\n    label        TEXT,\n    csrf_token   TEXT NOT NULL,\n    visits       INTEGER NOT NULL DEFAULT 0,\n    created_at   TEXT NOT NULL,\n    last_seen_at TEXT NOT NULL,\n    expires_at   TEXT NOT NULL\n)"), ('index', 'sqlite_autoindex_challenges_1', None), ('index', 'sqlite_autoindex_counters_1', None), ('index', 'sqlite_autoindex_jobs_1', None), ('index', 'sqlite_autoindex_jobs_2', None), ('index', 'sqlite_autoindex_meta_1', None), ('index', 'sqlite_autoindex_sessions_1', None), ('table', 'sqlite_sequence', 'CREATE TABLE sqlite_sequence(name,seq)')]
+=========================== short test summary info ===========================
+FAILED samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw066_stale_same_owner_failure_preserves_next_attempt - assert {'id': 'job_105f32ac226843ab831155e2484f3f8f', 'kind': 'echo', 'payload': '{"message":"sample","repeat":1}', 'state': 'queued', 'priority': 5, 'attempts': 2, 'max_attempts': 3, 'timeout_seconds': 15.0, 'idempotency_key': None, 'payload_fingerprint': '3075c877135e8d05128b2f77acf9a5a4420c0e80b4d75e1e213c44f3b8bdbfd5', 'result': None, 'error': '{"attempts":2,"message":"old task","type":"RuntimeError"}', 'created_at': '2026-12-04T07:44:29.842+00:00', 'started_at': '2026-12-04T07:44:29.842+00:00', 'finished_at': None, 'deadline_at': None, 'next_attempt_at': '2026-12-04T07:44:31.843+00:00', 'heartbeat_at': '2026-12-04T07:44:29.842+00:00', 'cancel_requested': 0, 'requires_approval': 0, 'approval_token': None, 'owner': None, 'lease_expires_at': None, 'source': 'api', 'session_id': None} == {'id': 'job_105f32ac226843ab831155e2484f3f8f', 'kind': 'echo', 'payload': '{"message":"sample","repeat":1}', 'state': 'running', 'priority': 5, 'attempts': 2, 'max_attempts': 3, 'timeout_seconds': 15.0, 'idempotency_key': None, 'payload_fingerprint': '3075c877135e8d05128b2f77acf9a5a4420c0e80b4d75e1e213c44f3b8bdbfd5', 'result': None, 'error': None, 'created_at': '2026-12-04T07:44:29.842+00:00', 'started_at': '2026-12-04T07:44:29.842+00:00', 'finished_at': None, 'deadline_at': '2026-12-04T07:44:44.842+00:00', 'next_attempt_at': None, 'heartbeat_at': '2026-12-04T07:44:29.842+00:00', 'cancel_requested': 0, 'requires_approval': 0, 'approval_token': None, 'owner': 'DESKTOP-G9ERN9B:60264:0c1bc0db', 'lease_expires_at': '2026-12-04T07:44:59.842+00:00', 'source': 'api', 'session_id': None}
+  
+  Common items:
+  {'approval_token': None,
+   'attempts': 2,
+   'cancel_requested': 0,
+   'created_at': '2026-12-04T07:44:29.842+00:00',
+   'finished_at': None,
+   'heartbeat_at': '2026-12-04T07:44:29.842+00:00',
+   'id': 'job_105f32ac226843ab831155e2484f3f8f',
+   'idempotency_key': None,
+   'kind': 'echo',
+   'max_attempts': 3,
+   'payload': '{"message":"sample","repeat":1}',
+   'payload_fingerprint': '3075c877135e8d05128b2f77acf9a5a4420c0e80b4d75e1e213c44f3b8bdbfd5',
+   'priority': 5,
+   'requires_approval': 0,
+   'result': None,
+   'session_id': None,
+   'source': 'api',
+   'started_at': '2026-12-04T07:44:29.842+00:00',
+   'timeout_seconds': 15.0}
+  Differing items:
+  {'state': 'queued'} != {'state': 'running'}
+  {'deadline_at': None} != {'deadline_at': '2026-12-04T07:44:44.842+00:00'}
+  {'lease_expires_at': None} != {'lease_expires_at': '2026-12-04T07:44:59.842+00:00'}
+  {'error': '{"attempts":2,"message":"old task","type":"RuntimeError"}'} != {'error': None}
+  {'next_attempt_at': '2026-12-04T07:44:31.843+00:00'} != {'next_attempt_at': None}
+  {'owner': None} != {'owner': 'DESKTOP-G9ERN9B:60264:0c1bc0db'}
+  
+  Full diff:
+    {
+        'approval_token': None,
+        'attempts': 2,
+        'cancel_requested': 0,
+        'created_at': '2026-12-04T07:44:29.842+00:00',
+  -     'deadline_at': '2026-12-04T07:44:44.842+00:00',
+  -     'error': None,
+  +     'deadline_at': None,
+  +     'error': '{"attempts":2,"message":"old task","type":"RuntimeError"}',
+        'finished_at': None,
+        'heartbeat_at': '2026-12-04T07:44:29.842+00:00',
+        'id': 'job_105f32ac226843ab831155e2484f3f8f',
+        'idempotency_key': None,
+        'kind': 'echo',
+  -     'lease_expires_at': '2026-12-04T07:44:59.842+00:00',
+  +     'lease_expires_at': None,
+        'max_attempts': 3,
+  -     'next_attempt_at': None,
+  -     'owner': 'DESKTOP-G9ERN9B:60264:0c1bc0db',
+  +     'next_attempt_at': '2026-12-04T07:44:31.843+00:00',
+  +     'owner': None,
+        'payload': '{"message":"sample","repeat":1}',
+        'payload_fingerprint': '3075c877135e8d05128b2f77acf9a5a4420c0e80b4d75e1e213c44f3b8bdbfd5',
+        'priority': 5,
+        'requires_approval': 0,
+        'result': None,
+        'session_id': None,
+        'source': 'api',
+        'started_at': '2026-12-04T07:44:29.842+00:00',
+  -     'state': 'running',
+  ?               ^ ^^^^^
+  +     'state': 'queued',
+  ?               ^ ^^^^
+        'timeout_seconds': 15.0,
+    }
+FAILED samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw067_checkpoint_requires_exact_live_running_attempt[attempts=attempts+1] - Failed: DID NOT RAISE <class 'samwise_companion.jobs.engine.JobCancelled'>
+FAILED samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw067_checkpoint_requires_exact_live_running_attempt[state='queued', owner=NULL] - Failed: DID NOT RAISE <class 'samwise_companion.jobs.engine.JobCancelled'>
+FAILED samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw067_checkpoint_requires_exact_live_running_attempt[state='completed'] - Failed: DID NOT RAISE <class 'samwise_companion.jobs.engine.JobCancelled'>
+FAILED samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw067_checkpoint_requires_exact_live_running_attempt[lease_expires_at=NULL] - Failed: DID NOT RAISE <class 'samwise_companion.jobs.engine.JobCancelled'>
+FAILED samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw067_lost_executor_does_not_author_terminal_outcome - AssertionError: assert 'cancelled' == 'running'
+  
+  - running
+  + cancelled
+FAILED samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw068_recovery_preserves_live_exhausted_own_attempt - assert (0 == 1)
+FAILED samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw068_recovery_rechecks_renewal_from_other_process[peer] - assert ([<sqlite3.Row object at 0x000001E440EAF940>] and 0 == 1)
+FAILED samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw068_recovery_rechecks_renewal_from_other_process[None] - assert ([<sqlite3.Row object at 0x000001E440EB06A0>] and 0 == 1)
+FAILED samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw068_stale_reclaim_observation_has_no_effect_or_reclaim_event - AssertionError: assert 'queued' == 'running'
+  
+  - running
+  + queued
+FAILED samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw069_sweeper_does_not_resurrect_expired_untracked_row - AssertionError: assert ('running' != 'running' or '2026-12-04T07:44:31.157+00:00' == '2000-01-01T00:00:00.000+00:00'
+  
+  - 2000-01-01T00:00:00.000+00:00
+  + 2026-12-04T07:44:31.157+00:00)
+FAILED samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw069_active_worker_renews_short_lease_under_peer_recovery - AssertionError: assert '2026-12-04T07:44:31.172+00:00' > '2026-12-04T07:44:31.172+00:00'
+FAILED samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw070_accepted_cancel_wins_final_outcome[completion] - AssertionError: assert ('completed' == 'cancelled'
+  
+  - cancelled
+  + completed)
+FAILED samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw070_accepted_cancel_wins_final_outcome[timeout] - AssertionError: assert ('queued' == 'cancelled'
+  
+  - cancelled
+  + queued)
+FAILED samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw070_pending_cancel_closes_waiting_decision - AssertionError: assert ('waiting' == 'cancelled'
+  
+  - cancelled
+  + waiting)
+FAILED samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw071_decision_uses_final_locked_snapshot[expiry-approve] - Failed: DID NOT RAISE <class 'samwise_companion.jobs.engine.ApprovalError'>
+FAILED samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw071_decision_uses_final_locked_snapshot[expiry-deny] - Failed: DID NOT RAISE <class 'samwise_companion.jobs.engine.ApprovalError'>
+FAILED samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw071_decision_uses_final_locked_snapshot[payload-approve] - Failed: DID NOT RAISE <class 'samwise_companion.jobs.engine.ApprovalError'>
+FAILED samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw071_decision_uses_final_locked_snapshot[payload-deny] - Failed: DID NOT RAISE <class 'samwise_companion.jobs.engine.ApprovalError'>
+FAILED samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw071_decision_uses_final_locked_snapshot[rotated-pin-approve] - Failed: DID NOT RAISE <class 'samwise_companion.jobs.engine.ApprovalError'>
+FAILED samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw071_decision_uses_final_locked_snapshot[rotated-pin-deny] - Failed: DID NOT RAISE <class 'samwise_companion.jobs.engine.ApprovalError'>
+FAILED samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw071_final_decision_write_rolls_back_both_rows[expiry-approve] - Failed: DID NOT RAISE <class 'samwise_companion.jobs.engine.ApprovalError'>
+FAILED samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw071_final_decision_write_rolls_back_both_rows[expiry-deny] - Failed: DID NOT RAISE <class 'samwise_companion.jobs.engine.ApprovalError'>
+FAILED samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw071_final_decision_write_rolls_back_both_rows[payload-approve] - Failed: DID NOT RAISE <class 'samwise_companion.jobs.engine.ApprovalError'>
+FAILED samwise-companion-0.1.3\tests\test_execution_v013.py::test_sw071_final_decision_write_rolls_back_both_rows[payload-deny] - Failed: DID NOT RAISE <class 'samwise_companion.jobs.engine.ApprovalError'>
+FAILED samwise-companion-0.1.3\tests\test_execution_v013.py::test_restart_or_stop_cannot_exceed_budget[True] - assert <sqlite3.Row object at 0x000001E440AEC5E0> is None
+ +  where <sqlite3.Row object at 0x000001E440AEC5E0> = _claim_next()
+ +    where _claim_next = <samwise_companion.jobs.engine.JobEngine object at 0x000001E44270F3E0>._claim_next
+FAILED samwise-companion-0.1.3\tests\test_execution_v013.py::test_restart_or_stop_cannot_exceed_budget[False] - assert <sqlite3.Row object at 0x000001E440EAD930> is None
+ +  where <sqlite3.Row object at 0x000001E440EAD930> = _claim_next()
+ +    where _claim_next = <samwise_companion.jobs.engine.JobEngine object at 0x000001E44270F5C0>._claim_next
+FAILED samwise-companion-0.1.3\tests\test_execution_v013.py::test_legacy_key_requires_proven_request_equivalence - Failed: DID NOT RAISE <class 'samwise_companion.jobs.engine.IdempotencyConflict'>
+FAILED samwise-companion-0.1.3\tests\test_execution_v013.py::test_migration_fault_rolls_back_schema_and_data - assert ([('table', 'approval_requests', "CREATE TABLE approval_requests (\n           id           TEXT PRIMARY KEY,\n           job_id       TEXT NOT NULL UNIQUE,\n           kind         TEXT NOT NULL,\n           payload_hash TEXT NOT NULL,\n           status       TEXT NOT NULL DEFAULT 'waiting',\n           created_at   TEXT NOT NULL,\n           expires_at   TEXT NOT NULL,\n           decided_at   TEXT\n       )"), ('table', 'audit_log', "CREATE TABLE audit_log (\n    id         INTEGER PRIMARY KEY AUTOINCREMENT,\n    created_at TEXT NOT NULL,\n    actor      TEXT NOT NULL DEFAULT 'unknown',\n    action     TEXT NOT NULL,\n    path       TEXT,\n    status     INTEGER,\n    detail     TEXT\n)"), ('table', 'challenges', "CREATE TABLE challenges (\n    id        TEXT PRIMARY KEY,\n    nonce     TEXT NOT NULL,\n    response  TEXT,\n    status    TEXT NOT NULL DEFAULT 'issued',\n    issued_at TEXT NOT NULL,\n    solved_at TEXT\n)"), ('table', 'counters', 'CREATE TABLE counters (\n    name       TEXT PRIMARY KEY,\n    value      INTEGER NOT NULL DEFAULT 0,\n    updated_at TEXT NOT NULL\n)'), ('index', 'idx_audit_created', 'CREATE INDEX idx_audit_created ON audit_log(created_at)'), ('index', 'idx_evidence_created', 'CREATE INDEX idx_evidence_created ON lab_evidence(created_at)'), ('index', 'idx_job_events_job', 'CREATE INDEX idx_job_events_job ON job_events(job_id)'), ('index', 'idx_jobs_kind', 'CREATE INDEX idx_jobs_kind  ON jobs(kind)'), ('index', 'idx_jobs_state', 'CREATE INDEX idx_jobs_state ON jobs(state, priority, created_at)'), ('table', 'job_events', 'CREATE TABLE job_events (\n    id         INTEGER PRIMARY KEY AUTOINCREMENT,\n    job_id     TEXT NOT NULL,\n    event      TEXT NOT NULL,\n    detail     TEXT,\n    created_at TEXT NOT NULL\n)'), ('table', 'jobs', "CREATE TABLE jobs (\n    id               TEXT PRIMARY KEY,\n    kind             TEXT NOT NULL,\n    payload          TEXT NOT NULL,\n    state            TEXT NOT NULL DEFAULT 'queued',\n    priority         INTEGER NOT NULL DEFAULT 5,\n    attempts         INTEGER NOT NULL DEFAULT 0,\n    max_attempts     INTEGER NOT NULL DEFAULT 3,\n    timeout_seconds  REAL,\n    idempotency_key  TEXT UNIQUE,\n    result           TEXT,\n    error            TEXT,\n    created_at       TEXT NOT NULL,\n    started_at       TEXT,\n    finished_at      TEXT,\n    deadline_at      TEXT,\n    next_attempt_at  TEXT,\n    heartbeat_at     TEXT,\n    cancel_requested INTEGER NOT NULL DEFAULT 0,\n    requires_approval INTEGER NOT NULL DEFAULT 0,\n    approval_token   TEXT,\n    source           TEXT NOT NULL DEFAULT 'api',\n    session_id       TEXT\n, payload_fingerprint TEXT, owner TEXT, lease_expires_at TEXT)"), ('table', 'lab_evidence', 'CREATE TABLE lab_evidence (\n    id          INTEGER PRIMARY KEY AUTOINCREMENT,\n    created_at  TEXT NOT NULL,\n    kind        TEXT NOT NULL,\n    method      TEXT NOT NULL,\n    path        TEXT NOT NULL,\n    origin      TEXT,\n    user_agent  TEXT,\n    session_id  TEXT,\n    status      INTEGER,\n    detail      TEXT\n)'), ('table', 'messages', "CREATE TABLE messages (\n    id         INTEGER PRIMARY KEY AUTOINCREMENT,\n    channel    TEXT NOT NULL DEFAULT 'general',\n    content    TEXT NOT NULL,\n    source     TEXT NOT NULL,\n    session_id TEXT,\n    created_at TEXT NOT NULL\n)"), ('table', 'meta', 'CREATE TABLE meta (\n    key   TEXT PRIMARY KEY,\n    value TEXT NOT NULL\n)'), ('table', 'sessions', "CREATE TABLE sessions (\n    id           TEXT PRIMARY KEY,\n    kind         TEXT NOT NULL DEFAULT 'browser',\n    label        TEXT,\n    csrf_token   TEXT NOT NULL,\n    visits       INTEGER NOT NULL DEFAULT 0,\n    created_at   TEXT NOT NULL,\n    last_seen_at TEXT NOT NULL,\n    expires_at   TEXT NOT NULL\n)"), ('index', 'sqlite_autoindex_approval_requests_1', None), ('index', 'sqlite_autoindex_approval_requests_2', None), ('index', 'sqlite_autoindex_challenges_1', None), ('index', 'sqlite_autoindex_counters_1', None), ('index', 'sqlite_autoindex_jobs_1', None), ('index', 'sqlite_autoindex_jobs_2', None), ('index', 'sqlite_autoindex_meta_1', None), ('index', 'sqlite_autoindex_sessions_1', None), ('table', 'sqlite_sequence', 'CREATE TABLE sqlite_sequence(name,seq)')] == [('table', 'audit_log', "CREATE TABLE audit_log (\n    id         INTEGER PRIMARY KEY AUTOINCREMENT,\n    created_at TEXT NOT NULL,\n    actor      TEXT NOT NULL DEFAULT 'unknown',\n    action     TEXT NOT NULL,\n    path       TEXT,\n    status     INTEGER,\n    detail     TEXT\n)"), ('table', 'challenges', "CREATE TABLE challenges (\n    id        TEXT PRIMARY KEY,\n    nonce     TEXT NOT NULL,\n    response  TEXT,\n    status    TEXT NOT NULL DEFAULT 'issued',\n    issued_at TEXT NOT NULL,\n    solved_at TEXT\n)"), ('table', 'counters', 'CREATE TABLE counters (\n    name       TEXT PRIMARY KEY,\n    value      INTEGER NOT NULL DEFAULT 0,\n    updated_at TEXT NOT NULL\n)'), ('index', 'idx_audit_created', 'CREATE INDEX idx_audit_created ON audit_log(created_at)'), ('index', 'idx_evidence_created', 'CREATE INDEX idx_evidence_created ON lab_evidence(created_at)'), ('index', 'idx_job_events_job', 'CREATE INDEX idx_job_events_job ON job_events(job_id)'), ('index', 'idx_jobs_kind', 'CREATE INDEX idx_jobs_kind  ON jobs(kind)'), ('index', 'idx_jobs_state', 'CREATE INDEX idx_jobs_state ON jobs(state, priority, created_at)'), ('table', 'job_events', 'CREATE TABLE job_events (\n    id         INTEGER PRIMARY KEY AUTOINCREMENT,\n    job_id     TEXT NOT NULL,\n    event      TEXT NOT NULL,\n    detail     TEXT,\n    created_at TEXT NOT NULL\n)'), ('table', 'jobs', "CREATE TABLE jobs (\n    id               TEXT PRIMARY KEY,\n    kind             TEXT NOT NULL,\n    payload          TEXT NOT NULL,\n    state            TEXT NOT NULL DEFAULT 'queued',\n    priority         INTEGER NOT NULL DEFAULT 5,\n    attempts         INTEGER NOT NULL DEFAULT 0,\n    max_attempts     INTEGER NOT NULL DEFAULT 3,\n    timeout_seconds  REAL,\n    idempotency_key  TEXT UNIQUE,\n    result           TEXT,\n    error            TEXT,\n    created_at       TEXT NOT NULL,\n    started_at       TEXT,\n    finished_at      TEXT,\n    deadline_at      TEXT,\n    next_attempt_at  TEXT,\n    heartbeat_at     TEXT,\n    cancel_requested INTEGER NOT NULL DEFAULT 0,\n    requires_approval INTEGER NOT NULL DEFAULT 0,\n    approval_token   TEXT,\n    source           TEXT NOT NULL DEFAULT 'api',\n    session_id       TEXT\n)"), ('table', 'lab_evidence', 'CREATE TABLE lab_evidence (\n    id          INTEGER PRIMARY KEY AUTOINCREMENT,\n    created_at  TEXT NOT NULL,\n    kind        TEXT NOT NULL,\n    method      TEXT NOT NULL,\n    path        TEXT NOT NULL,\n    origin      TEXT,\n    user_agent  TEXT,\n    session_id  TEXT,\n    status      INTEGER,\n    detail      TEXT\n)'), ('table', 'messages', "CREATE TABLE messages (\n    id         INTEGER PRIMARY KEY AUTOINCREMENT,\n    channel    TEXT NOT NULL DEFAULT 'general',\n    content    TEXT NOT NULL,\n    source     TEXT NOT NULL,\n    session_id TEXT,\n    created_at TEXT NOT NULL\n)"), ('table', 'meta', 'CREATE TABLE meta (\n    key   TEXT PRIMARY KEY,\n    value TEXT NOT NULL\n)'), ('table', 'sessions', "CREATE TABLE sessions (\n    id           TEXT PRIMARY KEY,\n    kind         TEXT NOT NULL DEFAULT 'browser',\n    label        TEXT,\n    csrf_token   TEXT NOT NULL,\n    visits       INTEGER NOT NULL DEFAULT 0,\n    created_at   TEXT NOT NULL,\n    last_seen_at TEXT NOT NULL,\n    expires_at   TEXT NOT NULL\n)"), ('index', 'sqlite_autoindex_challenges_1', None), ('index', 'sqlite_autoindex_counters_1', None), ('index', 'sqlite_autoindex_jobs_1', None), ('index', 'sqlite_autoindex_jobs_2', None), ('index', 'sqlite_autoindex_meta_1', None), ('index', 'sqlite_autoindex_sessions_1', None), ('table', 'sqlite_sequence', 'CREATE TABLE sqlite_sequence(name,seq)')]
+  
+  At index 0 diff: ('table', 'approval_requests', "CREATE TABLE approval_requests (\n           id           TEXT PRIMARY KEY,\n           job_id       TEXT NOT NULL UNIQUE,\n           kind         TEXT NOT NULL,\n           payload_hash TEXT NOT NULL,\n           status       TEXT NOT NULL DEFAULT 'waiting',\n           created_at   TEXT NOT NULL,\n           expires_at   TEXT NOT NULL,\n           decided_at   TEXT\n       )") != ('table', 'audit_log', "CREATE TABLE audit_log (\n    id         INTEGER PRIMARY KEY AUTOINCREMENT,\n    created_at TEXT NOT NULL,\n    actor      TEXT NOT NULL DEFAULT 'unknown',\n    action     TEXT NOT NULL,\n    path       TEXT,\n    status     INTEGER,\n    detail     TEXT\n)")
+  Left contains 3 more items, first extra item: ('index', 'sqlite_autoindex_meta_1', None)
+  
+  Full diff:
+    [
+  +     (
+  +         'table',
+  +         'approval_requests',
+  +         'CREATE TABLE approval_requests (\n'
+  +         '           id           TEXT PRIMARY KEY,\n'
+  +         '           job_id       TEXT NOT NULL UNIQUE,\n'
+  +         '           kind         TEXT NOT NULL,\n'
+  +         '           payload_hash TEXT NOT NULL,\n'
+  +         "           status       TEXT NOT NULL DEFAULT 'waiting',\n"
+  +         '           created_at   TEXT NOT NULL,\n'
+  +         '           expires_at   TEXT NOT NULL,\n'
+  +         '           decided_at   TEXT\n'
+  +         '       )',
+  +     ),
+        (
+            'table',
+            'audit_log',
+            'CREATE TABLE audit_log (\n'
+            '    id         INTEGER PRIMARY KEY AUTOINCREMENT,\n'
+            '    created_at TEXT NOT NULL,\n'
+            "    actor      TEXT NOT NULL DEFAULT 'unknown',\n"
+            '    action     TEXT NOT NULL,\n'
+            '    path       TEXT,\n'
+            '    status     INTEGER,\n'
+            '    detail     TEXT\n'
+            ')',
+        ),
+        (
+            'table',
+            'challenges',
+            'CREATE TABLE challenges (\n'
+            '    id        TEXT PRIMARY KEY,\n'
+            '    nonce     TEXT NOT NULL,\n'
+            '    response  TEXT,\n'
+            "    status    TEXT NOT NULL DEFAULT 'issued',\n"
+            '    issued_at TEXT NOT NULL,\n'
+            '    solved_at TEXT\n'
+            ')',
+        ),
+        (
+            'table',
+            'counters',
+            'CREATE TABLE counters (\n'
+            '    name       TEXT PRIMARY KEY,\n'
+            '    value      INTEGER NOT NULL DEFAULT 0,\n'
+            '    updated_at TEXT NOT NULL\n'
+            ')',
+        ),
+        (
+            'index',
+            'idx_audit_created',
+            'CREATE INDEX idx_audit_created ON audit_log(created_at)',
+        ),
+        (
+            'index',
+            'idx_evidence_created',
+            'CREATE INDEX idx_evidence_created ON lab_evidence(created_at)',
+        ),
+        (
+            'index',
+            'idx_job_events_job',
+            'CREATE INDEX idx_job_events_job ON job_events(job_id)',
+        ),
+        (
+            'index',
+            'idx_jobs_kind',
+            'CREATE INDEX idx_jobs_kind  ON jobs(kind)',
+        ),
+        (
+            'index',
+            'idx_jobs_state',
+            'CREATE INDEX idx_jobs_state ON jobs(state, priority, created_at)',
+        ),
+        (
+            'table',
+            'job_events',
+            'CREATE TABLE job_events (\n'
+            '    id         INTEGER PRIMARY KEY AUTOINCREMENT,\n'
+            '    job_id     TEXT NOT NULL,\n'
+            '    event      TEXT NOT NULL,\n'
+            '    detail     TEXT,\n'
+            '    created_at TEXT NOT NULL\n'
+            ')',
+        ),
+        (
+            'table',
+            'jobs',
+            'CREATE TABLE jobs (\n'
+            '    id               TEXT PRIMARY KEY,\n'
+            '    kind             TEXT NOT NULL,\n'
+            '    payload          TEXT NOT NULL,\n'
+            "    state            TEXT NOT NULL DEFAULT 'queued',\n"
+            '    priority         INTEGER NOT NULL DEFAULT 5,\n'
+            '    attempts         INTEGER NOT NULL DEFAULT 0,\n'
+            '    max_attempts     INTEGER NOT NULL DEFAULT 3,\n'
+            '    timeout_seconds  REAL,\n'
+            '    idempotency_key  TEXT UNIQUE,\n'
+            '    result           TEXT,\n'
+            '    error            TEXT,\n'
+            '    created_at       TEXT NOT NULL,\n'
+            '    started_at       TEXT,\n'
+            '    finished_at      TEXT,\n'
+            '    deadline_at      TEXT,\n'
+            '    next_attempt_at  TEXT,\n'
+            '    heartbeat_at     TEXT,\n'
+            '    cancel_requested INTEGER NOT NULL DEFAULT 0,\n'
+            '    requires_approval INTEGER NOT NULL DEFAULT 0,\n'
+            '    approval_token   TEXT,\n'
+            "    source           TEXT NOT NULL DEFAULT 'api',\n"
+            '    session_id       TEXT\n'
+  -         ')',
+  +         ', payload_fingerprint TEXT, owner TEXT, lease_expires_at TEXT)',
+        ),
+        (
+            'table',
+            'lab_evidence',
+            'CREATE TABLE lab_evidence (\n'
+            '    id          INTEGER PRIMARY KEY AUTOINCREMENT,\n'
+            '    created_at  TEXT NOT NULL,\n'
+            '    kind        TEXT NOT NULL,\n'
+            '    method      TEXT NOT NULL,\n'
+            '    path        TEXT NOT NULL,\n'
+            '    origin      TEXT,\n'
+            '    user_agent  TEXT,\n'
+            '    session_id  TEXT,\n'
+            '    status      INTEGER,\n'
+            '    detail      TEXT\n'
+            ')',
+        ),
+        (
+            'table',
+            'messages',
+            'CREATE TABLE messages (\n'
+            '    id         INTEGER PRIMARY KEY AUTOINCREMENT,\n'
+            "    channel    TEXT NOT NULL DEFAULT 'general',\n"
+            '    content    TEXT NOT NULL,\n'
+            '    source     TEXT NOT NULL,\n'
+            '    session_id TEXT,\n'
+            '    created_at TEXT NOT NULL\n'
+            ')',
+        ),
+        (
+            'table',
+            'meta',
+            'CREATE TABLE meta (\n'
+            '    key   TEXT PRIMARY KEY,\n'
+            '    value TEXT NOT NULL\n'
+            ')',
+        ),
+        (
+            'table',
+            'sessions',
+            'CREATE TABLE sessions (\n'
+            '    id           TEXT PRIMARY KEY,\n'
+            "    kind         TEXT NOT NULL DEFAULT 'browser',\n"
+            '    label        TEXT,\n'
+            '    csrf_token   TEXT NOT NULL,\n'
+            '    visits       INTEGER NOT NULL DEFAULT 0,\n'
+            '    created_at   TEXT NOT NULL,\n'
+            '    last_seen_at TEXT NOT NULL,\n'
+            '    expires_at   TEXT NOT NULL\n'
+            ')',
+        ),
+        (
+            'index',
+  +         'sqlite_autoindex_approval_requests_1',
+  +         None,
+  +     ),
+  +     (
+  +         'index',
+  +         'sqlite_autoindex_approval_requests_2',
+  +         None,
+  +     ),
+  +     (
+  +         'index',
+            'sqlite_autoindex_challenges_1',
+            None,
+        ),
+        (
+            'index',
+            'sqlite_autoindex_counters_1',
+            None,
+        ),
+        (
+            'index',
+            'sqlite_autoindex_jobs_1',
+            None,
+        ),
+        (
+            'index',
+            'sqlite_autoindex_jobs_2',
+            None,
+        ),
+        (
+            'index',
+            'sqlite_autoindex_meta_1',
+            None,
+        ),
+        (
+            'index',
+            'sqlite_autoindex_sessions_1',
+            None,
+        ),
+        (
+            'table',
+            'sqlite_sequence',
+            'CREATE TABLE sqlite_sequence(name,seq)',
+        ),
+    ])
+============================= 29 failed in 2.20s ==============================

@@ -1,0 +1,18 @@
+[Unit]
+Description=Samwise Companion by Kayock (localhost-only capability companion)
+
+[Service]
+Type=simple
+ExecStart="__APP_DIR__/venv/bin/python" -E -s -B -m samwise_companion
+Environment="SAMWISE_DATA_DIR=__DATA_DIR__"
+WorkingDirectory=__APP_DIR__
+
+# Hardening: the service runs as this user, touches only its own data dir,
+# and binds to 127.0.0.1 exclusively.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+RestrictSUIDSGID=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+LockPersonality=true

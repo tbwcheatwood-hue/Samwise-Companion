@@ -1,0 +1,4 @@
+{
+  "bootstrap_secrets_redacted": {},
+  "scope": "raw command output, except the listed credential redactions"
+}

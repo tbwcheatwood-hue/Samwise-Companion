@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Capability Directory{% endblock %}
+{% block content %}
+<h1>Capability Directory</h1>
+<p class="lede">The complete, machine-readable contract of this application, rendered for humans and
+served as JSON at <a href="/api/capabilities"><code>GET /api/capabilities</code></a>. Read-only GETs are
+public; every unsafe request needs a session CSRF token (see the session model on the JSON page).</p>
+
+<h2>HTTP capabilities</h2>
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th scope="col">ID</th><th scope="col">Method</th><th scope="col">Path</th>
+        <th scope="col">CSRF</th><th scope="col">Available</th><th scope="col">Notes</th></tr>
+  </thead>
+  <tbody>
+    {% for cap in directory.capabilities %}
+    <tr>
+      <td data-label="ID"><code>{{ cap.id }}</code></td>
+      <td data-label="Method"><code>{{ cap.method }}</code></td>
+      <td data-label="Path"><code>{{ cap.path }}</code></td>
+      <td data-label="CSRF">{{ "yes" if cap.csrf else "no" }}</td>
+      <td data-label="Available">
+        {% if cap.available %}
+        <span class="badge badge-completed">yes</span>
+        {% else %}
+        <span class="badge badge-disabled">disabled</span>
+        {% endif %}
+      </td>
+      <td data-label="Notes">{{ cap.description }}
+        {% if cap.requires %}<span class="muted">Requires: {{ cap.requires }}.</span>{% endif %}
+        {% if cap.verified %}<span class="muted">Verified: {{ cap.verified }}</span>{% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+
+<h2>Task kinds (job allowlist)</h2>
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th scope="col">Kind</th><th scope="col">Title</th><th scope="col">Approval</th>
+        <th scope="col">Default timeout</th><th scope="col">Available</th><th scope="col">Description</th></tr>
+  </thead>
+  <tbody>
+    {% for spec in directory.task_kinds %}
+    <tr>
+      <td data-label="Kind"><code>{{ spec.kind }}</code></td>
+      <td data-label="Title">{{ spec.title }}</td>
+      <td data-label="Approval">{{ "required" if spec.requires_approval else "not required" }}</td>
+      <td data-label="Timeout">{{ spec.default_timeout_seconds }}s</td>
+      <td data-label="Available">{{ "yes" if spec.available else "no (disabled)" }}</td>
+      <td data-label="Description">{{ spec.description }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+
+<h2>Never allowed</h2>
+<ul class="plain-list">
+  {% for item in directory.never_allowed %}
+  <li>{{ item }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

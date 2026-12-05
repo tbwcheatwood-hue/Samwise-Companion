@@ -1,0 +1,49 @@
+{# Base layout: dark theme, emerald accents, semantic HTML, no-JS navigation #}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ app_name }}{% endblock %} · {{ app_name }}</title>
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1l3 3-3 3-3-3z' fill='%2334d399'/%3E%3Cpath d='M8 9l3 3-3 3-3-3z' fill='%23c8a74f'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">❖</span>
+      <div>
+        <a class="brand-name" href="/">{{ app_name }}</a>
+        <span class="brand-sub">by Kayock · v{{ app_version }} · localhost only</span>
+      </div>
+    </div>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/" {% if path == '/' %}aria-current="page"{% endif %}>Overview</a>
+      <a href="/lab" {% if path == '/lab' or path.startswith('/lab/') %}aria-current="page"{% endif %}>Integration Laboratory</a>
+      <a href="/capabilities" {% if path == '/capabilities' %}aria-current="page"{% endif %}>Capability Directory</a>
+      <a href="/tasks" {% if path == '/tasks' or path.startswith('/tasks/') %}aria-current="page"{% endif %}>Task Queue</a>
+      <a href="/results" {% if path == '/results' %}aria-current="page"{% endif %}>Results</a>
+      <a href="/adapters" {% if path == '/adapters' %}aria-current="page"{% endif %}>Application Adapters</a>
+      <a href="/voice" {% if path == '/voice' %}aria-current="page"{% endif %}>Voice</a>
+      <a href="/permissions" {% if path == '/permissions' %}aria-current="page"{% endif %}>Permissions</a>
+      <a href="/activity" {% if path == '/activity' %}aria-current="page"{% endif %}>Activity Log</a>
+      <a href="/settings" {% if path == '/settings' %}aria-current="page"{% endif %}>Settings</a>
+      <a href="/docs" {% if path == '/docs' %}aria-current="page"{% endif %}>Documentation</a>
+    </nav>
+  </header>
+  <main id="main" class="container">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span>{{ app_name }} v{{ app_version }} (Kayock)</span>
+      <span>Bound to 127.0.0.1 · localhost alone is not authentication</span>
+      <span><a href="/docs">Docs</a> · <a href="/docs/skill">SKILL.md</a> · <a href="/api/capabilities">Capabilities (JSON)</a></span>
+    </div>
+  </footer>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

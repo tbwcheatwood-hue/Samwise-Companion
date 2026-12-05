@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Session persistence{% endblock %}
+{% block content %}
+<h1>Browser session persistence</h1>
+<p class="lede">This experiment checks whether the browser retains its session cookie across requests.
+Session retention is the precondition for every POST experiment in the Laboratory, because the CSRF
+token is bound to this server-side session.</p>
+
+<section class="stat-card">
+  <h2>Verdict</h2>
+  {% if created %}
+    <p><span class="badge badge-running">new session</span> No valid session cookie was presented —
+    a fresh session was issued. If you reload this page now, the same session should come back.</p>
+  {% else %}
+    <p><span class="badge badge-completed">session retained</span> A valid session cookie was
+    presented and matched a server-side session.</p>
+  {% endif %}
+</section>
+
+<section class="stat-card">
+  <h2>Session details</h2>
+  <dl class="detail-grid">
+    <dt>Session ID</dt><dd><code>{{ sess.id[:20] }}…</code></dd>
+    <dt>Visits recorded</dt><dd data-testid="session-visits">{{ visits }}</dd>
+    <dt>Created at</dt><dd><time>{{ sess.created_at }}</time></dd>
+    <dt>Last seen at</dt><dd><time>{{ sess.last_seen_at }}</time></dd>
+    <dt>Expires at</dt><dd><time>{{ sess.expires_at }}</time></dd>
+    <dt>Kind</dt><dd><code>{{ sess.kind }}</code></dd>
+  </dl>
+  <p class="muted">Cookie attributes: <code>HttpOnly</code>, <code>SameSite=Strict</code>,
+  path-scoped, server-side expiry. The <code>Secure</code> flag is intentionally omitted because this
+  app serves plain HTTP on loopback only; see docs/SECURITY.md.</p>
+</section>
+
+<p><a class="btn" href="/lab/session">Reload this page (increment visits)</a> ·
+   <a class="btn" href="/lab">Back to the Laboratory</a></p>
+{% endblock %}

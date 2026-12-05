@@ -1,0 +1,13 @@
+# The release manifest covers exact bytes (documents, logs, assets): never convert
+# a file unless a rule below assigns it a convention.
+* -text
+# Read by Linux/Bash/systemd. One CR in a shell script breaks it
+# ("set: pipefail: invalid option name"), so these are LF in every checkout.
+.gitattributes text eol=lf
+MANIFEST.sha256 text eol=lf
+*.sh text eol=lf
+*.bash text eol=lf
+*.service text eol=lf
+# Native Windows PowerShell launchers.
+*.ps1 text eol=crlf
+*.wav binary

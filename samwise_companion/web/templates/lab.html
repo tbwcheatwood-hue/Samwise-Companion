@@ -1,0 +1,232 @@
+{% extends "base.html" %}
+{% from "macros.html" import badge, evidence_table %}
+{% block title %}Integration Laboratory{% endblock %}
+{% block content %}
+<h1>Integration Laboratory</h1>
+<p class="lede">Phase 0 — a genuine communication laboratory. Each experiment below produces
+timestamped evidence of requests received from clients. A request or User-Agent alone does not
+identify the Samwise Dot. A Dot qualification needs an independently witnessed device run.
+Experiments 3 and 5–9 work without JavaScript; experiment 4 tests JavaScript JSON POST.</p>
+
+<nav class="toc" aria-label="Laboratory sections">
+  <a href="#health">1 · Health</a>
+  <a href="#capabilities">2 · Capabilities</a>
+  <a href="#form-post">3 · HTML POST form</a>
+  <a href="#json-post">4 · JSON POST (JS)</a>
+  <a href="#messages">5 · Persistent messages</a>
+  <a href="#counter">6 · Persistent counter</a>
+  <a href="#challenge">7 · Challenge-response</a>
+  <a href="#tasks">8 · Durable async task</a>
+  <a href="#task-retrieval">9 · Task status &amp; result</a>
+  <a href="#session">10 · Session persistence</a>
+  <a href="#audio">11 · Audio playback</a>
+  <a href="#evidence">12 · Evidence viewer</a>
+</nav>
+
+{# ------------------------------------------------------------- 1 #}
+<section id="health" class="lab-section">
+  <h2>1 · Health and version endpoint</h2>
+  <p>Read-only JSON endpoints for this instance. A successful response from a browser
+  is not a real-device acceptance result.</p>
+  <ul>
+    <li><code>GET /api/health</code> — <a href="/api/health">open</a></li>
+    <li><code>GET /api/version</code> — <a href="/api/version">open</a></li>
+    <li><code>GET /healthz</code> — plain-text liveness for scripts</li>
+  </ul>
+</section>
+
+{# ------------------------------------------------------------- 2 #}
+<section id="capabilities" class="lab-section">
+  <h2>2 · Machine-readable capability directory</h2>
+  <p>The full contract of this application: <a href="/api/capabilities"><code>GET /api/capabilities</code></a>
+  (JSON) or the rendered <a href="/capabilities">Capability Directory</a> page. Every capability lists its
+  method, path, CSRF requirement and verification status.</p>
+</section>
+
+{# ------------------------------------------------------------- 3 #}
+<section id="form-post" class="lab-section">
+  <h2>3 · Standard HTML POST form</h2>
+  <p><strong>Unverified capability under test:</strong> can the Dot read a page, complete a form field
+  and submit it? This is a plain <code>application/x-www-form-urlencoded</code> form — no JavaScript.</p>
+  <form method="post" action="/lab/form-post" class="card-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <div class="field">
+      <label for="form-post-name">Name (optional, ≤100 chars)</label>
+      <input id="form-post-name" name="name" type="text" maxlength="100" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="form-post-message">Message (required, 1–2000 chars)</label>
+      <textarea id="form-post-message" name="message" rows="3" maxlength="2000" required
+                placeholder="Type anything; it is stored verbatim with a timestamp."></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Submit HTML form</button>
+  </form>
+</section>
+
+{# ------------------------------------------------------------- 4 #}
+<section id="json-post" class="lab-section">
+  <h2>4 · JavaScript JSON POST experiment</h2>
+  <p><strong>Unverified capability under test:</strong> fetch/XHR JSON POST with a CSRF header.
+  The form below is intercepted by <code>/static/app.js</code> and POSTed as JSON to
+  <code>POST /lab/json-post</code> with the <code>X-CSRF-Token</code> header; the raw response is printed.
+  Without JavaScript, use the standard HTML form above. A form submission is not evidence of
+  JavaScript execution.</p>
+  <form id="json-post-form" class="card-form" action="/lab/json-post" method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <div class="field">
+      <label for="json-post-message">JSON message (1–2000 chars)</label>
+      <textarea id="json-post-message" name="message" rows="2" maxlength="2000" required
+                placeholder='Sent as {"message": "..."} with X-CSRF-Token'></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">POST as JSON</button>
+  </form>
+  <output id="json-post-result" class="output" aria-live="polite" data-empty="Response will appear here.">
+    Response will appear here.
+  </output>
+</section>
+
+{# ------------------------------------------------------------- 5 #}
+<section id="messages" class="lab-section">
+  <h2>5 · Persistent message submission</h2>
+  <p>Messages are stored in SQLite (WAL) and survive restarts. <code>{{ messages_total }}</code> stored.</p>
+  <form method="post" action="/lab/messages" class="card-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <div class="field">
+      <label for="lab-message-content">Message (required, 1–4000 chars)</label>
+      <textarea id="lab-message-content" name="content" rows="2" maxlength="4000" required></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Store message</button>
+  </form>
+  {% if messages %}
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th scope="col">#</th><th scope="col">Source</th><th scope="col">Content</th><th scope="col">Stored at</th></tr></thead>
+    <tbody>
+      {% for m in messages %}
+      <tr>
+        <td data-label="#"> {{ m.id }}</td>
+        <td data-label="Source"><code>{{ m.source }}</code></td>
+        <td data-label="Content">{{ m.content[:160] }}</td>
+        <td data-label="Stored at"><time>{{ m.created_at }}</time></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}<p class="muted">No messages stored yet.</p>{% endif %}
+</section>
+
+{# ------------------------------------------------------------- 6 #}
+<section id="counter" class="lab-section">
+  <h2>6 · Persistent counter</h2>
+  <p>A durable counter in SQLite. Current value: <strong data-testid="counter-value">{{ counter_value }}</strong>.
+  Every submission increments it and is recorded as evidence.</p>
+  <form method="post" action="/lab/counter" class="card-form card-form-inline">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <button type="submit" class="btn btn-primary">Increment counter</button>
+  </form>
+</section>
+
+{# ------------------------------------------------------------- 7 #}
+<section id="challenge" class="lab-section">
+  <h2>7 · Unique challenge-response experiment</h2>
+  <p>Step A issues a unique random challenge (id + nonce). The client must <em>read</em> the nonce
+  from the challenge page, then <em>submit it back</em> (Step B). Only a matching submission reveals
+  the server-generated result — proof of a full read-and-respond round trip.
+  <code>{{ challenges_total }}</code> challenges issued so far.</p>
+  <form method="post" action="/lab/challenge/issue" class="card-form card-form-inline">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <button type="submit" class="btn btn-primary">Issue new challenge (Step A)</button>
+  </form>
+  <form method="post" action="/lab/challenge/solve" class="card-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <div class="field">
+      <label for="solve-challenge-id">Challenge ID</label>
+      <input id="solve-challenge-id" name="challenge_id" type="text" required
+             placeholder="paste the id from the challenge page">
+    </div>
+    <div class="field">
+      <label for="solve-nonce">Nonce you read from the challenge page</label>
+      <input id="solve-nonce" name="nonce" type="text" required autocomplete="off">
+    </div>
+    <button type="submit" class="btn btn-primary">Submit response (Step B)</button>
+  </form>
+</section>
+
+{# ------------------------------------------------------------- 8 #}
+<section id="tasks" class="lab-section">
+  <h2>8 · Durable asynchronous task submission</h2>
+  <p>Creates a job in the SQLite-backed queue. Harmless deterministic kinds only; every submission is
+  audited, idempotency keys are honored, and results persist. Jobs of kinds marked
+  <em>approval</em> start in <code>pending-approval</code> and are released only by a human PIN.</p>
+  <form method="post" action="/lab/tasks/create" class="card-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <div class="field-row">
+      <div class="field">
+        <label for="task-kind">Task kind</label>
+        <select id="task-kind" name="kind" required>
+          {% for spec in task_specs %}
+          <option value="{{ spec.kind }}" {% if spec.requires_approval %}data-approval="1"{% endif %}>
+            {{ spec.kind }}{% if spec.requires_approval %} (approval required){% endif %}{% if not spec.available %} — disabled{% endif %}
+          </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="task-idem">Idempotency key (optional, ≥6 chars)</label>
+        <input id="task-idem" name="idempotency_key" type="text" maxlength="128" minlength="6"
+               autocomplete="off" placeholder="e.g. dot-lab-2026-12-04-001">
+      </div>
+    </div>
+    <div class="field">
+      <label for="task-payload">Payload (JSON object)</label>
+      <textarea id="task-payload" name="payload" rows="3" required
+                placeholder='{"message": "hello from the Dot"}'>{}</textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Create job</button>
+  </form>
+</section>
+
+{# ------------------------------------------------------------- 9 #}
+<section id="task-retrieval" class="lab-section">
+  <h2>9 · Task status and result retrieval</h2>
+  <p>Open a job by its full ID. The page auto-refreshes while the job is active (works without
+  JavaScript via meta refresh) and shows the result and full event history.</p>
+  <form method="get" action="/tasks" class="card-form card-form-inline">
+    <div class="field">
+      <label for="job-lookup">Job ID</label>
+      <input id="job-lookup" name="job_id" type="text" required placeholder="job_…">
+    </div>
+    <button type="submit" class="btn">Look up job</button>
+  </form>
+  <p class="muted">Or browse the <a href="/tasks">Task Queue</a> and <a href="/results">Results</a> pages.
+  JSON: <code>GET /api/jobs/{id}</code>.</p>
+</section>
+
+{# ------------------------------------------------------------- 10 #}
+<section id="session" class="lab-section">
+  <h2>10 · Browser session persistence experiment</h2>
+  <p><strong>Unverified capability under test:</strong> does the Dot's browser retain cookies across
+  requests? Visit <a href="/lab/session">the session page</a> twice; it reports whether the same
+  session (and therefore CSRF trust) survived. This is the precondition for all POST experiments.</p>
+</section>
+
+{# ------------------------------------------------------------- 11 #}
+<section id="audio" class="lab-section">
+  <h2>11 · Audio playback experiment (optional)</h2>
+  <p><strong>Unverified capability under test:</strong> audio playback on the Dot's host. The bundled
+  test tone is a short, generated sine sweep (<a href="/lab/audio/test-tone.wav">/lab/audio/test-tone.wav</a>).
+  A human judges success by ear; the evidence viewer records only that the file was served.</p>
+  <audio controls preload="none" src="/lab/audio/test-tone.wav">
+    Your browser cannot play embedded audio; <a href="/lab/audio/test-tone.wav">download the tone</a>.
+  </audio>
+</section>
+
+{# ------------------------------------------------------------- 12 #}
+<section id="evidence" class="lab-section">
+  <h2>12 · Timestamped communication evidence viewer</h2>
+  <p><code>{{ evidence_total }}</code> evidence records. Latest eight below; the full viewer with
+  filters is at <a href="/lab/evidence">/lab/evidence</a> (JSON: <code>GET /api/lab/evidence</code>).</p>
+  {{ evidence_table(evidence_preview) }}
+</section>
+{% endblock %}

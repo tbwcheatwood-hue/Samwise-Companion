@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Counter incremented{% endblock %}
+{% block content %}
+<h1>Counter incremented</h1>
+<p class="lede">The durable counter moved. This is a genuine write to SQLite (WAL), not a display value.</p>
+<div class="counter-display">
+  <div class="counter-block">
+    <span class="counter-label">Previous value</span>
+    <span class="counter-value">{{ previous }}</span>
+  </div>
+  <span class="counter-arrow" aria-hidden="true">→</span>
+  <div class="counter-block counter-current">
+    <span class="counter-label">Current value</span>
+    <span class="counter-value">{{ current }}</span>
+  </div>
+</div>
+<p><a class="btn" href="/lab#counter">Increment again</a> · <a class="btn" href="/lab">Back to the Laboratory</a></p>
+{% endblock %}

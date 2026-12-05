@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "C:\\Users\\kayoc\\.zcode\\workspace\\default\\samwise-audit\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pyflakes",
+    "samwise_companion",
+    "packaging",
+    "tests",
+    "tools"
+  ],
+  "cwd": "frozen/samwise-companion-0.1.4",
+  "start_epoch": 1796371917.2627382,
+  "duration_s": 0.426,
+  "exit": 0,
+  "source_before": null,
+  "source_after": null
+}

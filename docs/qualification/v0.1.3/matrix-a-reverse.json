@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "C:\\Users\\kayoc\\.zcode\\workspace\\default\\samwise-audit\\.venv\\Scripts\\python.exe",
+    "tools/ordered_suite.py",
+    "reverse",
+    "--seed",
+    "13073"
+  ],
+  "cwd": "samwise-companion-0.1.3",
+  "start_epoch": 1796370185.3071685,
+  "duration_s": 73.305,
+  "exit": 0,
+  "source_before": "828bc0f501441bd28fb3c992f8ec3b0660eb78b58de503e42325e911df6ce8be",
+  "source_after": "784ec3a0d042e18e6bee202783edb5709cb88cbb5c2bafeb3a8c6b98971fb9e6"
+}

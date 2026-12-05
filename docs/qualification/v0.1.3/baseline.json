@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "C:\\Users\\kayoc\\.zcode\\workspace\\default\\samwise-audit\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "-p",
+    "no:cacheprovider",
+    "--tb=line",
+    "-ra",
+    "-v",
+    "tests"
+  ],
+  "cwd": "intake/samwise-companion-0.1.1",
+  "start_epoch": 1796369569.2719593,
+  "duration_s": 11.761,
+  "exit": 1
+}

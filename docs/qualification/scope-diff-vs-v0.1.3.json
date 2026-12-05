@@ -1,0 +1,30 @@
+{
+  "changed": [
+    "CHANGELOG.md",
+    "README.md",
+    "UPGRADING.md",
+    "docs/API.md",
+    "docs/ARCHITECTURE.md",
+    "docs/CORRECTIVE_REPORT.md",
+    "docs/DEPLOY-013.md",
+    "docs/ENGINE-013.md",
+    "docs/FINDINGS.md",
+    "docs/LIMITATIONS.md",
+    "docs/RUNTIME-013.md",
+    "docs/SECURITY.md",
+    "install.sh",
+    "samwise_companion/version.py",
+    "tests/test_install_uninstall.py",
+    "tests/test_release_layout.py",
+    "tests/test_version.py",
+    "tools/browser_workflows.py",
+    "tools/verify_release.py",
+    "uninstall.sh"
+  ],
+  "added": [
+    ".gitattributes",
+    "docs/RELEASE-0.1.4.md"
+  ],
+  "removed": [],
+  "prior_zip_sha256": "7cb3cf203297d4bda911ec35f843a4553c80c1df9b70d16ec7e1985ee2da9d4e"
+}

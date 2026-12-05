@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Challenge {{ challenge.id }}{% endblock %}
+{% block content %}
+<h1>Challenge-response</h1>
+<p class="lede">A unique, random, server-issued challenge. This page is the artifact the client must
+read before it can respond — the nonce below cannot be guessed and exists only in this database row.</p>
+
+<section class="challenge-card">
+  <h2>Issued challenge</h2>
+  <dl class="detail-grid">
+    <dt>Challenge ID</dt><dd><code class="challenge-id">{{ challenge.id }}</code></dd>
+    <dt>Status</dt><dd><span class="badge badge-{{ 'completed' if challenge.status == 'solved' else ('failed' if challenge.status == 'failed' else 'running') }}">{{ challenge.status }}</span></dd>
+    <dt>Issued at (UTC)</dt><dd><time>{{ challenge.issued_at }}</time></dd>
+  </dl>
+  <div class="nonce-box">
+    <span class="nonce-label">Nonce (read this value)</span>
+    <code class="nonce-value" data-testid="challenge-nonce">{{ challenge.nonce }}</code>
+  </div>
+</section>
+
+<section class="challenge-card">
+  <h2>Server-generated result</h2>
+  {% if challenge.status == 'solved' %}
+    <p>The nonce was read and submitted back correctly, and the server stored its unique result:</p>
+    <dl class="detail-grid">
+      <dt>Solved at (UTC)</dt><dd><time>{{ challenge.solved_at }}</time></dd>
+      <dt>Server result</dt><dd><code class="nonce-value">{{ challenge.response }}</code></dd>
+    </dl>
+    <p class="muted">Verify independently: <code>GET /api/lab/challenge/{{ challenge.id }}</code>.</p>
+  {% elif challenge.status == 'failed' %}
+    <p class="error-text">A wrong nonce was submitted; the challenge is now marked <code>failed</code>.
+    Issue a fresh challenge and try again.</p>
+  {% else %}
+    <p class="muted">No result yet — the nonce has not been correctly submitted. Submit it with the
+    Step B form on the <a href="/lab#challenge">Laboratory page</a>.</p>
+  {% endif %}
+</section>
+<p><a class="btn" href="/lab#challenge">Back to the challenge experiment</a></p>
+{% endblock %}

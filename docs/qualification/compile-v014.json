@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "C:\\Users\\kayoc\\.zcode\\workspace\\default\\samwise-audit\\.venv\\Scripts\\python.exe",
+    "-X",
+    "pycache_prefix=C:\\Users\\kayoc\\.zcode\\workspace\\default\\samwise-audit\\scratch\\compile-v014",
+    "-m",
+    "compileall",
+    "-f",
+    "samwise_companion",
+    "packaging",
+    "tests",
+    "tools"
+  ],
+  "cwd": "frozen/samwise-companion-0.1.4",
+  "start_epoch": 1796371916.628965,
+  "duration_s": 0.541,
+  "exit": 0,
+  "source_before": null,
+  "source_after": null
+}

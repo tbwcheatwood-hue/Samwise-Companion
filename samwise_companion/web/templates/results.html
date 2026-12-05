@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "macros.html" import badge, job_table %}
+{% block title %}Results{% endblock %}
+{% block content %}
+<h1>Results</h1>
+<p class="lede">Persistent, verifiable outcomes of finished jobs. Results are stored with the job row
+and are also retrievable as JSON at <code>GET /api/jobs/{id}</code> — this page shows the same data,
+rendered.</p>
+
+<h2>Completed <span class="badge badge-completed">{{ completed|length }}</span></h2>
+{% for job in completed %}
+<section class="result-card">
+  <h3><a href="/tasks/{{ job.id }}"><code>{{ job.id[:20] }}…</code></a> — <code>{{ job.kind }}</code>
+      {{ badge(job.state) }}</h3>
+  <div class="result-columns">
+    <div>
+      <h4>Payload</h4>
+      <pre class="code-block">{{ job.payload }}</pre>
+    </div>
+    <div>
+      <h4>Result</h4>
+      <pre class="code-block code-ok">{{ job.result }}</pre>
+    </div>
+  </div>
+  <p class="muted">Finished <time>{{ job.finished_at }}</time> after {{ job.attempts }} attempt(s).</p>
+</section>
+{% else %}
+<p class="muted">No completed jobs yet.</p>
+{% endfor %}
+
+<h2>Failed <span class="badge badge-failed">{{ failed|length }}</span></h2>
+{% for job in failed %}
+<section class="result-card">
+  <h3><a href="/tasks/{{ job.id }}"><code>{{ job.id[:20] }}…</code></a> — <code>{{ job.kind }}</code>
+      {{ badge(job.state) }}</h3>
+  <pre class="code-block code-error">{{ job.error }}</pre>
+  <p class="muted">Exhausted {{ job.attempts }}/{{ job.max_attempts }} attempts; details on the job page.</p>
+</section>
+{% else %}
+<p class="muted">No failed jobs. A clean slate here is genuinely possible: failures only appear when
+something actually failed.</p>
+{% endfor %}
+{% endblock %}

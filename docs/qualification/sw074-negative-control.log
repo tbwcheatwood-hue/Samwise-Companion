@@ -1,0 +1,8 @@
+== archived-defect
+verify_release exit: 1 | stderr: shell script requires LF line endings: install.sh | stdout: (none)
+release-bytes test exit: 1 | E           ValueError: shell script requires LF line endings: install.sh / tools\verify_release.py:16: ValueError / 1 failed in 0.10s
+Git Bash on Windows with the archived CRLF bytes: exit 0 'samwise-companion 0.1.4' ''
+== repaired
+verify_release exit: 0 | stderr: (none) | stdout: OK: 96 SHA-256 checks; exact file set verified from samwise-companion-0.1.4
+release-bytes test exit: 0 | 1 passed in 0.03s
+negative control OK

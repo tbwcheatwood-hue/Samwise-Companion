@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "C:\\Users\\kayoc\\.zcode\\workspace\\default\\samwise-audit\\.venv\\Scripts\\python.exe",
+    "-B",
+    "sw074_negative_control.py"
+  ],
+  "cwd": ".",
+  "start_epoch": 1796371850.8661606,
+  "duration_s": 3.763,
+  "exit": 0,
+  "source_before": null,
+  "source_after": null
+}

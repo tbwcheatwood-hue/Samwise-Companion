@@ -1,0 +1,17 @@
+[old] deploy --version -> 0: samwise-companion 0.1.3
+[new] deploy --version -> 0: samwise-companion 0.1.4
+[old] deploy install --wheelhouse C:\Users\kayoc\.zcode\workspace\default\samwise-audit\wheelhouse -> 0: Looking in links: c:\Users\kayoc\.zcode\workspace\default\samwise-audit\wheelhouse
+Processing C:\Users\kayoc\.zcode\workspace\default\samwise-audit\wheelhouse\colorama-0.4.6-py2.py3-none-any.whl (from -r C:\Users\kayoc\.zcode\workspace\default\samwise-audit\scratch\upgrade-ppsf6rit\old\samwise-compa
+[old] deploy uninstall -> 0: Removed managed runtime (if present); data preserved.
+[new] deploy install --wheelhouse C:\Users\kayoc\.zcode\workspace\default\samwise-audit\wheelhouse -> 0: Looking in links: c:\Users\kayoc\.zcode\workspace\default\samwise-audit\wheelhouse
+Processing C:\Users\kayoc\.zcode\workspace\default\samwise-audit\wheelhouse\colorama-0.4.6-py2.py3-none-any.whl (from -r C:\Users\kayoc\.zcode\workspace\default\samwise-audit\scratch\upgrade-ppsf6rit\new\samwise-compa
+[new] deploy install --wheelhouse C:\Users\kayoc\.zcode\workspace\default\samwise-audit\wheelhouse -> 0: samwise-companion 0.1.4 already installed; data: C:\Users\kayoc\.zcode\workspace\default\samwise-audit\scratch\upgrade-ppsf6rit\home\data
+[new] deploy check-run -> 0: C:\Users\kayoc\.zcode\workspace\default\samwise-audit\scratch\upgrade-ppsf6rit\new\samwise-companion-0.1.4\venv\Scripts\python.exe
+data reopened by 0.1.4
+[new] deploy uninstall -> 0: Removed managed runtime (if present); data preserved.
+[old] deploy install --wheelhouse C:\Users\kayoc\.zcode\workspace\default\samwise-audit\wheelhouse -> 0: Looking in links: c:\Users\kayoc\.zcode\workspace\default\samwise-audit\wheelhouse
+Processing C:\Users\kayoc\.zcode\workspace\default\samwise-audit\wheelhouse\colorama-0.4.6-py2.py3-none-any.whl (from -r C:\Users\kayoc\.zcode\workspace\default\samwise-audit\scratch\upgrade-ppsf6rit\old\samwise-compa
+data reopened by 0.1.3
+[old] deploy uninstall -> 0: Removed managed runtime (if present); data preserved.
+[new] deploy uninstall --purge-data -> 0: Removed managed runtime (if present); data purged (if present).
+upgrade/rollback/removal OK; db hash before upgrade: 2b4441242781dc9db4f1d1b04a57b49c9a82bc51f6175627be7b399f7e0e5f41

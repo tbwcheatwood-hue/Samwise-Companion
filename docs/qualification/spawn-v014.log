@@ -1,0 +1,14 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.6, pytest-9.0.3, pluggy-1.7.0 -- C:\Users\kayoc\.zcode\workspace\default\samwise-audit\.venv\Scripts\python.exe
+rootdir: C:\Users\kayoc\.zcode\workspace\default\samwise-audit\frozen\samwise-companion-0.1.4
+configfile: pytest.ini
+collecting ... collected 5 items
+
+tests/test_native_queue.py::test_two_live_spawn_workers_hold_distinct_claims simultaneously live Windows-compatible spawn PIDs: [34660, 53332]
+PASSED
+tests/test_sw003_leases.py::test_three_processes_execute_queue_without_duplicates PASSED
+tests/test_sw003_leases.py::test_live_lease_is_not_reclaimed_by_recovery PASSED
+tests/test_sw003_leases.py::test_expired_lease_is_reclaimed_and_cancellation_preserved PASSED
+tests/test_sw003_leases.py::test_graceful_stop_releases_leases PASSED
+
+============================== 5 passed in 7.33s ==============================

@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "C:\\Users\\kayoc\\.zcode\\workspace\\default\\samwise-audit\\.venv\\Scripts\\python.exe",
+    "-c",
+    "import sys,platform,sqlite3;print(platform.platform()); print(sys.version); print('SQLite',sqlite3.sqlite_version); print('CPU',platform.machine())"
+  ],
+  "cwd": ".",
+  "start_epoch": 1796370355.6877997,
+  "duration_s": 0.182,
+  "exit": 0,
+  "source_before": null,
+  "source_after": null
+}

@@ -1,0 +1,104 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.6, pytest-9.0.3, pluggy-1.7.0 -- C:\Users\kayoc\.zcode\workspace\default\samwise-audit\.venv\Scripts\python.exe
+rootdir: C:\Users\kayoc\.zcode\workspace\default\samwise-audit\samwise-companion-0.1.4
+configfile: pytest.ini
+collecting ... collected 44 items
+
+tests/test_release_layout.py::test_sw062_manifest_must_verify_from_extraction_root PASSED [  2%]
+tests/test_release_layout.py::test_manifest_rejects_modified_and_unlisted_files PASSED [  4%]
+tests/test_release_layout.py::test_sw074_release_shell_bytes PASSED      [  6%]
+tests/test_release_layout.py::test_sw074_reject_even_correctly_checksummed_crlf_script[nested/setup.sh] PASSED [  9%]
+tests/test_release_layout.py::test_sw074_reject_even_correctly_checksummed_crlf_script[nested/check.bash] PASSED [ 11%]
+tests/test_release_layout.py::test_sw074_reject_even_correctly_checksummed_crlf_script[nested/launcher] PASSED [ 13%]
+tests/test_release_layout.py::test_sw074_non_shell_binary_with_cr_is_not_misclassified PASSED [ 15%]
+tests/test_release_layout.py::test_sw074_gitattributes_assigns_platform_conventions PASSED [ 18%]
+tests/test_release_layout.py::test_sw074_linux_service_is_lf_and_windows_launchers_are_crlf PASSED [ 20%]
+tests/test_install_uninstall.py::test_sw074_bash_entrypoints_parse_and_execute PASSED [ 22%]
+tests/test_install_uninstall.py::test_version_read_from_canonical_module_even_if_changed PASSED [ 25%]
+tests/test_install_uninstall.py::test_unowned_destination_blocks_install_before_venv_or_marker[empty] PASSED [ 27%]
+tests/test_install_uninstall.py::test_unowned_destination_blocks_install_before_venv_or_marker[unrelated] PASSED [ 29%]
+tests/test_install_uninstall.py::test_unowned_destination_blocks_install_before_venv_or_marker[db-only] PASSED [ 31%]
+tests/test_install_uninstall.py::test_unowned_destination_blocks_install_before_venv_or_marker[legacy-marker] PASSED [ 34%]
+tests/test_install_uninstall.py::test_db_name_and_exact_confirmation_do_not_authorize_purge PASSED [ 36%]
+tests/test_install_uninstall.py::test_unmanaged_venv_is_not_adopted_or_removed[install] PASSED [ 38%]
+tests/test_install_uninstall.py::test_unmanaged_venv_is_not_adopted_or_removed[uninstall] PASSED [ 40%]
+tests/test_install_uninstall.py::test_confirmation_and_unknown_files_precede_any_removal PASSED [ 43%]
+tests/test_install_uninstall.py::test_protected_locations_refused_without_touching_them[home] PASSED [ 45%]
+tests/test_install_uninstall.py::test_protected_locations_refused_without_touching_them[release] PASSED [ 47%]
+tests/test_install_uninstall.py::test_protected_locations_refused_without_touching_them[ancestor] PASSED [ 50%]
+tests/test_install_uninstall.py::test_protected_locations_refused_without_touching_them[inside-release] PASSED [ 52%]
+tests/test_install_uninstall.py::test_ancestor_symlink_or_junction_refused PASSED [ 54%]
+tests/test_install_uninstall.py::test_missing_offline_wheelhouse_has_no_side_effects PASSED [ 56%]
+tests/test_install_uninstall.py::test_incomplete_offline_install_cleans_new_venv_but_keeps_initialized_data PASSED [ 59%]
+tests/test_install_uninstall.py::test_hardlinked_data_entry_and_copied_marker_do_not_authorize_purge PASSED [ 61%]
+tests/test_install_uninstall.py::test_unit_renderer_literal_paths_and_nonrecursive_substitution PASSED [ 63%]
+tests/test_install_uninstall.py::test_unit_renderer_refuses_unrepresentable_paths_in_either_field[quo"te] PASSED [ 65%]
+tests/test_install_uninstall.py::test_unit_renderer_refuses_unrepresentable_paths_in_either_field[back\\slash] PASSED [ 68%]
+tests/test_install_uninstall.py::test_unit_renderer_refuses_unrepresentable_paths_in_either_field[carriage\rreturn] PASSED [ 70%]
+tests/test_install_uninstall.py::test_unit_renderer_refuses_unrepresentable_paths_in_either_field[line\nbreak] PASSED [ 72%]
+tests/test_install_uninstall.py::test_unit_renderer_refuses_unrepresentable_paths_in_either_field[tab\tkey] PASSED [ 75%]
+tests/test_install_uninstall.py::test_unit_renderer_refuses_unrepresentable_paths_in_either_field[$HOME] PASSED [ 77%]
+tests/test_install_uninstall.py::test_unit_renderer_refuses_unrepresentable_paths_in_either_field[trailing ] PASSED [ 79%]
+tests/test_install_uninstall.py::test_unit_renderer_refuses_unrepresentable_paths_in_either_field[../unsafe] PASSED [ 81%]
+tests/test_install_uninstall.py::test_native_unit_syntax_without_installing_a_service SKIPPED [ 84%]
+tests/test_install_uninstall.py::test_offline_lifecycle_import_reinstall_launch_rollback_remove PASSED [ 86%]
+tests/test_version.py::test_package_version PASSED                       [ 88%]
+tests/test_version.py::test_api_version_matches PASSED                   [ 90%]
+tests/test_version.py::test_health_version_matches PASSED                [ 93%]
+tests/test_version.py::test_html_footer_version_matches PASSED           [ 95%]
+tests/test_version.py::test_capabilities_schema_version_matches PASSED   [ 97%]
+tests/test_version.py::test_version_string_format PASSED                 [100%]
+
+=================================== PASSES ====================================
+____________ test_sw062_manifest_must_verify_from_extraction_root _____________
+---------------------------- Captured stdout call -----------------------------
+OK: 1 SHA-256 checks; exact file set verified from samwise-companion-0.1.4
+_______ test_offline_lifecycle_import_reinstall_launch_rollback_remove ________
+---------------------------- Captured stdout call -----------------------------
+Schema-2 source: supplied legacy release | offline install, two reinstalls/imports, live health and console shutdown, two legacy database reopenings, repeat preserve/purge verified.
+=========================== short test summary info ===========================
+PASSED tests/test_release_layout.py::test_sw062_manifest_must_verify_from_extraction_root
+PASSED tests/test_release_layout.py::test_manifest_rejects_modified_and_unlisted_files
+PASSED tests/test_release_layout.py::test_sw074_release_shell_bytes
+PASSED tests/test_release_layout.py::test_sw074_reject_even_correctly_checksummed_crlf_script[nested/setup.sh]
+PASSED tests/test_release_layout.py::test_sw074_reject_even_correctly_checksummed_crlf_script[nested/check.bash]
+PASSED tests/test_release_layout.py::test_sw074_reject_even_correctly_checksummed_crlf_script[nested/launcher]
+PASSED tests/test_release_layout.py::test_sw074_non_shell_binary_with_cr_is_not_misclassified
+PASSED tests/test_release_layout.py::test_sw074_gitattributes_assigns_platform_conventions
+PASSED tests/test_release_layout.py::test_sw074_linux_service_is_lf_and_windows_launchers_are_crlf
+PASSED tests/test_install_uninstall.py::test_sw074_bash_entrypoints_parse_and_execute
+PASSED tests/test_install_uninstall.py::test_version_read_from_canonical_module_even_if_changed
+PASSED tests/test_install_uninstall.py::test_unowned_destination_blocks_install_before_venv_or_marker[empty]
+PASSED tests/test_install_uninstall.py::test_unowned_destination_blocks_install_before_venv_or_marker[unrelated]
+PASSED tests/test_install_uninstall.py::test_unowned_destination_blocks_install_before_venv_or_marker[db-only]
+PASSED tests/test_install_uninstall.py::test_unowned_destination_blocks_install_before_venv_or_marker[legacy-marker]
+PASSED tests/test_install_uninstall.py::test_db_name_and_exact_confirmation_do_not_authorize_purge
+PASSED tests/test_install_uninstall.py::test_unmanaged_venv_is_not_adopted_or_removed[install]
+PASSED tests/test_install_uninstall.py::test_unmanaged_venv_is_not_adopted_or_removed[uninstall]
+PASSED tests/test_install_uninstall.py::test_confirmation_and_unknown_files_precede_any_removal
+PASSED tests/test_install_uninstall.py::test_protected_locations_refused_without_touching_them[home]
+PASSED tests/test_install_uninstall.py::test_protected_locations_refused_without_touching_them[release]
+PASSED tests/test_install_uninstall.py::test_protected_locations_refused_without_touching_them[ancestor]
+PASSED tests/test_install_uninstall.py::test_protected_locations_refused_without_touching_them[inside-release]
+PASSED tests/test_install_uninstall.py::test_ancestor_symlink_or_junction_refused
+PASSED tests/test_install_uninstall.py::test_missing_offline_wheelhouse_has_no_side_effects
+PASSED tests/test_install_uninstall.py::test_incomplete_offline_install_cleans_new_venv_but_keeps_initialized_data
+PASSED tests/test_install_uninstall.py::test_hardlinked_data_entry_and_copied_marker_do_not_authorize_purge
+PASSED tests/test_install_uninstall.py::test_unit_renderer_literal_paths_and_nonrecursive_substitution
+PASSED tests/test_install_uninstall.py::test_unit_renderer_refuses_unrepresentable_paths_in_either_field[quo"te]
+PASSED tests/test_install_uninstall.py::test_unit_renderer_refuses_unrepresentable_paths_in_either_field[back\\slash]
+PASSED tests/test_install_uninstall.py::test_unit_renderer_refuses_unrepresentable_paths_in_either_field[carriage\rreturn]
+PASSED tests/test_install_uninstall.py::test_unit_renderer_refuses_unrepresentable_paths_in_either_field[line\nbreak]
+PASSED tests/test_install_uninstall.py::test_unit_renderer_refuses_unrepresentable_paths_in_either_field[tab\tkey]
+PASSED tests/test_install_uninstall.py::test_unit_renderer_refuses_unrepresentable_paths_in_either_field[$HOME]
+PASSED tests/test_install_uninstall.py::test_unit_renderer_refuses_unrepresentable_paths_in_either_field[trailing ]
+PASSED tests/test_install_uninstall.py::test_unit_renderer_refuses_unrepresentable_paths_in_either_field[../unsafe]
+PASSED tests/test_install_uninstall.py::test_offline_lifecycle_import_reinstall_launch_rollback_remove
+PASSED tests/test_version.py::test_package_version
+PASSED tests/test_version.py::test_api_version_matches
+PASSED tests/test_version.py::test_health_version_matches
+PASSED tests/test_version.py::test_html_footer_version_matches
+PASSED tests/test_version.py::test_capabilities_schema_version_matches
+PASSED tests/test_version.py::test_version_string_format
+SKIPPED [1] tests\test_install_uninstall.py:266: native Linux systemd-analyze unavailable
+======================= 43 passed, 1 skipped in 45.34s ========================

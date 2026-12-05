@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+<h1>Settings</h1>
+<p class="lede">Human-controlled policy. Every change here is audited. Machine-level values (port,
+Ollama URL, limits) are read from <code>settings.json</code> in the data directory; policy toggles
+below are stored in the database.</p>
+
+<section class="stat-card" id="pin">
+  <h2>Approval PIN</h2>
+  {% if pin_set %}
+  <p><span class="badge badge-completed">PIN is set</span> Sensitive operations can be approved on the
+  <a href="/permissions">Permissions</a> page by a human who knows the PIN. The PIN itself is never
+  stored or displayed — only its salted PBKDF2 hash.</p>
+  <form method="post" action="/settings/pin" class="card-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <div class="field-row">
+      <div class="field">
+        <label for="pin-current">Current PIN</label>
+        <input id="pin-current" name="current_pin" type="password" required autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="pin-new">New PIN (≥4 chars)</label>
+        <input id="pin-new" name="new_pin" type="password" required minlength="4" autocomplete="new-password">
+      </div>
+      <div class="field">
+        <label for="pin-confirm">Confirm new PIN</label>
+        <input id="pin-confirm" name="confirm" type="password" required minlength="4" autocomplete="new-password">
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Change PIN</button>
+  </form>
+  {% else %}
+  <p><span class="badge badge-disabled">no PIN set</span> While no PIN is configured, sensitive
+  operations are hard-disabled — pending jobs cannot be released by anyone, including an automated
+  browser agent. Creating the first PIN is an <strong>out-of-band human step</strong>: it requires
+  the <em>setup token</em> stored only in the private file
+  <code>{{ setup_token_path }}</code>. This page deliberately cannot and does not
+  display that token, so a browser agent cannot bootstrap approval credentials.</p>
+  <form method="post" action="/settings/pin" class="card-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <div class="field-row">
+      <div class="field">
+        <label for="pin-setup-token">Setup token (from private setup-token.txt)</label>
+        <input id="pin-setup-token" name="setup_token" type="password" required autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="pin-new">New PIN (≥4 chars)</label>
+        <input id="pin-new" name="new_pin" type="password" required minlength="4" autocomplete="new-password">
+      </div>
+      <div class="field">
+        <label for="pin-confirm">Confirm PIN</label>
+        <input id="pin-confirm" name="confirm" type="password" required minlength="4" autocomplete="new-password">
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Set approval PIN</button>
+  </form>
+  {% endif %}
+</section>
+
+<section class="stat-card">
+  <h2>Network &amp; limits (read-only)</h2>
+  <dl class="detail-grid">
+    <dt>Binding</dt><dd><code>127.0.0.1:{{ cfg.port }}</code> — never exposed to the network</dd>
+    <dt>Trusted origins</dt><dd>{% for o in cfg.trusted_origins %}<code>{{ o }}</code>{% if not loop.last %}, {% endif %}{% endfor %}</dd>
+    <dt>Max request body</dt><dd>{{ cfg.max_body_bytes }} bytes</dd>
+    <dt>Session TTL</dt><dd>{{ cfg.session_ttl_seconds }} seconds</dd>
+    <dt>Data directory</dt><dd><code>{{ cfg.resolved_data_dir }}</code> (private directory; Windows ACL or POSIX permissions)</dd>
+    <dt>Database size</dt><dd>{{ db_size }}</dd>
+    <dt>Active sessions</dt><dd>{{ active_sessions }}</dd>
+    <dt>Ollama base URL</dt><dd><code>{{ cfg.ollama_base_url }}</code></dd>
+    <dt>Ollama prompt limit</dt><dd>{{ cfg.ollama_max_prompt_chars }} chars</dd>
+  </dl>
+</section>
+
+<section class="stat-card">
+  <h2>Job policy (read-only)</h2>
+  <dl class="detail-grid">
+    <dt>Max attempts per job</dt><dd>{{ cfg.job_max_attempts }}</dd>
+    <dt>Timeout bounds</dt><dd>{{ cfg.job_timeout_min_seconds }}s – {{ cfg.job_timeout_max_seconds }}s (per-job overrides clamped here)</dd>
+    <dt>Retry backoff</dt><dd>exponential, {{ cfg.job_backoff_base_seconds }}s base, {{ cfg.job_backoff_max_seconds }}s cap</dd>
+  </dl>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th scope="col">Task kind</th><th scope="col">Title</th><th scope="col">Approval</th><th scope="col">Default timeout</th></tr></thead>
+    <tbody>
+      {% for spec in specs %}
+      <tr>
+        <td data-label="Kind"><code>{{ spec.kind }}</code></td>
+        <td data-label="Title">{{ spec.title }}</td>
+        <td data-label="Approval">{{ "required" if spec.requires_approval else "not required" }}</td>
+        <td data-label="Timeout">{{ spec.default_timeout_seconds }}s</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="stat-card danger-zone">
+  <h2>Danger zone</h2>
+  <p>Clear all lab evidence (records of communication experiments). This cannot be undone and the
+  action is audited. The audit log itself is never cleared from the UI.</p>
+  <form method="post" action="/settings/evidence/clear" class="card-form card-form-inline">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <div class="field">
+      <label for="evidence-confirm">Type ERASE to confirm</label>
+      <input id="evidence-confirm" name="confirm" type="text" required autocomplete="off">
+      <label for="evidence-pin">Human approval PIN</label>
+      <input id="evidence-pin" name="pin" type="password" required autocomplete="off">
+    </div>
+    <button type="submit" class="btn btn-danger">Clear evidence</button>
+  </form>
+</section>
+{% endblock %}

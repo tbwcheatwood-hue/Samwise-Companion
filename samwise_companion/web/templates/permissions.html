@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% from "macros.html" import badge %}
+{% block title %}Permissions{% endblock %}
+{% block content %}
+<h1>Permissions &amp; Approvals</h1>
+<p class="lede">The operation allowlist, the human-approval gate for sensitive jobs, and live sessions.
+Localhost is <strong>not</strong> treated as authentication: every unsafe request needs a session CSRF
+token, and sensitive operations need a human PIN that a browser agent cannot know.</p>
+
+<section class="stat-card">
+  <h2>Operation allowlist (explicit)</h2>
+  <ul class="plain-list">
+    <li><span class="badge badge-completed">allowed</span> Read-only GETs: <code>/api/health</code>, <code>/api/version</code>, <code>/api/capabilities</code>, <code>/api/messages</code>, <code>/api/jobs</code>, <code>/api/jobs/{id}</code>, <code>/api/lab/*</code>, <code>/api/adapters</code>, <code>/api/audit</code>, HTML pages.</li>
+    <li><span class="badge badge-completed">allowed</span> CSRF-protected POSTs: lab form experiments, <code>/api/messages</code>, <code>/api/jobs</code> (allowlisted kinds only), <code>/api/jobs/{id}/cancel</code>, <code>/api/adapters/{name}/check</code>.</li>
+    <li><span class="badge badge-warn">gated</span> Sensitive jobs (<code>ollama.generate</code>): adapter must be enabled <em>and</em> every job released by a human PIN below.</li>
+    <li><span class="badge badge-disabled">denied</span> Everything else: arbitrary URL fetching, arbitrary file access, shell execution, model downloads, changes to other applications, self-approval of sensitive operations.</li>
+  </ul>
+</section>
+
+<section class="stat-card" id="approvals">
+  <h2>Pending approvals</h2>
+  {% if approvals_enabled %}
+    {% if pending %}
+      {% for job in pending %}
+      <div class="approval-row">
+        <div>
+          <p><code>{{ job.kind }}</code> — <a href="/tasks/{{ job.id }}"><code>{{ job.id[:20] }}…</code></a></p>
+          <p class="muted">Submitted <time>{{ job.created_at }}</time> via {{ job.source }}.
+          Payload: <code>{{ job.payload }}</code></p>
+          {% if job.approval %}
+          <p class="muted">Decision binds to this exact payload (hash-bound) and expires
+          <time>{{ job.approval.expires_at }}</time>; status: <code>{{ job.approval.status }}</code>.
+          Decisions are single-use.</p>
+          {% endif %}
+        </div>
+        <form method="post" action="/approvals/{{ job.id }}" class="approval-form">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <div class="field">
+            <label for="pin-{{ loop.index }}">Approval PIN (human only)</label>
+            <input id="pin-{{ loop.index }}" name="pin" type="password" required autocomplete="off">
+          </div>
+          <div class="approval-buttons">
+            <button type="submit" name="action" value="approve" class="btn btn-primary">Approve</button>
+            <button type="submit" name="action" value="deny" class="btn btn-danger">Deny</button>
+          </div>
+        </form>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p class="muted">No jobs are waiting for a human decision. Jobs of sensitive kinds will appear
+      here in <code>pending-approval</code> state.</p>
+    {% endif %}
+  {% else %}
+    <p><span class="badge badge-disabled">approvals disabled</span> No approval PIN has been set by a
+    human. Sensitive jobs stay parked in <code>pending-approval</code> and can neither run nor be
+    approved — by design, so an automated browser agent cannot approve its own requests.
+    Set a PIN on the <a href="/settings">Settings</a> page to enable this section.</p>
+  {% endif %}
+</section>
+
+<section class="stat-card">
+  <h2>Live sessions</h2>
+  <p class="muted">Each row is a browser/client session with a CSRF token bound server-side. Revoking
+  a session invalidates its CSRF trust immediately.</p>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th scope="col">Session</th><th scope="col">Visits</th><th scope="col">Created</th>
+    <th scope="col">Last seen</th><th scope="col">Expires</th><th scope="col">Action</th></tr></thead>
+    <tbody>
+      {% for sess in sessions %}
+      <tr>
+        <td data-label="Session"><code>{{ sess.id[:20] }}…</code></td>
+        <td data-label="Visits">{{ sess.visits }}</td>
+        <td data-label="Created"><time>{{ sess.created_at }}</time></td>
+        <td data-label="Last seen"><time>{{ sess.last_seen_at }}</time></td>
+        <td data-label="Expires"><time>{{ sess.expires_at }}</time></td>
+        <td data-label="Action">
+          <form method="post" action="/settings/sessions/{{ sess.id }}/revoke">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <label>Human approval PIN <input type="password" name="pin" required autocomplete="off"></label>
+            <button type="submit" class="btn btn-small btn-danger">Revoke</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+{% endblock %}

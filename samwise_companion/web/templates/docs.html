@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Documentation{% endblock %}
+{% block content %}
+<h1>Documentation</h1>
+<p class="lede">Everything needed to operate, verify and extend Samwise Companion. The full document
+set ships with the release under <code>docs/</code>; the agent-facing skill package is below and at
+<a href="/docs/skill"><code>/docs/skill</code></a>.</p>
+
+<section class="stat-card">
+  <h2>Document set</h2>
+  <ul class="plain-list">
+    <li><code>README.md</code> — purpose, verified evidence, quickstart</li>
+    <li><code>docs/ARCHITECTURE.md</code> — components, data model, request flow</li>
+    <li><code>docs/API.md</code> — endpoint reference with request/response examples</li>
+    <li><code>docs/SECURITY.md</code> — threat model, controls, honest limitations</li>
+    <li><code>docs/ACCEPTANCE.md</code> — automated browser qualification + the manual Dot acceptance procedure and checklist</li>
+    <li><code>docs/LIMITATIONS.md</code> — what this release does not claim</li>
+    <li><code>docs/ROADMAP.md</code> — future development</li>
+    <li><code>skill/SKILL.md</code> — the local skill package for the Dot (also rendered below)</li>
+  </ul>
+</section>
+
+<section class="stat-card">
+  <h2>Agent quick reference</h2>
+  <ol>
+    <li><code>GET /</code> — obtain a session cookie and read <code>&lt;meta name="csrf-token"&gt;</code>.</li>
+    <li>Use that token with every POST: form field <code>csrf_token</code> or header <code>X-CSRF-Token</code>.</li>
+    <li>Run Laboratory experiments in order; check outcomes in the evidence viewer.</li>
+    <li>Create jobs via the forms or <code>POST /api/jobs</code>; retrieve results at <code>GET /api/jobs/{id}</code>.</li>
+    <li>Sensitive kinds (<code>ollama.generate</code>) need a human PIN — if approvals are disabled, expect refusal and stop.</li>
+  </ol>
+</section>
+
+<section class="stat-card">
+  <h2>SKILL.md (verbatim)</h2>
+  <pre class="code-block doc-skill">{{ skill_text }}</pre>
+</section>
+{% endblock %}

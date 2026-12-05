@@ -1,0 +1,15 @@
+Collecting playwright
+  Downloading playwright-1.65.3-py3-none-win_amd64.whl.metadata (3.3 kB)
+Collecting greenlet<4.0.0,>=3.1.1 (from playwright)
+  Downloading greenlet-3.5.6-cp314-cp314-win_amd64.whl.metadata (3.9 kB)
+Downloading playwright-1.65.3-py3-none-win_amd64.whl (42.6 MB)
+   ---------------------------------------- 42.6/42.6 MB 21.4 MB/s  0:00:02
+
+Downloading greenlet-3.5.6-cp314-cp314-win_amd64.whl (327 kB)
+Installing collected packages: greenlet, playwright
+
+
+Successfully installed greenlet-3.5.6 playwright-1.65.3
+
+[notice] A new release of pip is available: 26.1.2 -> 26.3
+[notice] To update, run: C:\Users\kayoc\.zcode\workspace\default\samwise-audit\.venv\Scripts\python.exe -m pip install --upgrade pip

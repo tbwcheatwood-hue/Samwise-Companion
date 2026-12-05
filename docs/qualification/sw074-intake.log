@@ -1,0 +1,9 @@
+Verified input: samwise-companion-0.1.3.zip 7cb3cf203297d4bda911ec35f843a4553c80c1df9b70d16ec7e1985ee2da9d4e
+OK: 200 SHA-256 checks; exact file set verified from samwise-companion-0.1.3
+install.sh LF: 6 of which CRLF: 6
+bash install.sh --version: 0 b''
+Traceback (most recent call last):
+  File "C:\Users\kayoc\.zcode\workspace\default\samwise-audit\sw074_intake.py", line 30, in <module>
+    assert result.returncode and b"pipefail" in result.stderr
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
